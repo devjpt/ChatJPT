@@ -8,6 +8,14 @@
   ENGLISH
 ----------------------------------------------------------------
 
+[1.39.1] — 2026-12-02
+  Fixed
+    - Claude, "Read links": Claude can now open up to 15 pages per answer
+      (5 before). Exploring a site step by step used up the 5 reads, failed
+      attempts included, and Claude stopped with "Server tool use limit
+      exceeded" before reaching the useful pages. Each page is capped at
+      25,000 tokens to keep the cost under control.
+
 [1.39.0] — 2026-11-27
   Added
     - Kimi K3.1 Pro Prime (Moonshot, through your Alibaba key): same
@@ -1041,6 +1049,15 @@
 ----------------------------------------------------------------
   FRANÇAIS
 ----------------------------------------------------------------
+
+[1.39.1] — 2026-12-02
+  Corrigé
+    - Claude, « Lire les liens » : Claude peut maintenant ouvrir jusqu'à
+      15 pages par réponse (5 avant). En explorant un site étape par étape,
+      il épuisait ses 5 lectures, tentatives ratées comprises, et
+      s'arrêtait sur « Server tool use limit exceeded » avant les pages
+      utiles. Chaque page est limitée à 25 000 jetons pour garder le coût
+      sous contrôle.
 
 [1.39.0] — 2026-11-27
   Ajouté
@@ -2162,6 +2179,14 @@
 ----------------------------------------------------------------
   ESPAÑOL
 ----------------------------------------------------------------
+
+[1.39.1] — 2026-12-02
+  Corregido
+    - Claude, "Leer enlaces": Claude ahora puede abrir hasta 15 páginas por
+      respuesta (antes 5). Al explorar un sitio paso a paso agotaba sus 5
+      lecturas, intentos fallidos incluidos, y se detenía con "Server tool
+      use limit exceeded" antes de llegar a las páginas útiles. Cada página
+      se limita a 25 000 tokens para mantener el costo bajo control.
 
 [1.39.0] — 2026-11-27
   Añadido

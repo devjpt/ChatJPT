@@ -2,7 +2,7 @@
   Développé par Jean-Philippe Theriault
   Site : https://www.devjpt.com/
   Licence : Gratuit / Freeware (utilisation libre)
-  Version 1.39.0
+  Version 1.39.1
 -->
 
 
@@ -2833,7 +2833,7 @@
 <div class="config-header">
     <div class="app-title-block">
         <h1 class="app-title">🤖 ChatJPT</h1>
-        <span class="app-updated" data-i18n="appUpdated">📅 Mis à jour : 27 novembre 2026</span>
+        <span class="app-updated" data-i18n="appUpdated">📅 Mis à jour : 2 décembre 2026</span>
     </div>
     <div class="keys-panel" id="keys-panel">
         <button type="button" class="keys-toggle" id="keys-toggle" aria-expanded="true" aria-controls="keys-body">
@@ -3922,8 +3922,8 @@
             errContentPolicy: "Contenu refusé par le filtre de sécurité du fournisseur.",
             errCors: "Requête bloquée par le navigateur (CORS).",
             creditDev: "🤖 Développé par Jean-Philippe Theriault",
-            creditVersion: "Version 1.39.0 - Dernière version : ",
-            appUpdated: "📅 Mis à jour : 27 novembre 2026",
+            creditVersion: "Version 1.39.1 - Dernière version : ",
+            appUpdated: "📅 Mis à jour : 2 décembre 2026",
             creditLicense: "Licence : Gratuit / Freeware (utilisation libre)",
             creditBug: "🐛 Signaler un bug",
             creditCoffee: "☕ Offrez-moi un café",
@@ -4814,8 +4814,8 @@
             errContentPolicy: "Content rejected by provider's safety filter.",
             errCors: "Request blocked by the browser (CORS).",
             creditDev: "🤖 Developed by Jean-Philippe Theriault",
-            creditVersion: "Version 1.39.0 - Latest version: ",
-            appUpdated: "📅 Updated: November 27, 2026",
+            creditVersion: "Version 1.39.1 - Latest version: ",
+            appUpdated: "📅 Updated: December 2, 2026",
             creditLicense: "License: Free / Freeware (open use)",
             creditBug: "🐛 Report a bug",
             creditCoffee: "☕ Buy me a coffee",
@@ -5706,8 +5706,8 @@
             errContentPolicy: "Contenido rechazado por el filtro de seguridad del proveedor.",
             errCors: "Solicitud bloqueada por el navegador (CORS).",
             creditDev: "🤖 Desarrollado por Jean-Philippe Theriault",
-            creditVersion: "Versión 1.39.0 - Última versión: ",
-            appUpdated: "📅 Actualizado: 27 de noviembre de 2026",
+            creditVersion: "Versión 1.39.1 - Última versión: ",
+            appUpdated: "📅 Actualizado: 2 de diciembre de 2026",
             creditLicense: "Licencia: Gratis / Freeware (uso libre)",
             creditBug: "🐛 Reportar un error",
             creditCoffee: "☕ Invítame un café",
@@ -11748,7 +11748,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
             betas.delete('web-fetch-2025-09-10');
             if (wantSearch) tools.push({ type: dynamic ? 'web_search_20260318' : 'web_search_20250305', name: 'web_search' });
             if (wantFetch) {
-                tools.push({ type: dynamic ? 'web_fetch_20260318' : 'web_fetch_20250910', name: 'web_fetch', max_uses: 5 });
+                tools.push({ type: dynamic ? 'web_fetch_20260318' : 'web_fetch_20250910', name: 'web_fetch', max_uses: CLAUDE_FETCH_MAX_USES, max_content_tokens: CLAUDE_FETCH_MAX_TOKENS });
                 if (!dynamic) betas.add('web-fetch-2025-09-10');
             }
             if (tools.length) bodyParams.tools = tools; else delete bodyParams.tools;
@@ -11836,6 +11836,11 @@ A small follow-up tweak the user asks for can be done right away without a new p
     }
     // Outils web à filtrage dynamique (Claude 4.6 et suivants) ; repli sur les versions de base
     // si l'API les refuse pour un modèle (mémorisé pour la session).
+    // 🔗 Lecture de pages (web_fetch) : au plus 15 pages par réponse — les appels ratés (adresse refusée,
+    // erreur) comptent aussi ; à 5, Claude atteignait « Server tool use limit exceeded » avant les pages
+    // utiles (test du 02/12/2026). Chaque page est tronquée à 25 000 jetons pour borner le coût.
+    const CLAUDE_FETCH_MAX_USES = 15;
+    const CLAUDE_FETCH_MAX_TOKENS = 25000;
     const CLAUDE_DYNAMIC_WEB = ['claude-fable-5-2', 'claude-fable-5-1', 'claude-fable-5', 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5', 'claude-sonnet-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6'];
     const claudeBasicWeb = new Set();
     // Repli serveur sur refus (fallbacks: 'default') : pas de repli pour Haiku 5.5 (doc)
