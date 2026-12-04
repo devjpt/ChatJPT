@@ -8,6 +8,17 @@
   ENGLISH
 ----------------------------------------------------------------
 
+[1.40.1] — 2026-12-04
+  Changed
+    - Upstage Solar Mini 4.5 is out of preview (released Dec 3, 2026),
+      still at −90%. It replaces the preview and Solar Mini 4, which
+      Upstage now routes to it.
+    - Gemini 4 Argon: its name shows that Google routes it to Gemini 4
+      Carbon (same price) from Dec 15, 2026.
+  Removed
+    - Gemini Omni 1.1 Flash (video): Google has routed it to Omni 1.2
+      since Dec 3, 2026.
+
 [1.40.0] — 2026-12-04
   Added
     - 🔎 Query fan-out: above the answer, the searches the AI ran behind the
@@ -1087,6 +1098,17 @@
 ----------------------------------------------------------------
   FRANÇAIS
 ----------------------------------------------------------------
+
+[1.40.1] — 2026-12-04
+  Modifié
+    - Upstage Solar Mini 4.5 sort de l'aperçu (lancé le 3 déc. 2026),
+      toujours à −90 %. Il remplace l'aperçu et Solar Mini 4, qu'Upstage
+      redirige maintenant vers lui.
+    - Gemini 4 Argon : son nom indique que Google le redirige vers
+      Gemini 4 Carbon (même prix) à partir du 15 déc. 2026.
+  Retiré
+    - Gemini Omni 1.1 Flash (vidéo) : Google le redirige vers Omni 1.2
+      depuis le 3 déc. 2026.
 
 [1.40.0] — 2026-12-04
   Ajouté
@@ -2259,6 +2281,17 @@
 ----------------------------------------------------------------
   ESPAÑOL
 ----------------------------------------------------------------
+
+[1.40.1] — 2026-12-04
+  Cambiado
+    - Upstage Solar Mini 4.5 sale de la vista previa (lanzado el 3 de dic.
+      de 2026), todavía con −90 %. Reemplaza la vista previa y Solar Mini 4,
+      que Upstage ahora redirige hacia él.
+    - Gemini 4 Argon: su nombre indica que Google lo redirige a Gemini 4
+      Carbon (mismo precio) a partir del 15 de dic. de 2026.
+  Eliminado
+    - Gemini Omni 1.1 Flash (video): Google lo redirige a Omni 1.2 desde
+      el 3 de dic. de 2026.
 
 [1.40.0] — 2026-12-04
   Añadido

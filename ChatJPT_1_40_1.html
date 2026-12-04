@@ -2,7 +2,7 @@
   Développé par Jean-Philippe Theriault
   Site : https://www.devjpt.com/
   Licence : Gratuit / Freeware (utilisation libre)
-  Version 1.40.0
+  Version 1.40.1
 -->
 
 
@@ -3534,7 +3534,7 @@
             <div class="select-group">
                 <label data-i18n="lblVideoModel">Modèle Vidéo</label>
                 <select id="video-model-select" aria-label="Modèle vidéo">
-                    <option value="gemini-omni-1.1-flash">Gemini Omni 1.1 Flash</option>
+                    <option value="gemini-omni-1.2-flash">Gemini Omni 1.2 Flash</option>
                 </select>
             </div>
             <div class="select-group">
@@ -4007,7 +4007,7 @@
             errContentPolicy: "Contenu refusé par le filtre de sécurité du fournisseur.",
             errCors: "Requête bloquée par le navigateur (CORS).",
             creditDev: "🤖 Développé par Jean-Philippe Theriault",
-            creditVersion: "Version 1.40.0 - Dernière version : ",
+            creditVersion: "Version 1.40.1 - Dernière version : ",
             appUpdated: "📅 Mis à jour : 4 décembre 2026",
             creditLicense: "Licence : Gratuit / Freeware (utilisation libre)",
             creditBug: "🐛 Signaler un bug",
@@ -4929,7 +4929,7 @@
             errContentPolicy: "Content rejected by provider's safety filter.",
             errCors: "Request blocked by the browser (CORS).",
             creditDev: "🤖 Developed by Jean-Philippe Theriault",
-            creditVersion: "Version 1.40.0 - Latest version: ",
+            creditVersion: "Version 1.40.1 - Latest version: ",
             appUpdated: "📅 Updated: December 4, 2026",
             creditLicense: "License: Free / Freeware (open use)",
             creditBug: "🐛 Report a bug",
@@ -5851,7 +5851,7 @@
             errContentPolicy: "Contenido rechazado por el filtro de seguridad del proveedor.",
             errCors: "Solicitud bloqueada por el navegador (CORS).",
             creditDev: "🤖 Desarrollado por Jean-Philippe Theriault",
-            creditVersion: "Versión 1.40.0 - Última versión: ",
+            creditVersion: "Versión 1.40.1 - Última versión: ",
             appUpdated: "📅 Actualizado: 4 de diciembre de 2026",
             creditLicense: "Licencia: Gratis / Freeware (uso libre)",
             creditBug: "🐛 Reportar un error",
@@ -6710,7 +6710,8 @@
             { id: 'gemini-4-hydrogen', name: { fr: 'Gemini 4 Hydrogen (Dernier, rapide, offre gratuite)', en: 'Gemini 4 Hydrogen (Latest, fast, free tier)', es: 'Gemini 4 Hydrogen (Último, rápido, nivel gratuito)' } },
             { id: 'gemini-4-neon', name: { fr: 'Gemini 4 Neon (Code et agents, payant)', en: 'Gemini 4 Neon (Coding and agents, paid)', es: 'Gemini 4 Neon (Código y agentes, de pago)' } },
             { id: 'gemini-4-carbon', name: { fr: 'Gemini 4 Carbon (Le plus puissant, raisonnement)', en: 'Gemini 4 Carbon (Most capable, reasoning)', es: 'Gemini 4 Carbon (El más potente, razonamiento)' } },
-            { id: 'gemini-4-argon', name: { fr: 'Gemini 4 Argon (Raisonnement efficace)', en: 'Gemini 4 Argon (Efficient reasoning)', es: 'Gemini 4 Argon (Razonamiento eficiente)' } },
+            // Argon : redirigé par Google vers Carbon (même prix) le 15/12/2026 → retirer après cette date
+            { id: 'gemini-4-argon', name: { fr: 'Gemini 4 Argon (redirigé vers Carbon le 15 déc. 2026)', en: 'Gemini 4 Argon (moves to Carbon on Dec 15, 2026)', es: 'Gemini 4 Argon (pasa a Carbon el 15 de dic. de 2026)' } },
             { id: 'gemini-3.8-flash', name: { fr: 'Gemini 3.8 Flash', en: 'Gemini 3.8 Flash', es: 'Gemini 3.8 Flash' } },
             { id: 'gemini-3.1-pro-preview', name: { fr: 'Gemini 3.1 Pro (Preview)', en: 'Gemini 3.1 Pro (Preview)', es: 'Gemini 3.1 Pro (Preview)' } },
             { id: 'gemini-3.6-flash', name: { fr: 'Gemini 3.6 Flash', en: 'Gemini 3.6 Flash', es: 'Gemini 3.6 Flash' } },
@@ -6847,15 +6848,15 @@
         upstage: [
             // Upstage (Séoul, Corée du Sud) — compatible OpenAI, api.upstage.ai/v1 (CORS « * », même
             // sur les erreurs, testé 2026-11-03). Texte seul ; langues officielles : anglais, coréen,
-            // japonais. Alias stables (solar-pro4 → solar-pro4-260806, solar-mini4 → solar-mini4-260922).
+            // japonais. Alias stables (solar-pro4 → solar-pro4-260806, solar-mini-4-5 → solar-mini-4-5-261203).
             // Solar Pro 3 / Pro 2 / Mini / Syn arrêtés le 30/10/2026 ; Syn Pro (japonais) écarté.
             { id: 'solar-pro4', name: { fr: 'Solar Pro 4 (Phare, contexte 512k)', en: 'Solar Pro 4 (Flagship, 512k context)', es: 'Solar Pro 4 (Insignia, contexto 512k)' } },
             // Contributor : même modèle que Solar Pro 4 à −70 %, échanges utilisés pour entraîner Solar
-            // (activation par le propriétaire de l'organisation). Mini 4.5 : aperçu à −90 %, renvoyé
-            // automatiquement vers solar-mini-4-5 le 03/12/2026.
+            // (activation par le propriétaire de l'organisation). Mini 4.5 : sorti le 03/12/2026 (l'aperçu
+            // solar-mini-4-5-preview et l'alias solar-mini4 y sont renvoyés ; solar-mini-4-260922 arrêté
+            // le 30/12/2026) ; −90 % en promotion (prix catalogue 0,10 $ / 0,40 $), contexte 512k.
             { id: 'solar-pro-4-contributor', name: { fr: 'Solar Pro 4 Contributor (−70 % — vos échanges entraînent Upstage)', en: 'Solar Pro 4 Contributor (−70% — your chats train Upstage)', es: 'Solar Pro 4 Contributor (−70 % — tus chats entrenan a Upstage)' } },
-            { id: 'solar-mini-4-5-preview', name: { fr: 'Solar Mini 4.5 (Aperçu, −90 %)', en: 'Solar Mini 4.5 (Preview, −90%)', es: 'Solar Mini 4.5 (Vista previa, −90 %)' } },
-            { id: 'solar-mini4', name: { fr: 'Solar Mini 4 (Rapide, très économique)', en: 'Solar Mini 4 (Fast, very low cost)', es: 'Solar Mini 4 (Rápido, muy económico)' } }
+            { id: 'solar-mini-4-5', name: { fr: 'Solar Mini 4.5 (Rapide, très économique, −90 %)', en: 'Solar Mini 4.5 (Fast, very low cost, −90%)', es: 'Solar Mini 4.5 (Rápido, muy económico, −90 %)' } }
         ]
     };
 
@@ -6952,7 +6953,7 @@
         gemini: [
             // Omni : Interactions API (background + polling), audio inclus, durée fixée par le modèle.
             { id: 'gemini-omni-1.2-flash', name: { fr: 'Gemini Omni 1.2 Flash (Dernier, 4 à 15 s, jusqu\'à 4K, avec audio)', en: 'Gemini Omni 1.2 Flash (Latest, 4 to 15 s, up to 4K, with audio)', es: 'Gemini Omni 1.2 Flash (Último, 4 a 15 s, hasta 4K, con audio)' } },
-            { id: 'gemini-omni-1.1-flash', name: { fr: 'Gemini Omni 1.1 Flash (redirigé vers 1.2 le 3 déc. 2026)', en: 'Gemini Omni 1.1 Flash (moves to 1.2 on Dec 3, 2026)', es: 'Gemini Omni 1.1 Flash (pasa a 1.2 el 3 de dic. de 2026)' } }
+            // Omni 1.1 retiré : redirigé par Google vers 1.2 depuis le 03/12/2026 (doc vérifiée le 04/12/2026)
             // Veo 3.1 retirés (arrêt Google le 22/10/2026, remplacés par Omni) ; Veo 2.0 arrêté le
             // 30/06/2026. La branche Veo de VIDEO_ADAPTERS.gemini reste prête pour un futur Veo.
         ],
@@ -7175,7 +7176,7 @@ RULES:
             // Réflexion COUPÉE par défaut (paramètre omis) ; reasoning_effort low → max l'active,
             // none la coupe. Réflexion streamée en delta.reasoning (lue par le parser openai).
             native: [],
-            configurable: ['solar-pro4', 'solar-pro-4-contributor', 'solar-mini-4-5-preview', 'solar-mini4']
+            configurable: ['solar-pro4', 'solar-pro-4-contributor', 'solar-mini-4-5']
         },
         grok: {
             // Grok 4.5+ : raisonnement toujours actif, effort réglable (reasoning.effort). La réflexion
