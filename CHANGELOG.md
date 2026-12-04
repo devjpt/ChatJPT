@@ -8,6 +8,44 @@
   ENGLISH
 ----------------------------------------------------------------
 
+[1.40.0] — 2026-12-04
+  Added
+    - 🔎 Query fan-out: above the answer, the searches the AI ran behind the
+      scenes, with the pages it found and opened, as reported by the
+      provider. Copy button; kept with the conversation, exported (Markdown)
+      and printed (PDF). A menu under the message box sets how many pages
+      are kept per search (all, 50 or 25). Available for OpenAI, Claude,
+      Grok (𝕏 searches included), Perplexity, Meta, DeepSeek, MiniMax,
+      Alibaba (Qwen Deep Research included), Kimi, Mistral and Augure.
+    - Gemini with web search: Google's "search suggestions" chip is now
+      shown below the answer, as Google requires, presented as Gemini's
+      query fan-out. It is never stored, copied or exported (Google's
+      terms).
+    - Mistral: 🌐 web search, with sources and fan-out.
+    - Kimi: 🌐 web search and 🔗 link reading, through Moonshot's official
+      tools. Search results come back encrypted: the links Kimi writes in
+      its answer are listed under "Sources (cited by Kimi)", with the real
+      domain of each address.
+    - Augure: the pages read from pasted links are shown in the fan-out.
+      The 🔗 box is ticked and locked, since Augure always reads links.
+    - Perplexity: the 🌐 box is ticked and locked, since its search is
+      always on.
+  Changed
+    - Gemini Deep Research: progress now follows the agent live (latest
+      step summary). The agent does not share its searches, so it has no
+      fan-out.
+    - Augure Ossington 5 does not read pasted links (real test): its name
+      says so, and a warning appears when you paste a link with it.
+      Rosedale One and Ossington 4.1 do read them.
+  Fixed
+    - Tables: bold, italics, code and links inside cells are now formatted
+      (asterisks were shown as is).
+    - Alibaba Qwen Deep Research: the citation marks DashScope adds at the
+      end of addresses ("#1", "#4#18") are removed from the sources.
+    - Responses API (OpenAI, Grok, Meta, MiniMax, Alibaba): an answer
+      present only at the end of the stream is now shown; an empty answer
+      shows the final state and the events received, to understand why.
+
 [1.39.1] — 2026-12-02
   Fixed
     - Claude, "Read links": Claude can now open up to 15 pages per answer
@@ -1049,6 +1087,48 @@
 ----------------------------------------------------------------
   FRANÇAIS
 ----------------------------------------------------------------
+
+[1.40.0] — 2026-12-04
+  Ajouté
+    - 🔎 Query fan-out : au-dessus de la réponse, les recherches que l'IA a
+      lancées en coulisse, avec les pages trouvées et ouvertes, telles que
+      le fournisseur les déclare. Bouton Copier ; gardées avec la
+      conversation, exportées (Markdown) et imprimées (PDF). Un menu sous la
+      zone de saisie règle le nombre de pages gardées par recherche (toutes,
+      50 ou 25). Disponible pour OpenAI, Claude, Grok (recherches 𝕏
+      comprises), Perplexity, Meta, DeepSeek, MiniMax, Alibaba (Qwen Deep
+      Research compris), Kimi, Mistral et Augure.
+    - Gemini avec recherche web : la puce « Suggestions de recherche » de
+      Google s'affiche maintenant sous la réponse, comme Google l'exige,
+      présentée comme le query fan-out de Gemini. Elle n'est jamais
+      enregistrée, copiée ni exportée (conditions de Google).
+    - Mistral : 🌐 recherche web, avec sources et fan-out.
+    - Kimi : 🌐 recherche web et 🔗 lecture des liens, par les outils
+      officiels de Moonshot. Les résultats de recherche arrivent chiffrés :
+      les liens que Kimi écrit dans sa réponse sont repris sous « Sources
+      (citées par Kimi) », avec le vrai domaine de chaque adresse.
+    - Augure : les pages lues à partir des liens collés s'affichent dans le
+      fan-out. La case 🔗 est cochée et verrouillée, car Augure lit
+      toujours les liens.
+    - Perplexity : la case 🌐 est cochée et verrouillée, car sa recherche
+      est toujours active.
+  Modifié
+    - Deep Research de Gemini : l'avancement suit maintenant l'agent en
+      direct (résumé de la dernière étape). L'agent ne transmet pas ses
+      recherches, donc pas de fan-out.
+    - Augure Ossington 5 ne lit pas les liens collés (test réel) : son nom
+      le dit, et un avertissement s'affiche quand on colle un lien avec lui.
+      Rosedale One et Ossington 4.1, eux, les lisent.
+  Corrigé
+    - Tableaux : le gras, l'italique, le code et les liens dans les
+      cellules sont maintenant mis en forme (les astérisques s'affichaient
+      tels quels).
+    - Qwen Deep Research d'Alibaba : les repères de citation que DashScope
+      ajoute en fin d'adresse (« #1 », « #4#18 ») sont retirés des sources.
+    - API Responses (OpenAI, Grok, Meta, MiniMax, Alibaba) : une réponse
+      présente seulement à la fin du flux s'affiche maintenant ; une
+      réponse vide montre l'état final et les événements reçus, pour
+      comprendre pourquoi.
 
 [1.39.1] — 2026-12-02
   Corrigé
@@ -2179,6 +2259,47 @@
 ----------------------------------------------------------------
   ESPAÑOL
 ----------------------------------------------------------------
+
+[1.40.0] — 2026-12-04
+  Añadido
+    - 🔎 Query fan-out: arriba de la respuesta, las búsquedas que la IA
+      lanzó tras bambalinas, con las páginas encontradas y abiertas, tal
+      como las declara el proveedor. Botón Copiar; se guardan con la
+      conversación, se exportan (Markdown) y se imprimen (PDF). Un menú
+      debajo del cuadro de texto ajusta cuántas páginas se guardan por
+      búsqueda (todas, 50 o 25). Disponible para OpenAI, Claude, Grok
+      (búsquedas 𝕏 incluidas), Perplexity, Meta, DeepSeek, MiniMax, Alibaba
+      (Qwen Deep Research incluido), Kimi, Mistral y Augure.
+    - Gemini con búsqueda web: la etiqueta "Sugerencias de búsqueda" de
+      Google ahora se muestra debajo de la respuesta, como lo exige Google,
+      presentada como el query fan-out de Gemini. Nunca se guarda, copia ni
+      exporta (condiciones de Google).
+    - Mistral: 🌐 búsqueda web, con fuentes y fan-out.
+    - Kimi: 🌐 búsqueda web y 🔗 lectura de enlaces, con las herramientas
+      oficiales de Moonshot. Los resultados de búsqueda llegan cifrados: los
+      enlaces que Kimi escribe en su respuesta se listan en "Fuentes
+      (citadas por Kimi)", con el dominio real de cada dirección.
+    - Augure: las páginas leídas a partir de los enlaces pegados se
+      muestran en el fan-out. La casilla 🔗 está marcada y bloqueada, ya que
+      Augure siempre lee los enlaces.
+    - Perplexity: la casilla 🌐 está marcada y bloqueada, ya que su
+      búsqueda siempre está activa.
+  Cambiado
+    - Deep Research de Gemini: el avance ahora sigue al agente en vivo
+      (resumen del último paso). El agente no comparte sus búsquedas, así
+      que no tiene fan-out.
+    - Augure Ossington 5 no lee los enlaces pegados (prueba real): su
+      nombre lo indica y aparece un aviso al pegar un enlace con él.
+      Rosedale One y Ossington 4.1 sí los leen.
+  Corregido
+    - Tablas: la negrita, la cursiva, el código y los enlaces dentro de las
+      celdas ahora tienen formato (los asteriscos se mostraban tal cual).
+    - Qwen Deep Research de Alibaba: las marcas de cita que DashScope añade
+      al final de las direcciones ("#1", "#4#18") se quitan de las fuentes.
+    - API Responses (OpenAI, Grok, Meta, MiniMax, Alibaba): una respuesta
+      presente solo al final del flujo ahora se muestra; una respuesta vacía
+      muestra el estado final y los eventos recibidos, para entender por
+      qué.
 
 [1.39.1] — 2026-12-02
   Corregido

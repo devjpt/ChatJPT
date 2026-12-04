@@ -2,7 +2,7 @@
   Développé par Jean-Philippe Theriault
   Site : https://www.devjpt.com/
   Licence : Gratuit / Freeware (utilisation libre)
-  Version 1.39.1
+  Version 1.40.0
 -->
 
 
@@ -2106,6 +2106,9 @@
             color: var(--text-muted);
             opacity: 0.8;
         }
+        /* Capacité native, toujours active (Augure 🔗, Perplexity 🌐) : case cochée, non décochable */
+        .websearch-mode-label.native-locked { cursor: default; }
+        .websearch-mode-label.native-locked input { cursor: not-allowed; }
 
         /* Bloc Sources (citations de la recherche web) */
         .sources-block {
@@ -2155,6 +2158,61 @@
             font-size: 0.72rem;
             flex-shrink: 0;
         }
+
+        /* 🔎 Fan-out : recherches et pages déclarées par le fournisseur (au-dessus de la réponse) */
+        .fanout-block {
+            margin: 0 0 10px;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+        .fanout-block .sources-summary { display: flex; align-items: center; gap: 8px; }
+        /* Ligne 🔎 sous la saisie : variante Gemini (puce Google, rien à régler) */
+        .fanout-hint-gemini { display: none; cursor: help; }
+        #fanout-mode-container.gemini .fanout-hint-gemini { display: inline; }
+        #fanout-mode-container.gemini .fanout-hint-default,
+        #fanout-mode-container.gemini #fanout-max-select { display: none; }
+        .fanout-block summary:focus:not(:focus-visible) { outline: none; }   /* contour au clavier seulement */
+        .fanout-block.live .sources-summary::after { content: '…'; }
+        .fanout-copy {
+            margin-left: auto;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            padding: 1px 8px;
+            cursor: pointer;
+        }
+        .fanout-copy:hover { color: var(--text); }
+        .fanout-list { margin: 8px 0 2px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .fanout-list > li { display: flex; flex-direction: column; gap: 2px; }
+        .fanout-line { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+        .fanout-icon { flex-shrink: 0; }
+        .fanout-query { color: var(--text); word-break: break-word; }
+        .fanout-none { color: var(--text-dim); font-style: italic; }
+        .fanout-line a { color: var(--accent-light); text-decoration: none; word-break: break-all; }
+        .fanout-line a:hover { text-decoration: underline; }
+        .fanout-err { color: var(--error); font-size: 0.72rem; }
+        .fanout-results { margin-left: 22px; }
+        .fanout-results > summary { cursor: pointer; color: var(--text-dim); font-size: 0.72rem; list-style: none; user-select: none; }
+        .fanout-results > summary::-webkit-details-marker { display: none; }
+        .fanout-results .sources-list { margin-top: 4px; gap: 3px; }
+        /* Puce « Suggestions de recherche » de Google (Gemini + Google Search) : affichée telle quelle */
+        .gsearch-wrap { margin-top: 12px; white-space: normal; max-width: 100%; }   /* pre-wrap hérité traverserait le Shadow DOM */
+        .gsearch-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.78rem; color: var(--text-muted); }
+        .gsearch-label { cursor: help; }
+        .gsearch-nav {
+            background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--text-muted);
+            font-size: 0.9rem; line-height: 1; padding: 2px 9px; cursor: pointer;
+        }
+        .gsearch-head .gsearch-nav:first-of-type { margin-left: auto; }
+        .gsearch-list { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+        .gsearch-row { display: flex; align-items: center; gap: 6px; }
+        .gsearch-row .gsearch-entry { flex: 1; min-width: 0; }
+        .gsearch-nav:hover:not(:disabled) { color: var(--text); }
+        .gsearch-nav:disabled { opacity: 0.35; cursor: default; }
 
         .thinking-mode-label {
             font-size: 0.75rem;
@@ -2209,6 +2267,9 @@
 
         /* ===== THINKING BLOCK IN MESSAGES ===== */
         .thinking-block {
+            /* La bulle est en pre-wrap : sans ceci, l'indentation du gabarit HTML du bloc devenait
+               de grandes bandes vides au-dessus et au-dessous de « Réflexion terminée » */
+            white-space: normal;
             margin-bottom: 12px;
             border: 1px dashed var(--border);
             border-radius: var(--radius-sm);
@@ -2666,6 +2727,16 @@
             }
             .msg-content tbody tr:nth-child(even) td { background: #f8f8fc; }
             .msg-content tbody tr:hover td { background: transparent; }
+            /* 🔎 Fan-out et Sources : dépliés par beforeprint, adresse complète écrite sous chaque lien */
+            .fanout-copy, .gsearch-nav { display: none !important; }
+            /* Recherches et suggestions Google : jamais copiées (conditions du Grounding with Google Search) */
+            .gsearch-wrap { display: none !important; }
+            .fanout-block, .sources-block { break-inside: auto; }
+            .sources-list .source-link { flex-wrap: wrap; }
+            .sources-list a[href^="http"]::after {   /* résultats du fan-out + Sources (les lignes 📄 / 🔍 montrent déjà l'adresse) */
+                content: attr(href); display: block; flex-basis: 100%;
+                font-size: 0.68rem; color: #555; word-break: break-all;
+            }
         }
 
         /* === P0-3 FIX: CSS classes replacing inline styles (DOMPurify hardening) === */
@@ -2833,7 +2904,7 @@
 <div class="config-header">
     <div class="app-title-block">
         <h1 class="app-title">🤖 ChatJPT</h1>
-        <span class="app-updated" data-i18n="appUpdated">📅 Mis à jour : 2 décembre 2026</span>
+        <span class="app-updated" data-i18n="appUpdated">📅 Mis à jour : 4 décembre 2026</span>
     </div>
     <div class="keys-panel" id="keys-panel">
         <button type="button" class="keys-toggle" id="keys-toggle" aria-expanded="true" aria-controls="keys-body">
@@ -3635,6 +3706,20 @@
             </label>
             <span class="websearch-hint" data-i18n="readLinksHint">consomme plus de tokens (lit la page)</span>
         </div>
+        <!-- 🔎 Query fan-out : visible seulement si le modèle choisi déclare ses recherches (FANOUT_PROVIDERS) -->
+        <div class="websearch-mode-container" id="fanout-mode-container">
+            <label class="websearch-mode-label" for="fanout-max-select" title="Query fan-out : les recherches que l'IA lance en coulisse pour répondre." data-i18n-title="fanoutCtlTitle">
+                <span class="websearch-label-text" data-i18n="fanoutCtlLabel">🔎 Query fan-out</span>
+            </label>
+            <select id="fanout-max-select" class="thinking-budget-select" title="Pages trouvées gardées par recherche" data-i18n-title="fanoutMaxTitle">
+                <option value="0" data-i18n="fanoutAll">Toutes les pages</option>
+                <option value="50" data-i18n="fanout50">50 pages max</option>
+                <option value="25" data-i18n="fanout25">25 pages max</option>
+            </select>
+            <span class="websearch-hint fanout-hint-default" data-i18n="fanoutCtlHint">recherches de l'IA affichées au-dessus de la réponse</span>
+            <!-- Gemini : pas de bloc 🔎, ses requêtes sont dans la puce Google imposée (classe .gemini) -->
+            <span class="websearch-hint fanout-hint-gemini" data-i18n="fanoutGeminiHint" title="Google impose d'afficher ses suggestions de recherche telles quelles, sous la réponse." data-i18n-title="fanoutGeminiTitle">Gemini : requêtes dans la puce Google, sous la réponse</span>
+        </div>
         <div class="ai-disclaimer" data-i18n="aiDisclaimer">
             L'IA peut faire des erreurs. Pensez à vérifier les informations importantes.
         </div>
@@ -3922,8 +4007,8 @@
             errContentPolicy: "Contenu refusé par le filtre de sécurité du fournisseur.",
             errCors: "Requête bloquée par le navigateur (CORS).",
             creditDev: "🤖 Développé par Jean-Philippe Theriault",
-            creditVersion: "Version 1.39.1 - Dernière version : ",
-            appUpdated: "📅 Mis à jour : 2 décembre 2026",
+            creditVersion: "Version 1.40.0 - Dernière version : ",
+            appUpdated: "📅 Mis à jour : 4 décembre 2026",
             creditLicense: "Licence : Gratuit / Freeware (utilisation libre)",
             creditBug: "🐛 Signaler un bug",
             creditCoffee: "☕ Offrez-moi un café",
@@ -4057,7 +4142,7 @@
             drSendEdit: "Envoyer",
             drEditPh: "ex. Concentre-toi sur le Canada et les 5 dernières années",
             drDropped: "Plan abandonné : aucune recherche lancée.",
-            drRunning: "🔬 Recherche en cours — {min} min · {n} recherches web",
+            drRunning: "🔬 Recherche en cours — {min} min",
             drLastStep: "Dernière étape : ",
             drKeepGoing: "Tu peux continuer à utiliser ChatJPT : la recherche se poursuit chez Google. Si tu fermes la page, le suivi reprend quand tu rouvres cette conversation.",
             drStop: "⏹ Arrêter la recherche",
@@ -4272,6 +4357,8 @@
             webSearchLabel: "🌐 Recherche web + sources",
             webSearchHint: "consomme plus de tokens (+ frais de recherche)",
             webSearchTitle: "Le modèle cherche le web en temps réel et affiche ses sources.",
+            webSearchNativeHint: "🔒 toujours active chez Perplexity",
+            webSearchNativeTitle: "Perplexity cherche toujours sur le web et cite ses sources : la recherche ne peut pas être désactivée.",
             xSearchLabel: "𝕏 Recherche sur X",
             xSearchHint: "≈ 5 $ pour 1 000 publications lues",
             xSearchTitle: "Grok cherche dans les publications et profils de X (Twitter) en temps réel et cite les publications. Facturé par xAI environ 5 $ pour 1 000 publications et 10 $ pour 1 000 profils lus (souvent 10 à 20 publications par question), en plus des tokens.",
@@ -4301,7 +4388,34 @@
             readLinksLabel: "🔗 Lire les liens collés",
             readLinksHint: "consomme plus de tokens (lit la page)",
             readLinksTitle: "Le modèle ouvre et lit les liens (URL) que vous collez dans votre message.",
+            readLinksNativeHint: "🔒 toujours active chez Augure",
+            readLinksNativeTitle: "La passerelle d'Augure lit d'office les liens (URL) collés dans votre message : la lecture ne peut pas être désactivée. Exception : Ossington 5, qui ne lit pas les liens.",
             sourcesTitle: "Sources",
+            sourcesCitedBy: "Sources (citées par {p})",
+            sourcesCitedTip: "Liens écrits par l'IA dans sa réponse. Le fournisseur ne transmet pas les résultats de recherche (chiffrés) : ChatJPT ne peut pas vérifier que la page correspond au texte du lien. Le domaine affiché en gris est celui de l'adresse réelle.",
+            fanoutTitle: "Query fan-out (selon {p})",
+            fanoutTip: "Query fan-out : les recherches web que l'IA a lancées en coulisse pour cette réponse, avec les pages trouvées et ouvertes, telles que le fournisseur les déclare. « Ouverte » selon le fournisseur ne garantit pas que le site a reçu la visite (il peut s'agir d'une copie en cache).",
+            fanoutCtlLabel: "🔎 Query fan-out",
+            fanoutCtlTitle: "Query fan-out : les sous-recherches que l'IA lance en coulisse pour répondre (terme employé par Google pour AI Mode, repris en SEO et GEO). Ce modèle les déclare : ChatJPT affiche ses requêtes, les pages trouvées et les pages ouvertes au-dessus de la réponse, quand 🌐 ou 🔗 est coché (Perplexity : toujours).",
+            fanoutCtlHint: "recherches de l'IA affichées au-dessus de la réponse",
+            fanoutMaxTitle: "Pages trouvées gardées pour chaque recherche (s'applique aux prochaines réponses)",
+            fanoutAll: "Toutes les pages", fanout50: "50 pages max", fanout25: "25 pages max",
+            fanoutGeminiHint: "Gemini : requêtes dans la puce Google, sous la réponse",
+            fanoutGeminiTitle: "Google impose d'afficher ses suggestions de recherche telles quelles, sous la réponse. Elles ne montrent que les requêtes liées aux sources citées (les recherches intermédiaires n'y figurent pas).",
+            gsearchLabel: "🔎 Query fan-out (selon Google) — suggestions de recherche",
+            gsearchTip: "Les requêtes que Gemini a lancées sur Google, liées aux sources citées (les recherches intermédiaires n'y figurent pas). Un clic ouvre la recherche Google. Affichées telles quelles et jamais conservées, comme l'exigent les conditions de Google.",
+            fanoutXTip: "Recherche de publications sur X (𝕏). xAI ne renvoie pas les publications trouvées : elles apparaissent dans les sources si Grok les cite.",
+            fanoutXUserTip: "Recherche de comptes sur X (𝕏)",
+            gsearchPrev: "Suggestions précédentes",
+            gsearchNext: "Suggestions suivantes",
+            fanoutSearch1: "recherche", fanoutSearchN: "recherches",
+            fanoutOpen1: "page ouverte", fanoutOpenN: "pages ouvertes",
+            fanoutFind1: "recherche dans une page", fanoutFindN: "recherches dans une page",
+            fanoutNoQuery: "requête non communiquée", fanoutPending: "recherche en cours", fanoutXHidden: "recherche sur X — requête non communiquée par xAI",
+            fanoutResult1: "1 résultat", fanoutResultN: "{n} résultats",
+            fanoutAllResults: "{n} pages trouvées pour l'ensemble des recherches",
+            fanoutFindIn: "« {pattern} » dans", fanoutFailed: "échec : {code}", fanoutUnreadable: "page illisible",
+            fanoutCopy: "📋 Copier",
             thinkingLabel: "🧠 Réflexion étendue",
             thinkingBudget: "Profondeur",
             thinkingNative: "🧠 Réflexion intégrée",
@@ -4324,6 +4438,7 @@
             ocrNoVision: "⚠️ Le modèle sélectionné ({model}) ne lit pas les images. Choisis un modèle qui les lit (GPT, Claude, Gemini, Grok, Qwen3.8…), puis joins le PDF à nouveau.",
             imgNoVisionAttach: "⚠️ {model} ne lit pas les images : elles ne lui seront pas envoyées. Choisis un modèle qui les lit pour les analyser.",
             imgNoVisionSend: "⚠️ {model} ne lit pas les images : message envoyé sans elles.",
+            augureNoLinks: "⚠️ {model} ne lit pas les liens collés : sa réponse ne vient pas de la page, même s'il dit la résumer. Choisis Rosedale One pour qu'Augure lise la page.",
             ocrNoOcrPerplexity: "La transcription n'est pas proposée avec Perplexity (chaque requête lancerait des recherches web). Choisis un autre fournisseur pour transcrire, ou joins les pages comme images.",
             ocrNeedKey: "⚠️ Clé API manquante pour {provider} : ajoute-la pour transcrire ce PDF.",
             ocrCancel: "Annuler",
@@ -4814,8 +4929,8 @@
             errContentPolicy: "Content rejected by provider's safety filter.",
             errCors: "Request blocked by the browser (CORS).",
             creditDev: "🤖 Developed by Jean-Philippe Theriault",
-            creditVersion: "Version 1.39.1 - Latest version: ",
-            appUpdated: "📅 Updated: December 2, 2026",
+            creditVersion: "Version 1.40.0 - Latest version: ",
+            appUpdated: "📅 Updated: December 4, 2026",
             creditLicense: "License: Free / Freeware (open use)",
             creditBug: "🐛 Report a bug",
             creditCoffee: "☕ Buy me a coffee",
@@ -4949,7 +5064,7 @@
             drSendEdit: "Send",
             drEditPh: "e.g. Focus on Canada and the last 5 years",
             drDropped: "Plan dropped: no research started.",
-            drRunning: "🔬 Research in progress — {min} min · {n} web searches",
+            drRunning: "🔬 Research in progress — {min} min",
             drLastStep: "Latest step: ",
             drKeepGoing: "You can keep using ChatJPT: the research continues at Google. If you close the page, tracking resumes when you reopen this conversation.",
             drStop: "⏹ Stop the research",
@@ -5164,6 +5279,8 @@
             webSearchLabel: "🌐 Web search + sources",
             webSearchHint: "uses more tokens (+ search fees)",
             webSearchTitle: "The model searches the web in real time and shows its sources.",
+            webSearchNativeHint: "🔒 always on with Perplexity",
+            webSearchNativeTitle: "Perplexity always searches the web and cites its sources: search cannot be turned off.",
             xSearchLabel: "𝕏 Search on X",
             xSearchHint: "≈ $5 per 1,000 posts read",
             xSearchTitle: "Grok searches X (Twitter) posts and profiles in real time and cites the posts. Billed by xAI about $5 per 1,000 posts and $10 per 1,000 profiles read (often 10 to 20 posts per question), on top of tokens.",
@@ -5193,7 +5310,34 @@
             readLinksLabel: "🔗 Read pasted links",
             readLinksHint: "uses more tokens (reads the page)",
             readLinksTitle: "The model opens and reads the links (URLs) you paste in your message.",
+            readLinksNativeHint: "🔒 always on with Augure",
+            readLinksNativeTitle: "Augure's gateway always reads the links (URLs) pasted in your message: reading cannot be turned off. Exception: Ossington 5, which does not read links.",
             sourcesTitle: "Sources",
+            sourcesCitedBy: "Sources (cited by {p})",
+            sourcesCitedTip: "Links written by the AI in its answer. The provider does not share the search results (encrypted), so ChatJPT cannot check that the page matches the link text. The domain shown in grey is the one of the real address.",
+            fanoutTitle: "Query fan-out (as reported by {p})",
+            fanoutTip: "Query fan-out: the web searches the AI ran behind the scenes for this answer, with the pages found and opened, as reported by the provider. \"Opened\" according to the provider does not guarantee the site received the visit (it may be a cached copy).",
+            fanoutCtlLabel: "🔎 Query fan-out",
+            fanoutCtlTitle: "Query fan-out: the sub-searches the AI runs behind the scenes to answer (the term Google uses for AI Mode, now common in SEO and GEO). This model reports them: ChatJPT shows its queries, the pages found and the pages opened above the answer when 🌐 or 🔗 is checked (Perplexity: always).",
+            fanoutCtlHint: "the AI's searches shown above the answer",
+            fanoutMaxTitle: "Pages found kept for each search (applies to the next answers)",
+            fanoutAll: "All pages", fanout50: "50 pages max", fanout25: "25 pages max",
+            fanoutGeminiHint: "Gemini: queries in the Google chip, below the answer",
+            fanoutGeminiTitle: "Google requires its search suggestions to be shown as is, below the answer. They only show the queries linked to the cited sources (intermediate searches are not included).",
+            gsearchLabel: "🔎 Query fan-out (as reported by Google) — search suggestions",
+            gsearchTip: "The queries Gemini ran on Google, linked to the cited sources (intermediate searches are not included). A click opens the Google search. Shown as is and never stored, as Google's terms require.",
+            fanoutXTip: "Search for posts on X (𝕏). xAI does not return the posts found: they appear in the sources if Grok cites them.",
+            fanoutXUserTip: "Search for accounts on X (𝕏)",
+            gsearchPrev: "Previous suggestions",
+            gsearchNext: "Next suggestions",
+            fanoutSearch1: "search", fanoutSearchN: "searches",
+            fanoutOpen1: "page opened", fanoutOpenN: "pages opened",
+            fanoutFind1: "search in a page", fanoutFindN: "searches in a page",
+            fanoutNoQuery: "query not disclosed", fanoutPending: "searching", fanoutXHidden: "search on X — query not disclosed by xAI",
+            fanoutResult1: "1 result", fanoutResultN: "{n} results",
+            fanoutAllResults: "{n} pages found across all searches",
+            fanoutFindIn: "“{pattern}” in", fanoutFailed: "failed: {code}", fanoutUnreadable: "page could not be read",
+            fanoutCopy: "📋 Copy",
             thinkingLabel: "🧠 Extended Thinking",
             thinkingBudget: "Depth",
             thinkingNative: "🧠 Built-in Thinking",
@@ -5216,6 +5360,7 @@
             ocrNoVision: "⚠️ The selected model ({model}) cannot read images. Pick a model that can (GPT, Claude, Gemini, Grok, Qwen3.8…), then attach the PDF again.",
             imgNoVisionAttach: "⚠️ {model} cannot read images: they won't be sent to it. Pick a model that can read them to analyze them.",
             imgNoVisionSend: "⚠️ {model} cannot read images: message sent without them.",
+            augureNoLinks: "⚠️ {model} does not read pasted links: its answer does not come from the page, even if it claims to summarize it. Pick Rosedale One so Augure reads the page.",
             ocrNoOcrPerplexity: "Transcription is not offered with Perplexity (each request would run web searches). Pick another provider to transcribe, or attach the pages as images.",
             ocrNeedKey: "⚠️ Missing API key for {provider}: add it to transcribe this PDF.",
             ocrCancel: "Cancel",
@@ -5706,8 +5851,8 @@
             errContentPolicy: "Contenido rechazado por el filtro de seguridad del proveedor.",
             errCors: "Solicitud bloqueada por el navegador (CORS).",
             creditDev: "🤖 Desarrollado por Jean-Philippe Theriault",
-            creditVersion: "Versión 1.39.1 - Última versión: ",
-            appUpdated: "📅 Actualizado: 2 de diciembre de 2026",
+            creditVersion: "Versión 1.40.0 - Última versión: ",
+            appUpdated: "📅 Actualizado: 4 de diciembre de 2026",
             creditLicense: "Licencia: Gratis / Freeware (uso libre)",
             creditBug: "🐛 Reportar un error",
             creditCoffee: "☕ Invítame un café",
@@ -5841,7 +5986,7 @@
             drSendEdit: "Enviar",
             drEditPh: "ej. Concéntrate en Canadá y los últimos 5 años",
             drDropped: "Plan descartado: no se inició ninguna investigación.",
-            drRunning: "🔬 Investigación en curso — {min} min · {n} búsquedas web",
+            drRunning: "🔬 Investigación en curso — {min} min",
             drLastStep: "Último paso: ",
             drKeepGoing: "Puedes seguir usando ChatJPT: la investigación continúa en Google. Si cierras la página, el seguimiento se reanuda al volver a abrir esta conversación.",
             drStop: "⏹ Detener la investigación",
@@ -6056,6 +6201,8 @@
             webSearchLabel: "🌐 Búsqueda web + fuentes",
             webSearchHint: "consume más tokens (+ costos de búsqueda)",
             webSearchTitle: "El modelo busca en la web en tiempo real y muestra sus fuentes.",
+            webSearchNativeHint: "🔒 siempre activa con Perplexity",
+            webSearchNativeTitle: "Perplexity siempre busca en la web y cita sus fuentes: la búsqueda no se puede desactivar.",
             xSearchLabel: "𝕏 Búsqueda en X",
             xSearchHint: "≈ 5 $ por 1 000 publicaciones leídas",
             xSearchTitle: "Grok busca en las publicaciones y perfiles de X (Twitter) en tiempo real y cita las publicaciones. xAI cobra unos 5 $ por 1 000 publicaciones y 10 $ por 1 000 perfiles leídos (a menudo 10 a 20 publicaciones por pregunta), además de los tokens.",
@@ -6085,7 +6232,34 @@
             readLinksLabel: "🔗 Leer enlaces pegados",
             readLinksHint: "consume más tokens (lee la página)",
             readLinksTitle: "El modelo abre y lee los enlaces (URL) que pegas en tu mensaje.",
+            readLinksNativeHint: "🔒 siempre activa con Augure",
+            readLinksNativeTitle: "La pasarela de Augure siempre lee los enlaces (URL) que pegas en tu mensaje: la lectura no se puede desactivar. Excepción: Ossington 5, que no lee enlaces.",
             sourcesTitle: "Fuentes",
+            sourcesCitedBy: "Fuentes (citadas por {p})",
+            sourcesCitedTip: "Enlaces escritos por la IA en su respuesta. El proveedor no comparte los resultados de búsqueda (cifrados), así que ChatJPT no puede verificar que la página corresponda al texto del enlace. El dominio en gris es el de la dirección real.",
+            fanoutTitle: "Query fan-out (según {p})",
+            fanoutTip: "Query fan-out: las búsquedas web que la IA lanzó tras bambalinas para esta respuesta, con las páginas encontradas y abiertas, tal como las declara el proveedor. \"Abierta\" según el proveedor no garantiza que el sitio haya recibido la visita (puede ser una copia en caché).",
+            fanoutCtlLabel: "🔎 Query fan-out",
+            fanoutCtlTitle: "Query fan-out: las subbúsquedas que la IA lanza tras bambalinas para responder (término que usa Google para AI Mode, retomado en SEO y GEO). Este modelo las declara: ChatJPT muestra sus consultas, las páginas encontradas y las páginas abiertas arriba de la respuesta cuando 🌐 o 🔗 está marcado (Perplexity: siempre).",
+            fanoutCtlHint: "búsquedas de la IA mostradas arriba de la respuesta",
+            fanoutMaxTitle: "Páginas encontradas que se guardan por búsqueda (se aplica a las próximas respuestas)",
+            fanoutAll: "Todas las páginas", fanout50: "50 páginas máx.", fanout25: "25 páginas máx.",
+            fanoutGeminiHint: "Gemini: consultas en la etiqueta de Google, debajo de la respuesta",
+            fanoutGeminiTitle: "Google exige mostrar sus sugerencias de búsqueda tal cual, debajo de la respuesta. Solo muestran las consultas vinculadas a las fuentes citadas (las búsquedas intermedias no aparecen).",
+            gsearchLabel: "🔎 Query fan-out (según Google) — sugerencias de búsqueda",
+            gsearchTip: "Las consultas que Gemini hizo en Google, vinculadas a las fuentes citadas (las búsquedas intermedias no aparecen). Un clic abre la búsqueda de Google. Se muestran tal cual y nunca se guardan, como exigen las condiciones de Google.",
+            fanoutXTip: "Búsqueda de publicaciones en X (𝕏). xAI no devuelve las publicaciones encontradas: aparecen en las fuentes si Grok las cita.",
+            fanoutXUserTip: "Búsqueda de cuentas en X (𝕏)",
+            gsearchPrev: "Sugerencias anteriores",
+            gsearchNext: "Sugerencias siguientes",
+            fanoutSearch1: "búsqueda", fanoutSearchN: "búsquedas",
+            fanoutOpen1: "página abierta", fanoutOpenN: "páginas abiertas",
+            fanoutFind1: "búsqueda en una página", fanoutFindN: "búsquedas en una página",
+            fanoutNoQuery: "consulta no comunicada", fanoutPending: "buscando", fanoutXHidden: "búsqueda en X — consulta no comunicada por xAI",
+            fanoutResult1: "1 resultado", fanoutResultN: "{n} resultados",
+            fanoutAllResults: "{n} páginas encontradas en el conjunto de búsquedas",
+            fanoutFindIn: "«{pattern}» en", fanoutFailed: "error: {code}", fanoutUnreadable: "página ilegible",
+            fanoutCopy: "📋 Copiar",
             thinkingLabel: "🧠 Razonamiento extendido",
             thinkingBudget: "Profundidad",
             thinkingNative: "🧠 Razonamiento integrado",
@@ -6108,6 +6282,7 @@
             ocrNoVision: "⚠️ El modelo seleccionado ({model}) no lee imágenes. Elige un modelo que las lea (GPT, Claude, Gemini, Grok, Qwen3.8…) y adjunta el PDF de nuevo.",
             imgNoVisionAttach: "⚠️ {model} no lee imágenes: no se le enviarán. Elige un modelo que las lea para analizarlas.",
             imgNoVisionSend: "⚠️ {model} no lee imágenes: mensaje enviado sin ellas.",
+            augureNoLinks: "⚠️ {model} no lee los enlaces pegados: su respuesta no viene de la página, aunque diga resumirla. Elige Rosedale One para que Augure lea la página.",
             ocrNoOcrPerplexity: "La transcripción no está disponible con Perplexity (cada solicitud lanzaría búsquedas web). Elige otro proveedor para transcribir, o adjunta las páginas como imágenes.",
             ocrNeedKey: "⚠️ Falta la clave API de {provider}: agrégala para transcribir este PDF.",
             ocrCancel: "Cancelar",
@@ -6590,7 +6765,7 @@
             // Augure (Montréal, Canada) — API compatible OpenAI api.augureai.ca/v1 (CORS ouvert, testé
             // 2026-10-25). Hébergement Canada / UE, jamais aux États-Unis. Ossington 4 (10 req/min)
             // et les modèles « Augure Open » en aperçu (GLM, Qwen, déjà offerts via Alibaba) écartés.
-            { id: 'ossington-5', name: { fr: 'Ossington 5 (Dernier, raisonnement)', en: 'Ossington 5 (Latest, reasoning)', es: 'Ossington 5 (Último, razonamiento)' } },
+            { id: 'ossington-5', name: { fr: 'Ossington 5 (Dernier, raisonnement, ne lit pas les liens)', en: 'Ossington 5 (Latest, reasoning, does not read links)', es: 'Ossington 5 (Último, razonamiento, no lee enlaces)' } },
             { id: 'rosedale-1', name: { fr: 'Rosedale One (Premium, contexte 1M)', en: 'Rosedale One (Premium, 1M context)', es: 'Rosedale One (Premium, contexto 1M)' } },
             { id: 'tofino-3', name: { fr: 'Tofino 3 (Rapide, économique)', en: 'Tofino 3 (Fast, low cost)', es: 'Tofino 3 (Rápido, económico)' } },
             { id: 'ossington-4-1', name: { fr: 'Ossington 4.1 (Droit canadien, français du Québec)', en: 'Ossington 4.1 (Canadian law, Quebec French)', es: 'Ossington 4.1 (Derecho canadiense, francés de Quebec)' } }
@@ -7166,7 +7341,10 @@ RULES:
     // Gemini (grounding) + Grok (Agent Tools) + Claude/OpenAI (web_search tool).
     // Qwen/DeepSeek absents : DashScope n'expose pas les sources en mode compatible
     // OpenAI (testé), et DeepSeek n'a pas de recherche native.
-    const WEB_SEARCH_SUPPORT = { gemini: true, grok: true, claude: true, openai: true, meta: true, minimax: true, qwen: true, deepseek: true };
+    // Kimi : outils officiels web-search (🌐) et fetch (🔗) de la Formula API (callKimiFormulaStream), CORS ouvert
+    // (testé 2026-12-03) ; l'ancien point d'accès direct /v1/tools/fetch, lui, est fermé au CORS.
+    // Mistral : API Conversations (callMistralConversationStream) ; pas de 🔗 (open_url non disponible comme outil).
+    const WEB_SEARCH_SUPPORT = { gemini: true, grok: true, claude: true, openai: true, meta: true, minimax: true, qwen: true, deepseek: true, kimi: true, mistral: true };
     // Qwen : outils web_search / web_extractor de l'API Responses (sources dans web_search_call) ;
     // le Chat Completions ne renvoie pas les sources → seuls ces modèles, routés vers Responses.
     // Modèles Qwen sans web_extractor (🔗 masqué). Qwen4 Max retiré le 27/11/2026 : la doc le recommande désormais.
@@ -7185,7 +7363,8 @@ RULES:
     // OpenAI/Grok via l'outil web_search (qui sait aussi ouvrir une URL — ces deux API n'ont
     // pas de primitive de lecture distincte). Mêmes fournisseurs que la recherche web ;
     // DeepSeek/Qwen absents (aucun outil de lecture). Modes texte uniquement.
-    const READ_LINK_SUPPORT = { gemini: true, grok: true, claude: true, openai: true, qwen: true, deepseek: true };
+    // Kimi : outil officiel moonshot/fetch (Formula API, comme sa recherche web).
+    const READ_LINK_SUPPORT = { gemini: true, grok: true, claude: true, openai: true, qwen: true, deepseek: true, kimi: true };
 
     const SYSTEM_PROMPTS = {
         // Transcription OCR des PDF scannés (mode interne, jamais affiché : utilisé page par page
@@ -8218,10 +8397,41 @@ A small follow-up tweak the user asks for can be done right away without a new p
             } else {
                 show = supportsWebSearch(providerSelect.value, currentMode, modelSelect.value) && !DR_AGENTS.includes(modelSelect.value);
             }
-            webSearchModeContainer.classList.toggle('show', show);
+            // Perplexity : recherche toujours active → case cochée et grisée (sauf si l'autre modèle comparé a le réglage)
+            const locked = !show && toggleTargets().some(t => nativeWebSearch(t.provider));
+            webSearchModeContainer.classList.toggle('show', show || locked);
+            applyNativeLock(webSearchModeContainer, webSearchModeCb, locked, webSearchEnabled, 'webSearch');
         }
         // Le toggle « lire les liens » suit la même logique d'affichage.
         updateReadLinksUI();
+    }
+
+    // ===== Capacités NATIVES (toujours actives, aucun réglage) : case cochée, grisée, infobulle explicative =====
+    // Augure : la passerelle lit d'office les liens collés (sauf AUGURE_NO_LINKS) ; Perplexity : recherche toujours
+    // active. La préférence de l'utilisateur (ai_web_search / ai_read_links) n'est pas touchée.
+    const nativeReadLinks = (p, m) => p === 'augure' && !AUGURE_NO_LINKS.includes(m) && WEB_SEARCH_MODES.includes(currentMode);
+    const nativeWebSearch = p => p === 'perplexity' && WEB_SEARCH_MODES.includes(currentMode);
+    function toggleTargets() {
+        return (compareMode && (currentMode === 'chat' || currentMode === 'code'))
+            ? [parseCompareValue(compareModelA ? compareModelA.value : ''), parseCompareValue(compareModelB ? compareModelB.value : '')]
+            : [{ provider: providerSelect.value, model: modelSelect.value }];
+    }
+    // base = 'webSearch' | 'readLinks' → clés I18N <base>Title / Hint et <base>NativeTitle / NativeHint
+    function applyNativeLock(container, cb, locked, enabled, base) {
+        if (!container || !cb) return;
+        const label = container.querySelector('.websearch-mode-label'), hint = container.querySelector('.websearch-hint');
+        const t = I18N[currentLang];
+        cb.checked = locked ? true : !!enabled;
+        cb.disabled = !!locked;
+        if (label) {
+            label.classList.toggle('native-locked', !!locked);
+            label.setAttribute('data-i18n-title', base + (locked ? 'NativeTitle' : 'Title'));
+            if (t[label.getAttribute('data-i18n-title')]) label.title = t[label.getAttribute('data-i18n-title')];
+        }
+        if (hint) {
+            hint.setAttribute('data-i18n', base + (locked ? 'NativeHint' : 'Hint'));
+            if (t[hint.getAttribute('data-i18n')]) hint.innerHTML = t[hint.getAttribute('data-i18n')];
+        }
     }
 
     function updateReadLinksUI() {
@@ -8234,7 +8444,10 @@ A small follow-up tweak the user asks for can be done right away without a new p
         } else {
             show = supportsReadLinks(providerSelect.value, currentMode, modelSelect.value);
         }
-        readLinksModeContainer.classList.toggle('show', show);
+        // Augure (sauf Ossington 5) : lecture d'office → case cochée et grisée
+        const locked = !show && toggleTargets().some(t => nativeReadLinks(t.provider, t.model));
+        readLinksModeContainer.classList.toggle('show', show || locked);
+        applyNativeLock(readLinksModeContainer, readLinksModeCb, locked, readLinksEnabled, 'readLinks');
         updateUltrafastUI();
     }
     // ⚡ Ultrafast (service_tier d'OpenAI, GPT-6 Astra et GPT-6.1 Sol, 6× le prix) : modes texte seulement
@@ -8264,7 +8477,26 @@ A small follow-up tweak the user asks for can be done right away without a new p
         $('pdfnative-mode-container')?.classList.toggle('show', either((p, m) => p === 'claude' || (p === 'qwen' && QWEN_PDF_MODELS.includes(m))));
         $('xsearch-mode-container')?.classList.toggle('show', either(p => p === 'grok'));
         $('grokprio-mode-container')?.classList.toggle('show', either(p => p === 'grok'));
+        // 🔎 Query fan-out : le modèle choisi déclare ses recherches → réglage visible (sert aussi d'indicateur).
+        // Gemini seul : ligne gardée, mais renvoie à la puce Google (pas de menu)
+        const fanoutBox = $('fanout-mode-container');
+        if (fanoutBox) {
+            const real = either(fanoutCapable), gem = either(fanoutGemini);
+            fanoutBox.classList.toggle('show', real || gem);
+            fanoutBox.classList.toggle('gemini', gem && !real);
+        }
     }
+    // 🔎 Fournisseurs dont le flux déclare les recherches (Gemini exclu : puce Google, voir buildFanoutBlock).
+    // Tous vérifiés en réel par l'utilisateur le 03/12/2026 (Gemini : puce Google aussi).
+    const FANOUT_PROVIDERS = ['openai', 'claude', 'grok', 'perplexity', 'meta', 'deepseek', 'minimax', 'qwen', 'kimi', 'mistral', 'augure'];   // 1.40 : Mistral et Augure (pages des liens collés) validés en réel le 04/12/2026 ; Kimi : recherche, lecture (🔗) et 🌐 + 🔗 validées en réel le 04/12/2026
+    // Qwen Deep Research : recherches toujours actives (pas de 🌐). Gemini Deep Research exclu : l'agent ne
+    // transmet ni ses recherches ni ses suggestions Google (diagnostic réel du 03/12/2026)
+    const fanoutCapable = (p, m) => FANOUT_PROVIDERS.includes(p) && (m === 'qwen-deep-research' || (!DR_AGENTS.includes(m)
+        && (p === 'perplexity' || p === 'augure' || supportsWebSearch(p, currentMode, m) || supportsReadLinks(p, currentMode, m))));
+    // Gemini avec Google Search : requêtes dans la puce « Suggestions de recherche » (imposée par Google)
+    const fanoutGemini = (p, m) => p === 'gemini' && !DR_AGENTS.includes(m) && supportsWebSearch(p, currentMode, m);
+    // Pages trouvées gardées par recherche (0 = toutes) ; s'applique aux réponses suivantes
+    let fanoutMax = 0;
     // ⚡ Mode rapide de Claude (speed: 'fast', 2× le prix) ; 📄 PDF envoyés en documents à Claude
     const CLAUDE_FAST_MODELS = ['claude-fable-5-2', 'claude-opus-5-5', 'claude-opus-5'];   // Opus 4.8 : mode rapide supprimé le 30/11/2026
     let claudeFastEnabled = false;
@@ -8281,6 +8513,13 @@ A small follow-up tweak the user asks for can be done right away without a new p
         if (webSearchModeCb) webSearchModeCb.checked = webSearchEnabled;
         readLinksEnabled = localStorage.getItem('ai_read_links') === 'true';
         if (readLinksModeCb) readLinksModeCb.checked = readLinksEnabled;
+        const fm = $('fanout-max-select');
+        const fmSaved = localStorage.getItem('ai_fanout_max');
+        fanoutMax = ['0', '25', '50'].includes(fmSaved) ? +fmSaved : 0;
+        if (fm) {
+            fm.value = String(fanoutMax);
+            fm.addEventListener('change', () => { fanoutMax = +fm.value || 0; localStorage.setItem('ai_fanout_max', fm.value); });
+        }
         ultrafastEnabled = localStorage.getItem('ai_openai_ultrafast') === 'true';
         const uf = $('ultrafast-mode-cb');
         if (uf) {
@@ -9844,6 +10083,16 @@ A small follow-up tweak the user asks for can be done right away without a new p
     }
     // Libellés des modèles texte visés par le prochain envoi (comparaison : les deux) qui ne lisent
     // pas les images. Vide en modes Image / Vidéo (les photos jointes y servent à l'édition).
+    // Augure : lecture des liens collés non faite par certains modèles (test réel du 04/12/2026 : Ossington 5 ne lit
+    // ni devjpt.com ni Wikipédia et résume de mémoire ; Rosedale One et Ossington 4.1 lisent) — non documenté par Augure
+    const AUGURE_NO_LINKS = ['ossington-5'];
+    function textTargetsWithoutLinkReading() {
+        if (!WEB_SEARCH_MODES.includes(currentMode)) return [];
+        const targets = (compareMode && (currentMode === 'chat' || currentMode === 'code'))
+            ? [parseCompareValue(compareModelA.value), parseCompareValue(compareModelB.value)]
+            : [{ provider: providerSelect.value, model: modelSelect.value }];
+        return targets.filter(t => t.provider === 'augure' && AUGURE_NO_LINKS.includes(t.model)).map(t => modelLabel(t.provider, t.model));
+    }
     function textTargetsWithoutVision() {
         if (currentMode === 'image' || currentMode === 'video' || currentMode === 'voice') return [];
         const targets = (compareMode && (currentMode === 'chat' || currentMode === 'code'))
@@ -10495,6 +10744,10 @@ A small follow-up tweak the user asks for can be done right away without a new p
             const blind = textTargetsWithoutVision();
             if (blind.length) showToast(fmtI18n('imgNoVisionSend', { model: blind.join(' / ') }), 'error', 6000);
         }
+        if (/https?:\/\/\S/i.test(text)) {
+            const noLinks = textTargetsWithoutLinkReading();
+            if (noLinks.length) showToast(fmtI18n('augureNoLinks', { model: noLinks.join(' / ') }), 'error', 10000);
+        }
 
         const provider = providerSelect.value;
         const model = modelSelect.value;
@@ -10566,6 +10819,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
             const entry = { role: 'assistant', content: result.fullResponse, provider, model };
             if (result.usage) entry.usage = result.usage;
             if (result.citations) entry.citations = result.citations;
+            if (result.fanout && result.fanout.length) entry.fanout = result.fanout;   // 🔎 recherches déclarées
             if (provider === 'kimi' && result.thinking) entry.reasoning = result.thinking;  // renvoyée aux tours suivants
             if (provider === 'grok' && result.encReasoning) entry.encReasoning = { model, items: result.encReasoning };
             conversationHistory.push(entry);
@@ -10618,6 +10872,84 @@ A small follow-up tweak the user asks for can be done right away without a new p
             await drSleep(every, signal);
         }
     }
+    // Suivi EN FLUX : GET /interactions/{id}?stream=true (text/event-stream, événements InteractionSseEvent) —
+    // le relevé simple ne renvoie que l'état pendant la recherche, sans étapes. step.start / step.delta
+    // reconstruisent les réflexions résumées (ligne « Dernière étape ») ; flux fermé → état relu, reprise par
+    // last_event_id ; 3 échecs de suite → relevé simple (drWait).
+    // ⚠️ Diagnostic réel du 03/12/2026 : l'agent ne transmet QUE user_input / thought / model_output — aucune
+    // étape google_search_call ni suggestion de recherche → pas de fan-out possible pour Deep Research.
+    async function drReadSse(body, onEvent) {
+        const reader = body.getReader(), dec = new TextDecoder();
+        let buf = '', data = [], idle = null;
+        const arm = () => { clearTimeout(idle); idle = setTimeout(() => { try { reader.cancel(); } catch (e) { /* déjà fermé */ } }, 180000); };
+        const emit = () => {
+            if (!data.length) return;
+            const raw = data.join('\n');
+            data = [];
+            if (raw.trim() === '[DONE]') return;   // fin normale du flux (Google)
+            let ev;
+            try { ev = JSON.parse(raw); } catch (e) { return; }   // bloc illisible : ignoré
+            onEvent(ev);
+        };
+        try {
+            arm();
+            while (true) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                arm();
+                buf += dec.decode(value, { stream: true });
+                let nl;
+                while ((nl = buf.indexOf('\n')) >= 0) {
+                    const line = buf.slice(0, nl).replace(/\r$/, '');
+                    buf = buf.slice(nl + 1);
+                    if (line === '') emit();
+                    else if (line.startsWith('data:')) data.push(line.slice(5).replace(/^ /, ''));
+                }
+            }
+            emit();
+        } finally { clearTimeout(idle); try { reader.cancel(); } catch (e) { /* déjà fermé */ } }
+    }
+    // Seules les réflexions résumées servent (delta thought_summary : content.text, cumulé dans summary[0])
+    function drApplyDelta(steps, i, d) {
+        if (i == null || !d || (d.type !== 'thought_summary' && d.type !== 'thought')) return;
+        const st = steps[i] = steps[i] || { type: 'thought' };
+        if (st.type !== 'thought') return;
+        const txt = (d.content && d.content.text) || d.text || '';
+        const prev = (st.summary && st.summary[0] && st.summary[0].text) || '';
+        if (txt) st.summary = [{ type: 'text', text: prev + txt }];
+    }
+    async function drFollowStream(id, key, signal, onTick, live) {
+        const t0 = Date.now(), MAX = 65 * 60e3;
+        let lastId = null, status = 'in_progress', fails = 0, timer = null;
+        const flush = () => { timer = null; onTick({ status, steps: live.steps.filter(Boolean) }); };
+        const later = () => { if (!timer) timer = setTimeout(flush, 800); };
+        const onEvent = ev => {
+            if (!ev || typeof ev !== 'object') return;
+            if (ev.event_id) lastId = ev.event_id;
+            const et = ev.event_type;
+            if (et === 'step.start' && ev.step) { live.steps[ev.index] = JSON.parse(JSON.stringify(ev.step)); later(); }
+            else if (et === 'step.delta') { drApplyDelta(live.steps, ev.index, ev.delta); later(); }
+            else if (et === 'interaction.status_update' && ev.status) status = ev.status;
+            else if ((et === 'interaction.created' || et === 'interaction.completed') && ev.interaction && ev.interaction.status) status = ev.interaction.status;
+        };
+        while (true) {
+            try {
+                const url = DR_API + '/' + encodeURIComponent(id) + '?stream=true' + (lastId ? '&last_event_id=' + encodeURIComponent(lastId) : '');
+                const res = await fetch(url, { headers: { 'x-goog-api-key': key }, signal });
+                if (!res.ok || !res.body || !/event-stream/i.test(res.headers.get('content-type') || '')) throw new Error('HTTP ' + res.status);
+                await drReadSse(res.body, onEvent);
+                fails = 0;
+            } catch (e) {
+                if (signal && signal.aborted) throw e;
+                if (++fails >= 3) return drWait(id, key, 10000, Math.max(60e3, MAX - (Date.now() - t0)), signal, onTick);
+            }
+            if (timer) { clearTimeout(timer); flush(); }
+            const j = await drCall('/' + encodeURIComponent(id), key, null, signal);   // le flux peut se fermer avant la fin
+            if (j.status && j.status !== 'in_progress') return j;
+            if (Date.now() - t0 > MAX) throw new Error(I18N[currentLang].drTimeout);
+            await drSleep(fails ? 5000 : 1000, signal);
+        }
+    }
     // Résultat : textes des étapes model_output, sources (url_citation, sans doublon), images base64
     function drResult(j) {
         const texts = [], citations = [], images = [], seen = new Set();
@@ -10630,13 +10962,11 @@ A small follow-up tweak the user asks for can be done right away without a new p
         const text = texts.join('\n\n') || j.output_text || '';
         return { text, citations, images };
     }
-    // Progression : recherches web et dernière réflexion résumée
+    // Progression : dernière réflexion résumée (seule information transmise pendant la recherche)
     function drProgress(j) {
-        const steps = j.steps || [];
-        const searches = steps.filter(st => st.type === 'google_search_call').length;
         let thought = '';
-        steps.filter(st => st.type === 'thought').forEach(st => (st.summary || []).forEach(c => { if (c.type === 'text' && c.text) thought = c.text; }));
-        return { searches, thought };
+        (j.steps || []).filter(st => st && st.type === 'thought').forEach(st => (st.summary || []).forEach(c => { if (c.type === 'text' && c.text) thought = c.text; }));
+        return { thought };
     }
     const drErrorOf = j => (j.error && (j.error.message || String(j.error))) || (j.errors && j.errors[0] && j.errors[0].message) || j.status;
     const drCost = model => I18N[currentLang][model === 'deep-research-max-preview-04-2026' ? 'drCostMax' : 'drCostStd'];
@@ -10721,19 +11051,20 @@ A small follow-up tweak the user asks for can be done right away without a new p
         content.appendChild(box);
         const ctrl = new AbortController();
         const loc = { fr: 'fr-CA', en: 'en-US', es: 'es-MX' }[currentLang];
+        const live = { steps: [] };   // étapes reçues en flux (session seulement)
         const tick = j => {
             if (!div.isConnected) { ctrl.abort(); return; }   // autre conversation : suivi repris à la réouverture
             const p = drProgress(j);
             const min = Math.max(0, Math.floor((Date.now() - (entry.startedAt || Date.now())) / 60000));
-            line.textContent = t.drRunning.replace('{min}', min.toLocaleString(loc)).replace('{n}', p.searches.toLocaleString(loc));
-            step.textContent = p.thought ? t.drLastStep + p.thought.replace(/\s+/g, ' ').slice(0, 220) : '';
+            line.textContent = t.drRunning.replace('{min}', min.toLocaleString(loc));
+            if (p.thought) step.textContent = t.drLastStep + p.thought.replace(/\s+/g, ' ').slice(0, 220);   // relevé simple sans étapes : dernière réflexion gardée
         };
         stop.addEventListener('click', async () => {
             stop.disabled = true;
             try { await drCall('/' + encodeURIComponent(entry.interactionId) + '/cancel', key, {}); } catch (e) { /* déjà terminée */ }
         });
         try {
-            const j = await drWait(entry.interactionId, key, 10000, 65 * 60e3, ctrl.signal, tick);
+            const j = await drFollowStream(entry.interactionId, key, ctrl.signal, tick, live);
             if (j.status !== 'completed' && j.status !== 'incomplete') {
                 entry.status = 'failed';
                 entry.content = j.status === 'cancelled' ? t.drStopped : t.drFailed + ' (' + drErrorOf(j) + ')';
@@ -10856,6 +11187,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
             const entry = { role: 'assistant', content: chosen.res.fullResponse, provider: chosen.meta.provider, model: chosen.meta.model };
             if (chosen.res.usage) entry.usage = chosen.res.usage;
             if (chosen.res.citations) entry.citations = chosen.res.citations;
+            if (chosen.res.fanout && chosen.res.fanout.length) entry.fanout = chosen.res.fanout;
             if (chosen.meta.provider === 'kimi' && chosen.res.thinking) entry.reasoning = chosen.res.thinking;
             if (chosen.meta.provider === 'grok' && chosen.res.encReasoning) entry.encReasoning = { model: chosen.meta.model, items: chosen.res.encReasoning };
             conversationHistory.push(entry);
@@ -10916,9 +11248,19 @@ A small follow-up tweak the user asks for can be done right away without a new p
         // on accumule en dédupliquant par URL (peuvent arriver sur plusieurs chunks).
         let encReasoning = null;   // Grok 4.7 : éléments de réflexion chiffrés
         let rawHead = '';          // début brut du flux (readStream), montré si rien de lisible n'arrive
+        const respDiag = {};       // API Responses : événements reçus + état final (diagnostic d'une réponse vide)
+        let fanout = null;         // 🔎 étapes de recherche déclarées (fusionnées par id)
+        let xSearchCalls = 0;      // 𝕏 Grok : recherches sur X comptées par xAI (usage)
+        let fanoutEl = null;
+        let searchEntry = null;    // puce Google (Gemini) : affichée, jamais enregistrée
         const onMeta = (meta) => {
             if (!meta) return;
             if (typeof meta.rawHead === 'string') rawHead = meta.rawHead;
+            if (typeof meta.respEvents === 'string') respDiag.events = meta.respEvents;
+            if (meta.respEnd) respDiag.end = meta.respEnd;
+            if (typeof meta.searchEntry === 'string') searchEntry = meta.searchEntry;
+            if (Array.isArray(meta.fanout) && meta.fanout.length) { fanout = mergeFanout(fanout || [], meta.fanout); showFanout(true); }
+            if (meta.xSearchCalls > 0) xSearchCalls = meta.xSearchCalls;
             if (meta.encReasoning) (encReasoning = encReasoning || []).push(meta.encReasoning);
             if (meta.usage) usage = meta.usage;
             if (meta.citations && meta.citations.length) {
@@ -10978,6 +11320,21 @@ A small follow-up tweak the user asks for can be done right away without a new p
         responseContentDiv = document.createElement('div');
         responseContentDiv.className = 'response-content';
 
+        // 🔎 Bloc du fan-out : entre la réflexion et la réponse (sinon en fin de bulle, sous l'indicateur
+        // de chargement). Reconstruit à chaque nouvelle étape ; l'état déplié est conservé.
+        const placeFanout = () => {
+            if (!fanoutEl) return;
+            if (responseContentDiv.parentNode === contentDiv) contentDiv.insertBefore(fanoutEl, responseContentDiv);
+            else if (fanoutEl.parentNode !== contentDiv) contentDiv.appendChild(fanoutEl);
+        };
+        function showFanout(live) {
+            const el = buildFanoutBlock(fanout, provider, live);
+            if (!el) return;
+            if (fanoutEl) { el.open = fanoutEl.open; fanoutEl.remove(); }
+            fanoutEl = el;
+            placeFanout();
+        }
+
         const onThinkingChunk = (text) => {
             if (!thinkingBlockDiv || !thinkingContentDiv) return;
             fullThinking += text;
@@ -10994,6 +11351,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
                     // Réflexion arrivée après le début de la réponse : bloc inséré avant, sans effacer
                     contentDiv.insertBefore(thinkingBlockDiv, responseContentDiv);
                 }
+                placeFanout();   // effacé avec l'indicateur de chargement → remis avant la réponse
             }
 
             // Update thinking text periodically
@@ -11066,6 +11424,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
                     contentDiv.innerHTML = '';
                     contentDiv.appendChild(responseContentDiv);
                 }
+                placeFanout();
             }
             
             // P1-3: Debounced render via requestAnimationFrame — skip expensive ops during streaming
@@ -11079,7 +11438,8 @@ A small follow-up tweak the user asks for can be done right away without a new p
             if (!fullResponse && !signal?.aborted) {
                 const t = I18N[currentLang];
                 const head = (rawHead || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-                throw new Error(fullThinking ? t.emptyAnswerThinking : (head ? t.emptyAnswerRaw.replace('{raw}', head) : t.emptyAnswer));
+                const diag = respDiag.events ? ` [${respDiag.end ? (respDiag.end.status + (respDiag.end.reason ? ' : ' + respDiag.end.reason : '')) + ' · ' : ''}${respDiag.events}]` : '';
+                throw new Error((fullThinking ? t.emptyAnswerThinking : (head ? t.emptyAnswerRaw.replace('{raw}', head) : t.emptyAnswer)) + diag);
             }
 
             // Final render — cancel any pending RAF before to avoid race condition
@@ -11097,10 +11457,13 @@ A small follow-up tweak the user asks for can be done right away without a new p
                 copyBtn.setAttribute('data-raw-content-b64', b64encode(fullResponse));
             }
 
+            fanout = addHiddenXSearches(fanout, xSearchCalls);   // 𝕏 recherches comptées mais non décrites
+            if (fanout) { fanout = collapseSharedResults(fanout); showFanout(false); }   // liste globale gardée une fois
+            renderSearchEntry(responseContentDiv, searchEntry);   // puce Google : sous la réponse, avant les sources
             renderSourcesInto(loadingDiv, citations);
             renderUsageLine(loadingDiv, usage);
 
-            return { fullResponse, error: null, usage, citations, thinking: fullThinking, encReasoning };
+            return { fullResponse, error: null, usage, citations, thinking: fullThinking, encReasoning, fanout };
 
         } catch (error) {
             removeLoader(loadingDiv);
@@ -11119,8 +11482,11 @@ A small follow-up tweak the user asks for can be done right away without a new p
                 const target = responseContentDiv.parentNode ? responseContentDiv : contentDiv;
                 target.innerHTML = errorHTML;
             }
+            if (fanout) { fanout = collapseSharedResults(fanout); if (fanoutEl && !fanoutEl.isConnected) fanoutEl = null; showFanout(false); }   // étapes déjà faites : gardées
+            // Réponse Gemini partielle affichée : la puce Google l'accompagne aussi
+            if (fullResponse) renderSearchEntry(responseContentDiv, searchEntry);
 
-            return { fullResponse, error };
+            return { fullResponse, error, fanout };
         }
     }
 
@@ -11447,6 +11813,9 @@ A small follow-up tweak the user asks for can be done right away without a new p
                 if (domains.length) tool.filters = { allowed_domains: domains };
             }
             bodyParams.tools = [tool];
+            // 🔎 Fan-out : liste complète des pages trouvées par chaque recherche (action.sources),
+            // absente sans ce paramètre (doc OpenAI, outil web_search)
+            bodyParams.include = ['web_search_call.action.sources'];
         }
 
         await postStream({
@@ -11576,7 +11945,12 @@ A small follow-up tweak the user asks for can be done right away without a new p
             max_output_tokens: isBigOutputMode() ? TOKEN_LIMITS.adaptiveBig : TOKEN_LIMITS.adaptiveNormal,
             reasoning: { effort: savedEffortFor('meta', model), summary: 'detailed' }
         };
-        if (webSearchEnabled && WEB_SEARCH_SUPPORT.meta) body.tools = [{ type: 'web_search' }];
+        if (webSearchEnabled && WEB_SEARCH_SUPPORT.meta) {
+            body.tools = [{ type: 'web_search' }];
+            // 🔎 Fan-out : pages trouvées par chaque recherche (action.sources), absentes sans ce paramètre
+            // (schéma WebSearchToolCall de Meta ; test réel du 03/12/2026 : requête reçue, aucune page)
+            body.include = ['web_search_call.action.sources'];
+        }
 
         await postStream({
             url: 'https://api.meta.ai/v1/responses',
@@ -11603,6 +11977,212 @@ A small follow-up tweak the user asks for can be done right away without a new p
             url: 'https://api.minimax.io/v1/responses',
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
             body, signal, onChunk, onThinkingChunk, parser: 'openai-responses', onMeta
+        });
+    }
+
+    // Mistral, Kimi : l'outil de recherche doit être annoncé, sinon le modèle répond souvent « pas d'accès au web »
+    const WEB_TOOL_NOTE = '\n\nYou have a web_search tool. Use it whenever the question needs current, recent or verifiable information from the web (news, prices, dates, facts you are not sure about), then answer from the results and cite your sources.';
+    // ===== Kimi — recherche web 🌐 et lecture des liens 🔗 par les OUTILS OFFICIELS (Formula API) =====
+    // Doc platform.kimi.ai/docs/guide/use-official-tools.md (03/12/2026) : canal à utiliser pour la recherche web de
+    // kimi-k3.1-pro. ① GET /v1/formulas/moonshot/<outil>:latest/tools → déclaration de la fonction ;
+    // ② Chat Completions avec tools → le modèle renvoie des tool_calls ; ③ POST …/fibers { name, arguments } de la
+    // formule qui a déclaré ce nom (arguments tels quels) → context.output, ou context.encrypted_output (CHIFFRÉ) ;
+    // ④ message assistant complet (réflexion comprise : doc des modèles à réflexion) + un message { role: tool } par
+    // appel (tous obligatoires), puis nouveau tour jusqu'à une réponse sans tool_calls.
+    // web-search : facturé à l'appel, résultats chiffrés → 🔎 = requêtes seulement. fetch (« URL content extraction,
+    // Markdown ») : gratuit « pour un temps limité » (doc) → 🔎 = pages ouvertes (titre si la sortie est lisible).
+    // L'API Responses (outil serveur web_search) a été essayée d'abord : tests réels du 03/12/2026 = pas de recherche,
+    // ou recherche suivie d'une réflexion sans réponse. CORS ouvert sur les 2 formules (pré-requêtes testées le
+    // 03/12/2026) ; l'ancien point d'accès direct /v1/tools/fetch est, lui, fermé au CORS.
+    const KIMI_FORMULAS = {
+        search: 'https://api.moonshot.ai/v1/formulas/moonshot/web-search:latest',
+        fetch: 'https://api.moonshot.ai/v1/formulas/moonshot/fetch:latest'
+    };
+    const KIMI_FETCH_NOTE = '\n\nYou have a tool that reads a web page from its URL (fetch). Use it to open every link the user pasted, and any page you need to read in full, then answer from the page content.';
+    // Titre d'une page lue (sortie en clair seulement) : JSON { title }, ligne « Title: … » ou 1er titre Markdown
+    function kimiPageTitle(out) {
+        const s = String(out || '');
+        if (!s || /MOONSHOT ENCRYPTED/.test(s)) return '';
+        try { const j = JSON.parse(s); const tt = j && (j.title || j.data?.title); if (typeof tt === 'string') return tt.trim(); } catch (e) { /* texte */ }
+        const m = s.slice(0, 4000).match(/^\s*(?:title:\s*(.+)|#\s+(.+))$/im);
+        return m ? (m[1] || m[2]).trim().slice(0, 200) : '';
+    }
+    // Résultats chiffrés : ChatJPT ne voit pas les pages, seul Kimi peut écrire les adresses → format de citation imposé
+    // (liens Markdown en ligne, rendus cliquables par formatResponse, puis repris dans « Sources (citées par Kimi) »),
+    // adresses complètes, jamais inventées, texte du lien = site réel (test du 04/12/2026 : « programme de l'UQAM »
+    // menait à un PDF de ccigr.ca)
+    const KIMI_CITE_NOTE = ' Cite your sources as inline Markdown links [text](full URL), placed right after the information they support: every verifiable fact (names, roles, dates, prices, awards, programs, numbers) needs one, not only one link per topic. Link each URL only once, where you first use it: do not repeat the same link after every paragraph. The link text must describe the page that is really at that URL and name its site (for example [2026 AI program (ccigr.ca)](https://ccigr.ca/…)), never another organization mentioned in the text. Use the exact URLs from the tool results (search results or pages read). Never invent, shorten or guess a URL; if a result has no URL, name the source without a link. Do not add a separate source list at the end.';
+    // Liens Markdown écrits par Kimi dans sa réponse → sources marquées « citées par » (non vérifiables)
+    function kimiCitedLinks(text) {
+        const out = [], seen = new Set();
+        for (const m of String(text || '').matchAll(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g)) {
+            if (seen.has(m[2])) continue;
+            seen.add(m[2]);
+            out.push({ title: m[1].trim(), url: m[2], by: 'kimi' });
+        }
+        return out;
+    }
+    const KIMI_MAX_TOOL_ROUNDS = 6;   // tours de recherche au plus ; au-delà, réponse forcée (tool_choice: none)
+    const kimiToolsCache = {};        // déclaration des outils, par formule (une fois par session)
+    const kimiApiError = (j, res, formula) => {
+        const msg = (typeof j.error === 'string' ? j.error : j.error?.message) || j.message || `HTTP Error ${res.status}`;
+        const e = new Error(`${formula.split('/formulas/')[1] || formula} : ${msg}`);   // quel outil a échoué
+        e.status = res.status;
+        return e;
+    };
+    async function kimiTools(formula, key, signal) {
+        if (kimiToolsCache[formula]) return kimiToolsCache[formula];
+        const res = await fetchWithRetry(`${formula}/tools`, { signal, headers: { 'Authorization': `Bearer ${key}` } });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || !Array.isArray(j.tools) || !j.tools.length) throw kimiApiError(j, res, formula);
+        return (kimiToolsCache[formula] = j.tools);
+    }
+    // Exécute un appel tel que le modèle l'a demandé → { content } (résultat à renvoyer au modèle) ou { error }
+    async function kimiRunFiber(formula, fn, key, signal) {
+        const res = await fetchWithRetry(`${formula}/fibers`, {
+            method: 'POST', signal,
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({ name: fn.name, arguments: fn.arguments })
+        });
+        const j = await res.json().catch(() => ({}));
+        const ctx = j.context || {};
+        const out = ctx.output || ctx.encrypted_output;
+        if (res.ok && j.status === 'succeeded' && out) return { content: out };
+        const er = j.error || ctx.error;
+        return { error: String((typeof er === 'string' ? er : er?.message) || (res.ok ? j.status || 'no result' : `HTTP Error ${res.status}`)),
+            cancelled: res.ok && j.status === 'cancelled' && !er };
+    }
+    // Test réel du 04/12/2026 : 1re lecture d'une page = statut « cancelled » sans message, puis Kimi relance et ça
+    // passe → un 2e essai immédiat pour fetch (gratuit), pas pour web-search (facturé à l'appel)
+    async function kimiRunCall(formula, fn, key, signal) {
+        const r = await kimiRunFiber(formula, fn, key, signal);
+        return (r.cancelled && formula === KIMI_FORMULAS.fetch) ? kimiRunFiber(formula, fn, key, signal) : r;
+    }
+    async function callKimiFormulaStream(model, key, onChunk, onThinkingChunk, signal, onMeta) {
+        // Globales lues AVANT le premier await (voir dispatchStream) ; date du jour donnée au modèle (« aujourd'hui »)
+        const today = new Date().toLocaleDateString('en-CA');
+        const useSearch = webSearchEnabled && supportsWebSearch('kimi', currentMode, model);
+        const useFetch = readLinksEnabled && supportsReadLinks('kimi', currentMode, model);
+        const messages = [
+            { role: 'system', content: (SYSTEM_PROMPTS[currentMode] || SYSTEM_PROMPTS.chat) + (useSearch ? WEB_TOOL_NOTE : '')
+                + (useFetch ? KIMI_FETCH_NOTE : '') + KIMI_CITE_NOTE + ` Today's date is ${today}.` },
+            ...formatHistory(conversationHistory, 'kimi')   // + reasoning_content des réponses précédentes
+        ];
+        const effort = savedEffortFor('kimi', model);
+        const maxTokens = isBigOutputMode() ? TOKEN_LIMITS.adaptiveBig : TOKEN_LIMITS.adaptiveNormal;
+        // Outils des formules actives ; chaque nom de fonction renvoie à la formule qui l'a déclaré (fibers)
+        const formulas = [useSearch && KIMI_FORMULAS.search, useFetch && KIMI_FORMULAS.fetch].filter(Boolean);
+        const decls = await Promise.all(formulas.map(f => kimiTools(f, key, signal)));
+        const tools = [], formulaOf = {};
+        decls.forEach((list, i) => list.forEach(tl => {
+            const n = tl.function?.name;
+            if (n && !formulaOf[n]) { formulaOf[n] = formulas[i]; tools.push(tl); }
+        }));
+        let usage = null, textShown = false, allText = '';
+        for (let round = 0; ; round++) {
+            const calls = [];   // tool_calls reconstitués (par index)
+            let content = '', reasoning = '', sep = textShown;
+            const body = { model, messages, stream: true, max_tokens: maxTokens, reasoning_effort: effort, tools };
+            if (round >= KIMI_MAX_TOOL_ROUNDS) body.tool_choice = 'none';
+            await postStream({
+                url: 'https://api.moonshot.ai/v1/chat/completions',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+                body, signal, parser: 'openai',
+                onChunk: t => {
+                    content += t; allText += t;
+                    if (sep) { sep = false; t = '\n\n' + t; }   // texte d'un tour précédent (« je cherche… ») séparé
+                    textShown = true;
+                    onChunk(t);
+                },
+                onThinkingChunk: t => { reasoning += t; if (onThinkingChunk) onThinkingChunk(t); },
+                onMeta: meta => {
+                    if (meta.toolCallDelta) {
+                        meta.toolCallDelta.forEach((d, k) => {
+                            const i = Number.isInteger(d.index) ? d.index : k;
+                            const c = calls[i] || (calls[i] = { id: '', type: 'function', function: { name: '', arguments: '' } });
+                            if (d.id) c.id = d.id;
+                            if (d.function?.name) c.function.name += d.function.name;
+                            if (d.function?.arguments) c.function.arguments += d.function.arguments;
+                        });
+                        return;
+                    }
+                    if (meta.finishReason) return;
+                    if (meta.usage) { usage = mergeUsage(usage, meta.usage); if (onMeta) onMeta({ usage }); return; }   // tours cumulés
+                    if (onMeta) onMeta(meta);
+                }
+            });
+            const list = calls.filter(c => c && c.id && c.function.name);
+            if (!list.length) {
+                const cited = kimiCitedLinks(allText);
+                if (cited.length && onMeta) onMeta({ citations: cited });
+                return;
+            }
+            // 🔎 requêtes / pages annoncées tout de suite, puis appels exécutés en parallèle
+            const argsOf = c => { try { return JSON.parse(c.function.arguments || '{}') || {}; } catch (e) { return {}; } };
+            const stepOf = c => {
+                const a = argsOf(c), id = `kimi-${round}-${c.id}`;
+                return formulaOf[c.function.name] === KIMI_FORMULAS.fetch
+                    ? { id, kind: 'open', url: typeof a.url === 'string' ? a.url : '' }
+                    : { id, kind: 'search', queries: [typeof a.query === 'string' ? a.query : ''].filter(Boolean) };
+            };
+            // Appels identiques dans un même tour (même outil, mêmes arguments) : un seul fiber, résultat partagé,
+            // une seule ligne dans le 🔎 ; un message tool par appel reste obligatoire
+            const keyOf = c => c.function.name + '\u0000' + c.function.arguments;
+            const firstOf = new Map();
+            list.forEach((c, i) => { if (!firstOf.has(keyOf(c))) firstOf.set(keyOf(c), i); });
+            const isFirst = (c, i) => firstOf.get(keyOf(c)) === i;
+            if (onMeta) onMeta({ fanout: list.filter(isFirst).map(stepOf) });
+            const runs = new Map();
+            const results = await Promise.all(list.map(c => {
+                if (!formulaOf[c.function.name]) return Promise.resolve({ error: `unknown tool ${c.function.name}` });
+                if (!runs.has(keyOf(c))) runs.set(keyOf(c), kimiRunCall(formulaOf[c.function.name], c.function, key, signal)
+                    .catch(e => { if (e.name === 'AbortError') throw e; return { error: e.message }; }));
+                return runs.get(keyOf(c));
+            }));
+            // Échecs (⚠️ dans le 🔎) et titres des pages lues quand la sortie est en clair
+            const updates = list.map((c, i) => {
+                if (!isFirst(c, i)) return null;
+                const st = stepOf(c), r = results[i];
+                if (r.error) return { ...st, error: r.error };
+                const title = st.kind === 'open' ? kimiPageTitle(r.content) : '';
+                return title ? { ...st, title } : null;
+            }).filter(Boolean);
+            if (updates.length && onMeta) onMeta({ fanout: updates });
+            // Message assistant complet (réflexion comprise) puis un résultat par appel, même en cas d'échec
+            const asst = { role: 'assistant', content, tool_calls: list };
+            if (reasoning) asst.reasoning_content = reasoning;
+            messages.push(asst);
+            list.forEach((c, i) => messages.push({ role: 'tool', tool_call_id: c.id, name: c.function.name,
+                content: results[i].content || `Error: ${results[i].error}` }));
+        }
+    }
+
+    // ===== Mistral — API Conversations (/v1/conversations), seulement avec la recherche web 🌐 =====
+    // L'outil web_search n'existe pas en Chat Completions (doc studio/agents/agent-tools/websearch). Conversation
+    // lancée sans agent (model + tools), store: false → rien de conservé chez Mistral, historique complet à
+    // chaque tour (rôles user / assistant seulement, consigne système dans instructions). Réflexion et plafond
+    // dans completion_args (mêmes règles qu'en Chat Completions). CORS ouvert, même sur les erreurs (testé
+    // 2026-12-03). Flux : événements tool.execution.* (recherches) et message.output.delta (texte, réflexion,
+    // références tool_reference = sources citées) → parser 'mistral-conv'.
+    async function callMistralConversationStream(model, key, onChunk, onThinkingChunk, signal, onMeta) {
+        const systemPrompt = (SYSTEM_PROMPTS[currentMode] || SYSTEM_PROMPTS.chat) + WEB_TOOL_NOTE;   // comme les exemples de la doc
+        const inputs = conversationHistory.map(m => {
+            const role = m.role === 'assistant' ? 'assistant' : 'user';
+            if (!m.images || !m.images.length) return { role, content: m.content || '' };
+            return { role, content: [{ type: 'text', text: m.content || '' },
+                ...m.images.map(img => ({ type: 'image_url', image_url: `data:${img.mimeType};base64,${img.base64}` }))] };
+        });
+        const args = { max_tokens: maxOut() };
+        if (THINKING_SUPPORT.mistral.configurable.includes(model)) {
+            const noNone = MISTRAL_NO_NONE.includes(model);   // Large 4 : low | medium | high seulement
+            args.reasoning_effort = onThinkingChunk ? 'high' : (noNone ? 'low' : 'none');
+            if (onThinkingChunk || noNone) args.max_tokens = isBigOutputMode() ? TOKEN_LIMITS.responsesBig : TOKEN_LIMITS.responsesNormal;
+        }
+        const body = { model, inputs, instructions: systemPrompt, tools: [{ type: 'web_search' }], completion_args: args, stream: true, store: false };
+        await postStream({
+            url: 'https://api.mistral.ai/v1/conversations',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}`, 'Accept': 'text/event-stream' },
+            body, signal, onChunk, onThinkingChunk, parser: 'mistral-conv', onMeta
         });
     }
 
@@ -11645,6 +12225,10 @@ A small follow-up tweak the user asks for can be done right away without a new p
             return callMetaResponsesStream(model, key, onChunk, onThinkingChunk, signal, onMeta);
         } else if (provider === 'minimax' && webSearchEnabled && WEB_SEARCH_SUPPORT.minimax) {
             return callMiniMaxResponsesStream(model, key, onChunk, onThinkingChunk, signal, onMeta);
+        } else if (provider === 'kimi' && ((webSearchEnabled && supportsWebSearch('kimi', currentMode, model)) || (readLinksEnabled && supportsReadLinks('kimi', currentMode, model)))) {
+            return callKimiFormulaStream(model, key, onChunk, onThinkingChunk, signal, onMeta);
+        } else if (provider === 'mistral' && webSearchEnabled && supportsWebSearch('mistral', currentMode, model)) {
+            return callMistralConversationStream(model, key, onChunk, onThinkingChunk, signal, onMeta);
         } else if (provider === 'perplexity') {
             return callPerplexityStream(model, key, onChunk, onThinkingChunk, signal, onMeta);
         } else if (provider === 'qwen' && model === 'qwen-deep-research') {
@@ -16792,6 +17376,12 @@ A small follow-up tweak the user asks for can be done right away without a new p
         return u;
     }
 
+    // Sources écrites par le modèle dans son texte (Kimi : résultats chiffrés) → titre « Sources (citées par Kimi) »
+    const citedBy = list => (list.length && list[0].by && list.every(c => c.by === list[0].by)) ? list[0].by : null;
+    const sourcesLabel = list => {
+        const t = I18N[currentLang], by = citedBy(list || []);
+        return by ? t.sourcesCitedBy.replace('{p}', PROVIDER_SHORT_NAMES[by] || by) : (t.sourcesTitle || 'Sources');
+    };
     function buildSourcesBlock(citations) {
         const seen = new Set();
         citations = (citations || []).map(c => (c && c.url) ? { ...c, url: unwrapRedirect(c.url) } : c);
@@ -16806,9 +17396,22 @@ A small follow-up tweak the user asks for can be done right away without a new p
         details.open = valid.length <= 20;   // longue liste (recherche en plusieurs tours) : repliée
         const summary = document.createElement('summary');
         summary.className = 'sources-summary';
-        summary.textContent = `🔗 ${I18N[currentLang].sourcesTitle || 'Sources'} (${valid.length})`;
+        summary.textContent = `🔗 ${sourcesLabel(valid)} (${valid.length})`;
+        if (citedBy(valid)) summary.title = I18N[currentLang].sourcesCitedTip;
         details.appendChild(summary);
 
+        details.appendChild(buildSourceList(valid));
+        return details;
+    }
+
+    // Liste de liens (numéro + libellé + domaine, toute la ligne cliquable) : Sources et résultats du fan-out
+    // Titre lisible : sans titre, titre = adresse, ou simple numéro de renvoi (citations de Grok : « 1 », « [2] »)
+    // → libellé tiré de l'adresse
+    const sourceTitle = (title, url) => {
+        const tt = typeof title === 'string' ? title.trim() : '';
+        return tt && tt !== url && !/^\[?\d+\]?$/.test(tt) ? tt : labelFromUrl(url);
+    };
+    function buildSourceList(valid) {
         const ul = document.createElement('ul');
         ul.className = 'sources-list';
         valid.forEach((c, i) => {
@@ -16816,7 +17419,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
 
             const host = hostnameOf(c.url);
             // Sans titre (ex. citations de Grok = URL seules) : libellé tiré de l'adresse, jamais le seul domaine
-            const title = (c.title && c.title.trim() && c.title.trim() !== c.url) ? c.title.trim() : labelFromUrl(c.url);
+            const title = sourceTitle(c.title, c.url);
 
             // Toute la ligne (numéro + libellé + domaine) est un seul lien cliquable.
             const a = document.createElement('a');
@@ -16846,8 +17449,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
             li.appendChild(a);
             ul.appendChild(li);
         });
-        details.appendChild(ul);
-        return details;
+        return ul;
     }
 
     // Insère le bloc Sources sous la réponse (avant la ligne de tokens si présente).
@@ -16860,6 +17462,335 @@ A small follow-up tweak the user asks for can be done right away without a new p
         const usageLine = contentDiv.querySelector('.msg-usage');
         if (usageLine) contentDiv.insertBefore(block, usageLine);
         else contentDiv.appendChild(block);
+    }
+
+    // ===== 🔎 FAN-OUT : recherches web et pages DÉCLARÉES par le fournisseur =====
+    // Format commun : { id, kind: 'search' | 'open' | 'find', queries: [], url, title, pattern,
+    // results: [{ title, url }], error }. Les parsers de readStream émettent onMeta({ fanout: [...] }) ;
+    // une étape peut arriver en plusieurs fois (annonce, puis requête, puis résultat) → fusion par id.
+    // Ce que le fournisseur déclare : « ouverte » ne garantit pas que le site a reçu la visite (copie en cache).
+    // Gemini exclu volontairement : sa puce « Suggestions de recherche » montre déjà les requêtes, et les
+    // conditions du Grounding with Google Search interdisent de conserver ou d'analyser ces suggestions.
+    // Pages trouvées gardées par recherche : menu 🔎 sous la saisie (fanoutMax, ai_fanout_max ; 0 = toutes)
+
+    function fanoutResults(list) {
+        return (Array.isArray(list) ? list : [])
+            .map(s => typeof s === 'string' ? { url: s } : (s && { title: s.title, url: s.url }))
+            .filter(s => s && s.url);
+    }
+    // Action d'un appel de recherche (API Responses : OpenAI, Grok, Qwen, Meta, MiniMax ; DeepSeek) → étape.
+    // « query » ou « queries » selon le fournisseur : on accepte les deux. Sans action = appel annoncé.
+    function fanoutFromAction(id, a) {
+        if (!a || typeof a !== 'object') return { id, kind: 'search', queries: [] };
+        const type = a.type;
+        if (type === 'open_page' || type === 'read_link' || type === 'open') return { id, kind: 'open', url: a.url || '' };
+        if (type === 'find_in_page' || type === 'find') return { id, kind: 'find', url: a.url || '', pattern: a.pattern || '' };
+        const queries = [...(Array.isArray(a.queries) ? a.queries : []), a.query]
+            .filter(q => typeof q === 'string' && q.trim()).map(q => q.trim());
+        return { id, kind: 'search', queries: [...new Set(queries)], results: fanoutResults(a.sources) };
+    }
+    // Élément de sortie de l'API Responses → étapes (web_search_call ; web_extractor_call de Qwen)
+    function fanoutFromItem(item) {
+        if (!item || !item.type) return [];
+        if (item.type === 'web_search_call') return [fanoutFromAction(item.id, item.action)];
+        if (item.type === 'web_extractor_call') {
+            const urls = Array.isArray(item.urls) && item.urls.length ? item.urls
+                : (String(item.goal || '').match(/https?:\/\/[^\s"'<>)\]]+/g) || []);
+            return urls.map((u, i) => ({ id: item.id + '#' + i, kind: 'open', url: u }));
+        }
+        if (item.type === 'custom_tool_call' && /^x_/.test(item.name || '')) { const st = xSearchStep(item); return st ? [st] : []; }
+        return [];
+    }
+    // 𝕏 Grok (outil x_search) : chaque appel = custom_tool_call nommé x_keyword_search | x_semantic_search |
+    // x_user_search | x_thread_fetch, paramètres en JSON dans « input » (format non publié → lecture tolérante).
+    // L'API ne renvoie jamais les publications trouvées (doc xAI) : requêtes seulement, src = icône 𝕏 / 👤.
+    function xSearchStep(item) {
+        let inp = item.input;
+        if (typeof inp === 'string') { try { inp = JSON.parse(inp); } catch (e) { inp = { query: inp }; } }
+        if (!inp || typeof inp !== 'object') inp = {};
+        const id = item.call_id || item.id;
+        const pick = (...ks) => { for (const k of ks) if (typeof inp[k] === 'string' && inp[k].trim()) return inp[k].trim(); return ''; };
+        if (item.name === 'x_thread_fetch') {
+            const post = pick('post_id', 'tweet_id', 'status_id', 'id') || String(inp.post_id || inp.tweet_id || inp.id || '');
+            const url = pick('url') || (/^\d+$/.test(post) ? 'https://x.com/i/status/' + post : '');
+            return { id, kind: 'open', src: 'x', url: url || post };
+        }
+        const q = pick('query', 'keywords', 'search_query', 'q', 'name', 'username');
+        return { id, kind: 'search', src: item.name === 'x_user_search' ? 'x-user' : 'x', queries: q ? [q.slice(0, 300)] : [] };
+    }
+    // xAI compte les recherches sur X (usage.server_side_tool_usage_details.x_search_calls) : celles qui n'ont pas
+    // été décrites dans le flux (custom_tool_call absent) sont ajoutées sans requête, pour ne pas les taire.
+    function addHiddenXSearches(steps, n) {
+        if (!(n > 0)) return steps;
+        const have = (steps || []).filter(s => s && (s.src === 'x' || s.src === 'x-user')).length;
+        if (have >= n) return steps;
+        const add = [];
+        for (let i = have; i < n; i++) add.push({ id: 'x-hidden-' + i, kind: 'search', src: 'x', queries: [], hidden: true });
+        return mergeFanout(steps || [], add);
+    }
+    const fanoutIcon = (s, base) => s && s.src === 'x' ? '𝕏' : s && s.src === 'x-user' ? '👤' : base;
+    // DeepSeek (deepseek_web_search / deepseek_read_url) : un appel de server_tool_calls[].calls[] ou de
+    // server_tool_event.call → étape (action : search {queries} | open_page | find_in_page | read_link {url})
+    function deepseekFanoutStep(c) {
+        if (!c || typeof c !== 'object') return null;
+        const id = c.id || (c.index != null ? 'ds-' + c.index : null);
+        const st = fanoutFromAction(id, c.action);
+        if (Array.isArray(c.sources) && c.sources.length) st.results = fanoutResults(c.sources);
+        if (c.page && c.page.url) {
+            if (st.kind === 'search' && !(st.queries || []).length) st.kind = 'open';
+            if (st.kind !== 'search') { st.url = st.url || c.page.url; if (c.page.title) st.title = c.page.title; }
+        }
+        if (c.error) st.error = typeof c.error === 'string' ? c.error : (c.error.code || c.error.message || 'error');
+        return st;
+    }
+    // Même liste de pages sur toutes les recherches (≥ 2) = liste GLOBALE de la réponse, pas des résultats par
+    // requête (Grok, tests réels du 03/12/2026 : 44 pages sur 4 requêtes, puis 54 sur 5) → une seule fois,
+    // dans une étape 'all' « pour l'ensemble des recherches ». Copie : l'original n'est pas modifié.
+    function collapseSharedResults(steps) {
+        const withRes = (steps || []).filter(s => s && s.kind === 'search' && (s.results || []).length);
+        if (withRes.length < 2) return steps;
+        const key = s => s.results.map(r => r.url).sort().join('\n');
+        const k0 = key(withRes[0]);
+        if (!withRes.every(s => key(s) === k0)) return steps;
+        return [...steps.filter(s => s && s.kind !== 'all').map(s => s.kind === 'search' ? { ...s, results: [] } : s),
+            { id: 'all-results', kind: 'all', results: withRes[0].results }];
+    }
+    // Fusion par id : une valeur non vide arrivée plus tard complète ou remplace l'ancienne
+    function mergeFanout(steps, incoming) {
+        for (const st of incoming || []) {
+            if (!st) continue;
+            if (fanoutMax > 0 && Array.isArray(st.results)) st.results = st.results.slice(0, fanoutMax);
+            const old = st.id != null ? steps.find(x => x.id === st.id) : null;
+            if (!old) { steps.push({ ...st }); continue; }
+            for (const [k, v] of Object.entries(st)) {
+                if (v == null || v === '' || (Array.isArray(v) && !v.length)) continue;
+                old[k] = v;
+            }
+        }
+        return steps;
+    }
+    // Texte brut (copier, export Markdown)
+    function fanoutText(steps) {
+        const t = I18N[currentLang];
+        const lines = [];
+        (collapseSharedResults(steps) || []).filter(s => s && s.kind).forEach(s => {
+            if (s.kind === 'all') {
+                lines.push('↳ ' + t.fanoutAllResults.replace('{n}', (s.results || []).length));
+                (s.results || []).forEach(r => lines.push('    ' + (r.title && r.title !== r.url ? r.title + ' — ' : '') + r.url));
+                return;
+            }
+            if (s.kind === 'search') {
+                const qs = s.queries || [];
+                const ic = fanoutIcon(s, '🔎');
+                if (qs.length) qs.forEach(q => lines.push(ic + ' ' + q));
+                else lines.push(ic + ' (' + (s.hidden ? t.fanoutXHidden : t.fanoutNoQuery) + ')');
+                (s.results || []).forEach(r => lines.push('    ↳ ' + (r.title && r.title !== r.url ? r.title + ' — ' : '') + r.url));
+            } else if (s.kind === 'open') lines.push(fanoutIcon(s, '📄') + ' ' + (s.url || '?'));
+            else lines.push('🔍 ' + t.fanoutFindIn.replace('{pattern}', s.pattern || '') + ' ' + (s.url || '?'));
+            if (s.error) lines[lines.length - 1] += '  ⚠️ ' + t.fanoutFailed.replace('{code}', s.error);
+        });
+        return lines.join('\n');
+    }
+    // Export Markdown : mêmes lignes que fanoutText, mais en liste avec liens cliquables [titre](adresse)
+    const mdText = s => String(s == null ? '' : s).replace(/([\\`*_[\]<>])/g, '\\$1').replace(/\s+/g, ' ').trim();
+    const mdUrl = u => String(u || '').replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
+    const mdLink = (title, url) => /^https?:\/\//i.test(url || '')
+        ? `[${mdText(sourceTitle(title, url)) || mdText(url)}](${mdUrl(url)})`
+        : mdText(url || '?');
+    function fanoutMarkdown(steps) {
+        const t = I18N[currentLang];
+        const lines = [];
+        const results = (list, indent) => (list || []).forEach(r => r && r.url && lines.push(`${indent}- ${mdLink(r.title, r.url)}`));
+        (collapseSharedResults(steps) || []).filter(s => s && s.kind).forEach(s => {
+            const err = s.error ? ' ⚠️ ' + mdText(t.fanoutFailed.replace('{code}', s.error)) : '';
+            if (s.kind === 'all') {
+                lines.push('- ↳ ' + mdText(t.fanoutAllResults.replace('{n}', (s.results || []).length)));
+                results(s.results, '  ');
+            } else if (s.kind === 'search') {
+                const qs = s.queries || [];
+                const ic = fanoutIcon(s, '🔎');
+                if (qs.length) qs.forEach((q, i) => lines.push(`- ${ic} ` + mdText(q) + (i === qs.length - 1 ? err : '')));
+                else lines.push(`- ${ic} *` + mdText(s.hidden ? t.fanoutXHidden : t.fanoutNoQuery) + '*' + err);
+                results(s.results, '  ');
+            } else if (s.kind === 'open') lines.push(`- ${fanoutIcon(s, '📄')} ` + mdLink(s.title, s.url) + err);
+            else lines.push('- 🔍 ' + mdText(t.fanoutFindIn.replace('{pattern}', s.pattern || '')) + ' ' + mdLink(s.title, s.url) + err);
+        });
+        return lines.join('\n');
+    }
+    function sourcesMarkdown(citations) {
+        const seen = new Set();
+        return (citations || []).map(c => (c && c.url) ? { ...c, url: unwrapRedirect(c.url) } : c)
+            .filter(c => c && /^https?:\/\//i.test(c.url) && !seen.has(c.url) && seen.add(c.url))
+            .map((c, i) => `${i + 1}. ${mdLink(c.title, c.url)}`).join('\n');
+    }
+    function fanoutLine(icon, o) {
+        const line = document.createElement('div');
+        line.className = 'fanout-line';
+        const ic = document.createElement('span'); ic.className = 'fanout-icon'; ic.textContent = icon;
+        if (icon === '𝕏') ic.title = I18N[currentLang].fanoutXTip;
+        else if (icon === '👤') ic.title = I18N[currentLang].fanoutXUserTip;
+        line.appendChild(ic);
+        if (o.query) { const q = document.createElement('span'); q.className = 'fanout-query'; q.textContent = o.query; line.appendChild(q); }
+        if (o.note) { const n = document.createElement('span'); n.className = 'fanout-none'; n.textContent = o.note; line.appendChild(n); }
+        if (o.pattern) { const p = document.createElement('span'); p.className = 'fanout-query'; p.textContent = I18N[currentLang].fanoutFindIn.replace('{pattern}', o.pattern); line.appendChild(p); }
+        if (o.url) {
+            if (/^https?:\/\//i.test(o.url)) {
+                const a = document.createElement('a');
+                a.href = o.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                a.textContent = o.title && o.title !== o.url ? o.title + ' — ' + o.url : o.url;
+                line.appendChild(a);
+            } else { const u = document.createElement('span'); u.textContent = o.url; line.appendChild(u); }
+        }
+        return line;
+    }
+    function buildFanoutBlock(steps, provider, live) {
+        const t = I18N[currentLang];
+        const valid = (collapseSharedResults(steps) || []).filter(s => s && s.kind);
+        if (!valid.some(s => s.kind !== 'all')) return null;
+        const nOf = kind => valid.filter(s => s.kind === kind)
+            .reduce((n, s) => n + (kind === 'search' ? Math.max(1, (s.queries || []).length) : 1), 0);
+        const parts = [];
+        const add = (n, one, many) => { if (n) parts.push(n + ' ' + (n === 1 ? t[one] : t[many])); };
+        add(nOf('search'), 'fanoutSearch1', 'fanoutSearchN');
+        add(nOf('open'), 'fanoutOpen1', 'fanoutOpenN');
+        add(nOf('find'), 'fanoutFind1', 'fanoutFindN');
+
+        const details = document.createElement('details');
+        details.className = 'fanout-block' + (live ? ' live' : '');
+        const summary = document.createElement('summary');
+        summary.className = 'sources-summary';
+        summary.title = t.fanoutTip;
+        const label = document.createElement('span');
+        label.textContent = '🔎 ' + t.fanoutTitle.replace('{p}', PROVIDER_SHORT_NAMES[provider] || provider || '?') + ' — ' + parts.join(' · ');
+        const copy = document.createElement('button');
+        copy.type = 'button'; copy.className = 'fanout-copy'; copy.textContent = t.fanoutCopy;
+        copy.addEventListener('click', e => {
+            e.preventDefault(); e.stopPropagation();   // ne pas déplier / replier le bloc
+            copyToClipboard(fanoutText(valid), copy, t.codeCopied, t.fanoutCopy);
+        });
+        summary.append(label, copy);
+        details.appendChild(summary);
+
+        const ul = document.createElement('ul');
+        ul.className = 'fanout-list';
+        valid.forEach(s => {
+            const li = document.createElement('li');
+            let last;
+            if (s.kind === 'all') {   // liste globale (même pages pour toutes les recherches), une seule fois
+                const res = (s.results || []).filter(r => r && r.url && /^https?:\/\//i.test(r.url));
+                if (!res.length) return;
+                const rd = document.createElement('details'); rd.className = 'fanout-results';
+                const rs = document.createElement('summary');
+                rs.textContent = '↳ ' + t.fanoutAllResults.replace('{n}', res.length);
+                rd.append(rs, buildSourceList(res));
+                li.appendChild(rd);
+                ul.appendChild(li);
+                return;
+            }
+            if (s.kind === 'search') {
+                const qs = s.queries || [];
+                const ic = fanoutIcon(s, '🔎');
+                if (!qs.length) li.appendChild(last = fanoutLine(ic, { note: s.hidden ? t.fanoutXHidden : live ? t.fanoutPending : t.fanoutNoQuery }));
+                qs.forEach(q => li.appendChild(last = fanoutLine(ic, { query: q })));
+            } else if (s.kind === 'open') li.appendChild(last = fanoutLine(fanoutIcon(s, '📄'), { url: s.url, title: s.title }));
+            else li.appendChild(last = fanoutLine('🔍', { pattern: s.pattern || '…', url: s.url }));
+            if (s.error && last) {
+                const er = document.createElement('span'); er.className = 'fanout-err';
+                er.textContent = '⚠️ ' + t.fanoutFailed.replace('{code}', s.error);
+                last.appendChild(er);
+            }
+            const res = (s.results || []).filter(r => r && r.url && /^https?:\/\//i.test(r.url));
+            if (res.length) {
+                const rd = document.createElement('details'); rd.className = 'fanout-results';
+                const rs = document.createElement('summary');
+                rs.textContent = '↳ ' + (res.length === 1 ? t.fanoutResult1 : t.fanoutResultN.replace('{n}', res.length));
+                rd.append(rs, buildSourceList(res));
+                li.appendChild(rd);
+            }
+            ul.appendChild(li);
+        });
+        details.appendChild(ul);
+        return details;
+    }
+    // Bloc enregistré (rechargement de la conversation) : en tête de la bulle
+    function renderFanoutInto(msgDiv, steps, provider) {
+        const contentDiv = msgDiv && (msgDiv.querySelector('.msg-content') || msgDiv);
+        if (!contentDiv || contentDiv.querySelector('.fanout-block')) return;
+        const block = buildFanoutBlock(steps, provider, false);
+        if (block) contentDiv.insertBefore(block, contentDiv.firstChild);
+    }
+
+    // Puce « Suggestions de recherche » de Google (searchEntryPoint.renderedContent) : OBLIGATOIRE avec toute
+    // réponse Gemini appuyée sur Google Search (conditions du Grounding), affichée SANS modification. Shadow DOM :
+    // son CSS ne touche pas l'app et inversement. DOMPurify par précaution (aucun script ni gestionnaire
+    // d'événement), style et balisage conservés. Jamais enregistrée : les conditions n'autorisent à garder
+    // que le texte de la réponse dans l'historique. Liens ouverts dans un nouvel onglet (sans suivi des clics).
+    // Autour de la puce (jamais dedans) : un titre qui la présente comme le query fan-out de Gemini, et des
+    // flèches ‹ › qui font défiler sa rangée quand elle déborde. Pas de bouton Copier : les conditions
+    // interdisent de laisser l'usager copier ou conserver les suggestions de recherche.
+    // Une puce (Gemini en chat) ou plusieurs (Gemini Deep Research : une par recherche, liste défilante).
+    function renderSearchEntry(afterEl, htmls) {
+        const list = (Array.isArray(htmls) ? htmls : [htmls]).filter(h => typeof h === 'string' && h.trim());
+        if (!afterEl || !afterEl.parentNode || !list.length) return;
+        const t = I18N[currentLang];
+        const wrap = document.createElement('div');
+        wrap.className = 'gsearch-wrap';
+        const head = document.createElement('div');
+        head.className = 'gsearch-head';
+        const label = document.createElement('span');
+        label.className = 'gsearch-label';
+        label.textContent = t.gsearchLabel + (list.length > 1 ? ` (${list.length})` : '');
+        label.title = t.gsearchTip;
+        head.appendChild(label);
+        const navPair = () => {
+            const prev = document.createElement('button'), next = document.createElement('button');
+            prev.type = next.type = 'button';
+            prev.className = next.className = 'gsearch-nav dp-hidden';
+            prev.textContent = '‹'; next.textContent = '›';
+            prev.title = prev.ariaLabel = t.gsearchPrev;
+            next.title = next.ariaLabel = t.gsearchNext;
+            return [prev, next];
+        };
+        wrap.appendChild(head);
+        const box = list.length > 1 ? document.createElement('div') : wrap;
+        if (list.length > 1) { box.className = 'gsearch-list'; wrap.appendChild(box); }
+        const syncs = [];
+        list.forEach(html => {
+            const host = document.createElement('div');
+            host.className = 'gsearch-entry';
+            const root = host.attachShadow({ mode: 'open' });
+            root.innerHTML = DOMPurify.sanitize(html, { FORCE_BODY: true, ADD_TAGS: ['style'] });
+            root.addEventListener('click', e => {
+                const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a || !/^https?:\/\//i.test(a.href)) return;
+                e.preventDefault();
+                window.open(a.href, '_blank', 'noopener,noreferrer');
+            });
+            const [prev, next] = navPair();
+            if (list.length > 1) {   // flèches au bout de chaque rangée
+                const row = document.createElement('div'); row.className = 'gsearch-row';
+                row.append(host, prev, next); box.appendChild(row);
+            } else { head.append(prev, next); wrap.appendChild(host); }
+            // Rangée qui déborde (élément défilant de la puce) → flèches actives, grisées aux extrémités
+            const scroller = () => [...root.querySelectorAll('*')].find(el => el.scrollWidth > el.clientWidth + 4
+                && /auto|scroll/.test(getComputedStyle(el).overflowX));
+            const sync = () => {
+                const sc = scroller();
+                prev.classList.toggle('dp-hidden', !sc); next.classList.toggle('dp-hidden', !sc);
+                if (!sc) return;
+                prev.disabled = sc.scrollLeft <= 2;
+                next.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2;
+            };
+            const move = dir => { const sc = scroller(); if (sc) sc.scrollBy({ left: dir * Math.max(200, sc.clientWidth * 0.7), behavior: 'smooth' }); };
+            prev.addEventListener('click', () => move(-1));
+            next.addEventListener('click', () => move(1));
+            root.addEventListener('scroll', sync, true);
+            syncs.push(sync);
+        });
+        afterEl.after(wrap);
+        const syncAll = () => { if (!wrap.isConnected) { window.removeEventListener('resize', syncAll); return; } syncs.forEach(f => f()); };
+        window.addEventListener('resize', syncAll);
+        requestAnimationFrame(syncAll);
     }
 
     function attachRatingButtons(msgDiv, entry) {
@@ -18104,7 +19035,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
         
         h += '<thead><tr>';
         headerCells.forEach((cell, i) => {
-            h += `<th${alignClass(i)}>${escapeHtml(cell)}</th>`;
+            h += `<th${alignClass(i)}>${formatCellInline(cell)}</th>`;
         });
         h += '</tr></thead>';
         
@@ -18114,7 +19045,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
             h += '<tr>';
             for (let i = 0; i < numCols; i++) {
                 const cellContent = (cells[i] !== undefined) ? cells[i] : '';
-                h += `<td${alignClass(i)}>${escapeHtml(cellContent)}</td>`;
+                h += `<td${alignClass(i)}>${formatCellInline(cellContent)}</td>`;
             }
             h += '</tr>';
         });
@@ -18123,6 +19054,16 @@ A small follow-up tweak the user asks for can be done right away without a new p
         h += '</table></div></div>';
         
         return h;
+    }
+
+    // Cellule de tableau : gras, italique, code et liens comme le texte courant (avant : astérisques
+    // affichés tels quels, ex. « **Roto-Rooter** »). Échappée d'abord ; DOMPurify passe ensuite sur toute la réponse.
+    function formatCellInline(cell) {
+        return escapeHtml(cell)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="dp-link">$1</a>');
     }
 
     // Formater le texte inline (hors blocs de code)
@@ -18306,6 +19247,18 @@ A small follow-up tweak the user asks for can be done right away without a new p
         }
     }
 
+    // PDF (bouton ou Ctrl+P) : blocs 🔎 fan-out et 🔗 Sources dépliés le temps de l'impression, puis remis tels quels
+    let printOpened = [];
+    window.addEventListener('beforeprint', () => {
+        printOpened = [...document.querySelectorAll('#chat-container details.fanout-block, #chat-container details.fanout-results, #chat-container details.sources-block')]
+            .filter(d => !d.open);
+        printOpened.forEach(d => { d.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+        printOpened.forEach(d => { d.open = false; });
+        printOpened = [];
+    });
+
     // ===== PERSISTANCE AUTO DE L'HISTORIQUE (P4) =====
     // Stratégie: localStorage, images strippées (trop volumineuses), purge des plus anciens
     // messages si la quota est dépassée. Conv unique restaurée au chargement.
@@ -18429,6 +19382,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
                     renderAllCharts(contentDiv);
                 }
                 if (msg.researchImageIds && contentDiv) drShowImages(contentDiv, msg.researchImageIds);
+                if (msg.fanout) renderFanoutInto(div, msg.fanout, msg.provider);
                 if (msg.citations) renderSourcesInto(div, msg.citations);
                 if (msg.usage) renderUsageLine(div, msg.usage);
                 attachRatingButtons(div, msg);
@@ -18718,7 +19672,18 @@ A small follow-up tweak the user asks for can be done right away without a new p
 
         messages.forEach((msg, i) => {
             const role = msg.role === 'user' ? '👤 Vous' : '🤖 IA';
-            content += `${role} (${i + 1}):\n${msg.content}\n\n${'─'.repeat(30)}\n\n`;
+            content += `${role} (${i + 1}):\n${msg.content}\n\n`;
+            // 🔎 Recherches déclarées par le fournisseur (fan-out)
+            if (msg.fanout && msg.fanout.length) {
+                const fan = fanoutMarkdown(msg.fanout);
+                if (fan) content += `**🔎 ${I18N[currentLang].fanoutTitle.replace('{p}', PROVIDER_SHORT_NAMES[msg.provider] || msg.provider || '?')}**\n\n${fan}\n\n`;
+            }
+            // 🔗 Sources citées (la puce Google de Gemini n'est jamais exportée : conditions de Google)
+            if (msg.citations && msg.citations.length) {
+                const src = sourcesMarkdown(msg.citations);
+                if (src) content += `**🔗 ${sourcesLabel(msg.citations.filter(c => c && c.url))}**\n\n${src}\n\n`;
+            }
+            content += `${'─'.repeat(30)}\n\n`;
         });
 
         const jsonContent = JSON.stringify({
@@ -18936,15 +19901,80 @@ A small follow-up tweak the user asks for can be done right away without a new p
         // Blocs complets de la réponse (par index) : renvoyés tels quels si stop_reason = pause_turn
         const claudeBlocks = [];
         const qdrSeen = new Set();    // Qwen Deep Research : requêtes et sites déjà affichés
+        let qdrLast = null;           // 🔎 recherche en cours (id « qdr-N »)
+        const qdrSites = {};          // 🔎 sites cumulés par recherche (mergeFanout remplace la liste)
+        const qdrTxt = {};            // objectif / requête reconstitués par recherche
+        // Morceau reçu : texte complet jusqu'ici (commence par l'ancien) ou suite à ajouter
+        const qdrGrow = (old, s) => !old ? s : s.startsWith(old) ? s : old.startsWith(s) ? old : old + s;
+        const qdrFlushGoal = id => {
+            const st = qdrTxt[id];
+            if (!st || st.goalShown || !st.goal.trim()) return;
+            st.goalShown = true;
+            if (onThinkingChunk) onThinkingChunk(`\n🎯 ${st.goal.trim()}\n`);
+        };
+        // Repères de citation ajoutés par DashScope en fin d'adresse (« #1 », « #4#18#4 ») retirés
+        const qdrUrl = u => String(u).replace(/(#\d+)+$/, '');
+        // Mistral (API Conversations) : arguments cumulés par appel de recherche
+        const mistralTools = {};
+        // Requêtes : JSON { query | queries | q | search_query } ; texte brut accepté en fin d'appel seulement
+        const mistralQueries = (s, final) => {
+            const t = String(s || '').trim();
+            if (!t) return [];
+            try {
+                const o = JSON.parse(t);
+                if (typeof o === 'string') return o.trim() ? [o.trim()] : [];
+                return [...(Array.isArray(o.queries) ? o.queries : []), o.query, o.q, o.search_query]
+                    .filter(q => typeof q === 'string' && q.trim()).map(q => q.trim());
+            } catch (e) { return final && !/^[{[]/.test(t) ? [t] : []; }
+        };
+        // info (objet libre, contenu non publié pour web_search) : pages et requêtes relevées, sous plusieurs noms
+        // possibles (url | link | href | source_url, ou simple chaîne d'adresse) ; id gardé pour les reference_ids
+        const isHttp = u => typeof u === 'string' && /^https?:\/\//i.test(u);
+        const mistralRefs = {};       // id de résultat → { title, url } (morceaux « reference » qui ne portent que des ids)
+        const mistralInfo = info => {
+            const results = [], queries = [];
+            // Forme réelle (diagnostic du 04/12/2026) : info = { result: "<JSON en TEXTE>" } dont l'objet range chaque
+            // page sous une clé « search-result://<id> » → { url, title, source: 'brave', description, metadata }
+            const walk = (v, d, key) => {
+                if (!v || d > 6) return;
+                if (isHttp(v)) { results.push({ title: '', url: v }); return; }
+                if (typeof v === 'string') {
+                    if (/^\s*[{[]/.test(v)) { try { walk(JSON.parse(v), d + 1); } catch (e) { /* texte libre */ } }
+                    return;
+                }
+                if (Array.isArray(v)) { v.forEach(x => walk(x, d + 1)); return; }
+                if (typeof v !== 'object') return;
+                const u = [v.url, v.link, v.href, v.source_url, v.uri].find(isHttp);
+                if (u) {
+                    const r = { title: v.title || v.name || '', url: u };
+                    results.push(r);
+                    if (v.id != null) mistralRefs[String(v.id)] = r;
+                    if (key) mistralRefs[key] = r;   // « search-result://<id> »
+                }
+                for (const [k, x] of Object.entries(v)) {
+                    if (k === 'query' || k === 'queries' || k === 'search_query') [].concat(x).forEach(q => { if (typeof q === 'string' && q.trim()) queries.push(q.trim()); });
+                    else if (x && typeof x === 'object') walk(x, d + 1, k);
+                    else if (typeof x === 'string' && /^\s*[{[]/.test(x)) walk(x, d + 1);
+                    else if (isHttp(x) && !['url', 'link', 'href', 'source_url', 'uri', 'favicon'].includes(k)) results.push({ title: '', url: x });
+                }
+            };
+            walk(info, 0, null);
+            const seen = new Set();
+            return { results: results.filter(r => !seen.has(r.url) && seen.add(r.url)), queries: [...new Set(queries)] };
+        };
         let claudeTextSeen = false;   // texte déjà affiché (pour placer la note de repli)
         const claudePageCites = {};   // index de bloc → citations de pages (PDF)
         let claudeContainer = null;   // conteneur d'exécution (filtrage dynamique) à reprendre
         // Track current event type for OpenAI Responses API
         let responsesCurrentEvent = null;
+        let respTextSeen = false;     // API Responses : texte déjà reçu en deltas
+        const respEvents = {};        // API Responses : événements reçus (comptés), montrés si la réponse est vide
 
         // Perplexity : sources par id (les marqueurs [N] / [web:N] du texte pointent dessus) et
         // fin de delta retenue tant qu'un marqueur « [… » n'est pas refermé (coupé entre 2 deltas).
         const pplxSources = new Map();
+        let pplxFan = 0;   // 🔎 numérotation des étapes du fan-out (Perplexity n'a pas d'id d'appel)
+        let pplxLastSearch = null;   // dernière étape de recherche : reçoit les résultats qui suivent
         let pplxPending = '';
         const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
         function pplxLinkMarkers(text) {
@@ -19009,6 +20039,24 @@ A small follow-up tweak the user asks for can be done right away without a new p
                                     .map(a => ({ title: a.url_citation.title || a.url_citation.url, url: a.url_citation.url }));
                                 (delta.server_tool_calls || []).forEach(s => (s.calls || []).forEach(c => { if (c.page?.url) cites.push({ title: c.page.title || c.page.url, url: c.page.url }); }));
                                 if (cites.length) onMeta({ citations: cites });
+                                // 🔎 Fan-out complet (dernier fragment) : appels avec action, résultats, page lue, erreur
+                                const st = [];
+                                (delta.server_tool_calls || []).forEach(s => (s.calls || []).forEach(c => { const x = deepseekFanoutStep(c); if (x) st.push(x); }));
+                                if (st.length) onMeta({ fanout: st });
+                            }
+                            // 🔎 Augure : liens collés lus par la passerelle → _augure.fetched_urls [{ url, title, ok, kind }]
+                            // (doc augureai.ca/docs/api ; place dans le flux non publiée → lu dans tout fragment qui le porte)
+                            const augFetched = json._augure?.fetched_urls;
+                            if (Array.isArray(augFetched) && augFetched.length && onMeta) {
+                                const st = augFetched.filter(f => f && typeof f.url === 'string' && /^https?:\/\//i.test(f.url))
+                                    .map(f => ({ id: 'aug-' + f.url, kind: 'open', url: f.url, title: f.title || '', ...(f.ok === false ? { error: I18N[currentLang].fanoutUnreadable } : {}) }));
+                                if (st.length) onMeta({ fanout: st });
+                            }
+                            // 🔎 DeepSeek en direct : choices[].server_tool_event (call_started = action complète)
+                            const dsEvt = json.choices?.[0]?.server_tool_event;
+                            if (dsEvt && onMeta && dsEvt.call && typeof dsEvt.call === 'object') {
+                                const x = deepseekFanoutStep(dsEvt.call);
+                                if (x) onMeta({ fanout: [x] });
                             }
                             const content = delta?.content;
                             if (Array.isArray(content)) {
@@ -19023,7 +20071,11 @@ A small follow-up tweak the user asks for can be done right away without a new p
                                     }
                                 });
                             } else if (content) onChunk(content);
+                            // Appels de fonctions (outils officiels Kimi) : morceaux relayés à l'appelant, qui
+                            // gère la boucle d'outils (callKimiFormulaStream) ; ignorés ailleurs
+                            if (Array.isArray(delta?.tool_calls) && delta.tool_calls.length && onMeta) onMeta({ toolCallDelta: delta.tool_calls });
                             const finishReason = json.choices?.[0]?.finish_reason;
+                            if (finishReason && onMeta) onMeta({ finishReason });
                             if (finishReason === 'length') {
                                 onChunk('\n\n[TRUNCATED_CONTINUE_BTN]');
                             }
@@ -19042,15 +20094,27 @@ A small follow-up tweak the user asks for can be done right away without a new p
                         try {
                             const json = JSON.parse(data);
                             const evt = responsesCurrentEvent || json.type || '';
+                            respEvents[evt] = (respEvents[evt] || 0) + 1;   // diagnostic d'une réponse vide
 
+                            // Texte jamais reçu en deltas : repris de output_text.done (certaines API n'envoient que lui)
+                            if (evt === 'response.output_text.done' && !respTextSeen && typeof json.text === 'string' && json.text) {
+                                respTextSeen = true;
+                                onChunk(json.text);
+                            }
                             // Réflexion chiffrée (Grok 4.7) : conservée pour le tour suivant
                             if (evt === 'response.output_item.done' && json.item && json.item.type === 'reasoning' && json.item.encrypted_content && onMeta) {
                                 onMeta({ encReasoning: json.item });
                             }
+                            // 🔎 Fan-out en direct : appel de recherche annoncé (added), puis complet (done : la
+                            // requête n'est souvent connue qu'à ce moment — les événements web_search_call.* n'ont qu'un id)
+                            if ((evt === 'response.output_item.added' || evt === 'response.output_item.done') && json.item && onMeta) {
+                                const st = fanoutFromItem(json.item);
+                                if (st.length) onMeta({ fanout: st });
+                            }
                             // Text content delta
                             if (evt === 'response.output_text.delta') {
                                 const text = json.delta;
-                                if (text) onChunk(text);
+                                if (text) { respTextSeen = true; onChunk(text); }
                             }
                             // Reasoning/thinking content (summary delta)
                             // (xAI peut aussi émettre response.reasoning_text.delta pour Grok)
@@ -19073,6 +20137,14 @@ A small follow-up tweak the user asks for can be done right away without a new p
                             }
                             // Stream completed (response.incomplete = fin tronquée, même contenu)
                             else if (evt === 'response.completed' || evt === 'response.incomplete') {
+                                // Texte présent seulement dans la réponse finale (aucun delta reçu) → affiché
+                                if (!respTextSeen && Array.isArray(json.response?.output)) {
+                                    const txt = json.response.output.filter(it => it && it.type === 'message')
+                                        .flatMap(it => (it.content || []).filter(c => c && c.type === 'output_text' && c.text).map(c => c.text)).join('\n\n');
+                                    if (txt) { respTextSeen = true; onChunk(txt); }
+                                }
+                                // Diagnostic d'une réponse vide : état final et raison
+                                if (onMeta) onMeta({ respEnd: { status: json.response?.status || evt, reason: json.response?.incomplete_details?.reason || '' } });
                                 // Check for truncation (incomplete status)
                                 const status = json.response?.status;
                                 if (status === 'incomplete') {
@@ -19083,6 +20155,9 @@ A small follow-up tweak the user asks for can be done right away without a new p
                                 }
                                 const u = json.response?.usage;
                                 if (u && onMeta) onMeta({ usage: usageOf(u.input_tokens, u.output_tokens, u.input_tokens_details?.cached_tokens, u.cost_in_usd_ticks) });
+                                // 𝕏 Grok : nombre réel de recherches sur X (complète le fan-out en fin de flux, voir streamInto)
+                                const xn = u?.server_side_tool_usage_details?.x_search_calls;
+                                if (xn > 0 && onMeta) onMeta({ xSearchCalls: xn });
                                 // Sources de la recherche web (xAI Agent Tools). On cherche
                                 // à plusieurs endroits plausibles : tableau top-level
                                 // response.citations, ou annotations url_citation dans les
@@ -19098,16 +20173,28 @@ A small follow-up tweak the user asks for can be done right away without a new p
                                     if (Array.isArray(top)) top.forEach(pushCite);
                                     const out = json.response?.output;
                                     if (Array.isArray(out)) {
-                                        // Qwen Cloud : sources de la recherche, et URL des pages lues
+                                        // 🔎 Fan-out : relu en entier ici (fournisseurs sans output_item.* ; fusion par id)
+                                        const st = out.flatMap(fanoutFromItem);
+                                        if (st.length) onMeta({ fanout: st });
+                                        // Pages lues par web_extractor (Qwen Cloud)
+                                        const searchCites = [];
                                         out.forEach(item => {
-                                            if (item && item.type === 'web_search_call') (item.action?.sources || []).forEach(src => pushCite(typeof src === 'string' ? src : { title: src.title, url: src.url }));
-                                            if (item && item.type === 'web_extractor_call') (String(item.goal || '').match(/https?:\/\/[^\s"'<>)\]]+/g) || []).forEach(u => pushCite(u));
+                                            if (item && item.type === 'web_search_call') (item.action?.sources || []).forEach(src => searchCites.push(typeof src === 'string' ? src : { title: src.title, url: src.url }));
+                                            if (item && item.type === 'web_extractor_call') {
+                                                const urls = Array.isArray(item.urls) && item.urls.length ? item.urls : (String(item.goal || '').match(/https?:\/\/[^\s"'<>)\]]+/g) || []);
+                                                urls.forEach(u => pushCite(u));
+                                            }
                                         });
+                                        let annotated = 0;
                                         out.forEach(item => (item.content || []).forEach(block => {
                                             (block.annotations || []).forEach(a => {
-                                                if (a && (a.type === 'url_citation' || a.url)) pushCite({ title: a.title, url: a.url });
+                                                if (a && (a.type === 'url_citation' || a.url)) { pushCite({ title: a.title, url: a.url }); annotated++; }
                                             });
                                         }));
+                                        // Résultats de recherche (action.sources) : toutes les pages trouvées, pas seulement
+                                        // citées (OpenAI avec include) → montrés dans le fan-out ; dans les Sources seulement
+                                        // à défaut de citations (Qwen Cloud, qui n'en renvoie pas toujours)
+                                        if (!annotated && !(Array.isArray(top) && top.length)) searchCites.forEach(pushCite);
                                     }
                                     if (acc.length) onMeta({ citations: acc });
                                 }
@@ -19142,15 +20229,20 @@ A small follow-up tweak the user asks for can be done right away without a new p
                                 });
                                 const cites = results.filter(r => r && r.url).map(r => ({ title: r.title || r.url, url: r.url }));
                                 if (cites.length && onMeta) onMeta({ citations: cites });
+                                if (cites.length && onMeta && pplxLastSearch) onMeta({ fanout: [{ id: pplxLastSearch, results: cites }] });
                                 think(json.thought);
                             }
                             else if (evt === 'response.reasoning.search_queries' || evt === 'response.reasoning.image_search_queries') {
                                 think(json.thought);
-                                if (Array.isArray(json.queries) && json.queries.length) think('🔎 ' + json.queries.join(' · '));
+                                // 🔎 Requêtes lancées → bloc du fan-out (avant : ligne « 🔎 » dans le bloc 🧠)
+                                const qs = (Array.isArray(json.queries) ? json.queries : []).filter(q => typeof q === 'string' && q.trim());
+                                if (qs.length && onMeta) { pplxLastSearch = 'pplx-' + (pplxFan++); onMeta({ fanout: [{ id: pplxLastSearch, kind: 'search', queries: qs.map(q => q.trim()) }] }); }
                             }
                             else if (evt === 'response.reasoning.fetch_url_queries') {
                                 think(json.thought);
-                                if (Array.isArray(json.urls) && json.urls.length) think('🌐 ' + json.urls.join(' · '));
+                                // 🔎 Pages demandées → fan-out
+                                const us = (Array.isArray(json.urls) ? json.urls : []).filter(u => typeof u === 'string' && u);
+                                if (us.length && onMeta) onMeta({ fanout: us.map(u => ({ id: 'pplx-' + (pplxFan++), kind: 'open', url: u })) });
                             }
                             else if (evt.startsWith('response.reasoning.')) {
                                 think(json.thought);
@@ -19186,6 +20278,64 @@ A small follow-up tweak the user asks for can be done right away without a new p
                         responsesCurrentEvent = null;
                     }
                 }
+                else if (provider === 'mistral-conv') {
+                    // Mistral API Conversations : « event: <type> » puis « data: {json} » (type aussi dans le JSON).
+                    // Recherches : tool.execution.started / delta (arguments : texte, format non publié pour
+                    // web_search → JSON lu s'il y en a un) puis done (info : objet libre, adresses relevées).
+                    if (line.startsWith("event: ")) { responsesCurrentEvent = line.slice(7).trim(); continue; }
+                    if (line.startsWith("data: ")) {
+                        const data = line.slice(6).trim();
+                        if (data === "[DONE]") { streamDone = true; return; }
+                        try {
+                            const json = JSON.parse(data);
+                            const evt = json.type || responsesCurrentEvent || '';
+                            const cite = c => {
+                                const u = c && [c.url, c.link, c.href, c.source_url].find(isHttp);
+                                if (u && onMeta) onMeta({ citations: [{ title: c.title || u, url: u }] });
+                            };
+                            // Morceau « reference » : ids des résultats de recherche (relevés dans info)
+                            const citeIds = c => (Array.isArray(c.reference_ids) ? c.reference_ids : []).forEach(id => { const r = mistralRefs[String(id)]; if (r) cite(r); });
+                            const chunk = c => {
+                                if (typeof c === 'string') { if (c) onChunk(c); return; }
+                                if (!c || typeof c !== 'object') return;
+                                if (c.type === 'text' && c.text) onChunk(c.text);
+                                else if (c.type === 'thinking') (Array.isArray(c.thinking) ? c.thinking : []).forEach(x => {
+                                    if (x && x.type === 'text' && x.text && onThinkingChunk) onThinkingChunk(x.text);
+                                    else if (x && x.type === 'tool_reference') cite(x);
+                                    else if (x && x.type === 'reference') citeIds(x);
+                                });
+                                else if (c.type === 'tool_reference') cite(c);
+                                else if (c.type === 'reference') citeIds(c);
+                            };
+                            if (evt === 'message.output.delta') {
+                                [].concat(json.content).forEach(chunk);
+                            }
+                            else if (/^tool\.execution\./.test(evt) && /web_search/.test(json.name || '') && json.id && onMeta) {
+                                const st = mistralTools[json.id] = mistralTools[json.id] || { args: '' };
+                                if (typeof json.arguments === 'string' && json.arguments) st.args = qdrGrow(st.args, json.arguments);
+                                const step = { id: 'ms-' + json.id, kind: 'search', queries: mistralQueries(st.args, evt === 'tool.execution.done') };
+                                if (evt === 'tool.execution.done' && json.info) {
+                                    const inf = mistralInfo(json.info);
+                                    if (inf.queries.length && !step.queries.length) step.queries = inf.queries;
+                                    if (inf.results.length) step.results = inf.results;
+                                }
+                                onMeta({ fanout: [step] });
+                            }
+                            else if (evt === 'conversation.response.done') {
+                                const u = json.usage;
+                                if (u && onMeta) onMeta({ usage: usageOf(u.prompt_tokens, u.completion_tokens) });
+                                streamDone = true;
+                                return;
+                            }
+                            else if (evt === 'conversation.response.error') {
+                                onChunk(`\n\n❌ ${json.message || json.code || 'error'}`);
+                                streamDone = true;
+                                return;
+                            }
+                        } catch (e) { /* ignore parse errors */ }
+                        responsesCurrentEvent = null;
+                    }
+                }
                 else if (provider === 'qwen-dr') {
                     // DashScope SSE : lignes « data:{json} » (id: / event: / :HTTP_STATUS ignorés)
                     if (!line.startsWith('data:')) continue;
@@ -19196,23 +20346,41 @@ A small follow-up tweak the user asks for can be done right away without a new p
                     const think = t => { if (t && onThinkingChunk) onThinkingChunk(t); };
                     if (msg.phase === 'ResearchPlanning' && msg.content) think(msg.content);
                     if (msg.phase === 'WebResearch') {
+                        // Objectif et requête arrivent par morceaux (doc : exemple « += » ; cumul ou suite non précisé,
+                        // test réel du 03/12/2026 : requêtes coupées) → qdrGrow gère les deux ; id absent = recherche en cours.
+                        // 🎯 objectif → 🧠 une fois complet (autre recherche, sites reçus, statut changé, réponse) ;
+                        // requête → étape 🔎 mise à jour à chaque morceau ; sites → résultats de la recherche (sans doublons).
                         const q = dr.query || dr.research || {};
-                        const id = q.id != null ? q.id : (q.researchGoal || '') + (q.query || '');
-                        if ((q.researchGoal || q.query) && !qdrSeen.has('q' + id)) {
-                            qdrSeen.add('q' + id);
-                            think(`\n🎯 ${q.researchGoal || ''}${q.query ? `\n🔎 ${q.query}` : ''}\n`);
+                        const id = q.id != null ? 'qdr-' + q.id : (qdrLast || 'qdr-1');
+                        if (qdrLast && qdrLast !== id) qdrFlushGoal(qdrLast);
+                        qdrLast = id;
+                        const st = qdrTxt[id] = qdrTxt[id] || { goal: '', query: '', goalShown: false };
+                        if (typeof q.researchGoal === 'string' && q.researchGoal) st.goal = qdrGrow(st.goal, q.researchGoal);
+                        if (typeof q.query === 'string' && q.query) {
+                            const before = st.query;
+                            st.query = qdrGrow(st.query, q.query);
+                            if (st.query !== before && st.query.trim() && onMeta) onMeta({ fanout: [{ id, kind: 'search', queries: [st.query.trim()] }] });
                         }
                         const sites = dr.research?.webSites || dr.webSites || q.webSites;
                         if (Array.isArray(sites) && sites.length) {
-                            const fresh = sites.filter(w => w && w.url && !qdrSeen.has(w.url));
-                            fresh.forEach(w => qdrSeen.add(w.url));
-                            if (fresh.length) think(fresh.map(w => `🌐 ${w.title || w.url}`).join('\n') + '\n');
+                            qdrFlushGoal(id);
+                            const fresh = [];
+                            sites.forEach(w => {
+                                const url = w && w.url && qdrUrl(w.url);
+                                if (url && !qdrSeen.has(url)) { qdrSeen.add(url); fresh.push({ title: w.title, url }); }
+                            });
+                            if (fresh.length && onMeta) {
+                                qdrSites[id] = [...(qdrSites[id] || []), ...fresh];
+                                onMeta({ fanout: [{ id, kind: 'search', results: qdrSites[id] }] });
+                            }
                         }
+                        if (msg.status && msg.status !== 'streamingQueries') qdrFlushGoal(id);
                     }
                     if (msg.phase === 'answer') {
+                        if (qdrLast) qdrFlushGoal(qdrLast);
                         if (msg.content) onChunk(msg.content);
                         const refs = dr.references;
-                        if (Array.isArray(refs) && refs.length && onMeta) onMeta({ citations: refs.filter(r => r && r.url).map(r => ({ title: r.title || r.url, url: r.url })) });
+                        if (Array.isArray(refs) && refs.length && onMeta) onMeta({ citations: refs.filter(r => r && r.url).map(r => ({ title: r.title || r.url, url: qdrUrl(r.url) })) });
                     }
                     if (json.usage && onMeta) onMeta({ usage: usageOf(json.usage.input_tokens, json.usage.output_tokens) });
                 }
@@ -19260,6 +20428,12 @@ A small follow-up tweak the user asks for can be done right away without a new p
                                 const b = claudeBlocks[json.index];
                                 try { b.input = b._json ? JSON.parse(b._json) : (b.input || {}); } catch (e) { b.input = b.input || {}; }
                                 delete b._json;
+                                // 🔎 Fan-out en direct : requête / adresse connue avant l'exécution de l'outil
+                                // (appels directs, et appels imbriqués du filtrage dynamique — champ caller — s'ils sont transmis)
+                                if (b.type === 'server_tool_use' && onMeta) {
+                                    if (b.name === 'web_search') onMeta({ fanout: [{ id: b.id, kind: 'search', queries: typeof b.input?.query === 'string' && b.input.query.trim() ? [b.input.query.trim()] : [] }] });
+                                    else if (b.name === 'web_fetch') onMeta({ fanout: [{ id: b.id, kind: 'open', url: b.input?.url || '' }] });
+                                }
                             }
                             // Track content block type (thinking vs text)
                             if (json.type === "content_block_start") {
@@ -19271,7 +20445,14 @@ A small follow-up tweak the user asks for can be done right away without a new p
                                     if (Array.isArray(results)) {
                                         const cites = results.filter(r => r && r.url).map(r => ({ title: r.title || r.url, url: r.url }));
                                         if (cites.length) onMeta({ citations: cites });
+                                        if (cites.length && json.content_block.tool_use_id) onMeta({ fanout: [{ id: json.content_block.tool_use_id, results: cites }] });
                                     }
+                                }
+                                // 🔎 Échec d'une recherche / lecture (max_uses_exceeded, url_not_allowed…) → marqué dans le fan-out
+                                if ((claudeCurrentBlockType === 'web_search_tool_result' || claudeCurrentBlockType === 'web_fetch_tool_result') && onMeta) {
+                                    const r = json.content_block?.content;
+                                    if (r && !Array.isArray(r) && /_error$/.test(r.type || '') && json.content_block.tool_use_id)
+                                        onMeta({ fanout: [{ id: json.content_block.tool_use_id, error: r.error_code || 'error' }] });
                                 }
                                 // Lecture d'un lien : le bloc web_fetch_tool_result porte l'URL lue
                                 // (objet unique {type:'web_fetch_result', url, content, ...}).
@@ -19357,6 +20538,9 @@ A small follow-up tweak the user asks for can be done right away without a new p
                                     .map(w => ({ title: w.title || w.uri, url: w.uri }))
                                     .filter(c => c.url);
                                 if (cites.length) onMeta({ citations: cites });
+                                // Puce « Suggestions de recherche » de Google : à afficher avec la réponse (conditions)
+                                const sep = gm.searchEntryPoint?.renderedContent;
+                                if (typeof sep === 'string' && sep.trim()) onMeta({ searchEntry: sep });
                             }
                             // Liens lus (url_context) : urlContextMetadata.urlMetadata[] →
                             // { retrievedUrl, urlRetrievalStatus }. On garde les URL récupérées.
@@ -19412,6 +20596,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
             if (streamDone) break;
         }
         if (onMeta && rawHead.length < 600) onMeta({ rawHead });
+        if (onMeta && Object.keys(respEvents).length) onMeta({ respEvents: Object.entries(respEvents).map(([k, n]) => (k || '?').replace(/^response\./, '') + ' ×' + n).join(', ') });
         // Perplexity : vider le texte retenu si le flux s'est terminé sans response.completed
         if (provider === 'perplexity') pplxEmit('', true);
 

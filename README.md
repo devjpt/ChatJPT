@@ -1,6 +1,6 @@
 ================================================================
   ChatJPT — Multi-Model AI Agent
-  Version 1.39.1
+  Version 1.40.0
   By Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -23,9 +23,9 @@ FEATURES
       • Meta       (Muse Spark 1.3, Muse Wonder, Muse Ember — reasoning summary, web search; Muse Image)
       • Augure     (Canada — Ossington 5, Rosedale One, Tofino 3, Ossington 4.1)
       • Cohere     (Canada — Command A+, A Reasoning, A Vision, North Mini Code, North Small Translate, etc.)
-      • Mistral    (France — Mistral Large 4, Medium 3.5, Small 4, Codestral)
+      • Mistral    (France — Mistral Large 4, Medium 3.5, Small 4, Codestral; web search)
       • DeepSeek   (DeepSeek V4 Pro, DeepSeek Flash — images, web search and link reading on Flash)
-      • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3)
+      • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3; web search and link reading)
       • MiniMax    (M3.1 Flash, M3 — chat; H3-Image up to 4K, Image-01; Hailuo video; voice)
       • Alibaba    (Qwen4 Max, Qwen + Z.ai GLM — chat, image, video, and voice; International, Mainland China, US or Hong Kong key)
       • Upstage    (South Korea — Solar Pro 4, Solar Mini 4.5, Solar Mini 4; very low cost, English)
@@ -101,7 +101,19 @@ FEATURES
   - Web search + Sources (optional 🌐 toggle, off by default): the model
     searches the web in real time and the answer is followed by a collapsible
     "Sources" list (each row fully clickable). Available for Gemini, Grok,
-    Claude and OpenAI. A hint warns it uses more tokens (+ search fees).
+    Claude, OpenAI, Meta, MiniMax, Alibaba, DeepSeek Flash, Kimi and Mistral;
+    always on with Perplexity (box ticked and locked). A hint warns it uses
+    more tokens (+ search fees). Kimi does not share its search results
+    (encrypted): the links it writes in its answer are listed under
+    "Sources (cited by Kimi)".
+
+  - 🔎 Query fan-out: the searches the AI ran behind the scenes for an answer,
+    with the pages it found and opened, as reported by the provider, shown
+    above the answer (copy button, kept with the conversation, exported and
+    printed). Available for OpenAI, Claude, Grok (including 𝕏 searches),
+    Perplexity, Meta, DeepSeek, MiniMax, Alibaba (including Qwen Deep
+    Research), Kimi, Mistral and Augure. Gemini shows its queries in the
+    Google "search suggestions" chip, required by Google, below the answer.
 
   - 🔬 Gemini Deep Research (Google provider, "Deep Research" or "Deep Research
     Max" in the model list): Google's agent proposes a research plan you can
@@ -130,8 +142,9 @@ FEATURES
     search): the model opens and reads the actual content of the URL(s) you paste,
     instead of guessing from the address; the page is shown as a clickable source.
     Fetching happens on the provider's server (no CORS). Available for Gemini
-    (url_context), Claude (web_fetch), OpenAI and Grok (web_search). Not available
-    for DeepSeek/Qwen.
+    (url_context), Claude (web_fetch), OpenAI and Grok (web_search), Alibaba,
+    DeepSeek Flash and Kimi. Always on with Augure (box ticked and locked),
+    except Ossington 5, which does not read links (a warning says so).
 
   - Token counter: each response shows its exact usage (↑ input / ↓ output)
     and a per-conversation total in the footer bar — so you can see what each
@@ -168,7 +181,7 @@ INSTALLATION
 ------------
   No installation required.
 
-  1. Download the file ChatJPT_1_39_1.html
+  1. Download the file ChatJPT_1_40_0.html
   2. Open it in your browser (Chrome, Firefox, Edge, Safari)
   3. Enter your API keys in the configuration panel (left side)
   4. Choose your provider and model
@@ -200,7 +213,7 @@ SUPPORT & CONTACT
 
 ================================================================
   ChatJPT — Agent IA Multi-Modèles
-  Version 1.39.1
+  Version 1.40.0
   Par Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -224,9 +237,9 @@ FONCTIONNALITÉS
       • Meta       (Muse Spark 1.3, Muse Wonder, Muse Ember — résumé de la réflexion, recherche web ; Muse Image)
       • Augure     (Canada — Ossington 5, Rosedale One, Tofino 3, Ossington 4.1)
       • Cohere     (Canada — Command A+, A Reasoning, A Vision, North Mini Code, North Small Translate, etc.)
-      • Mistral    (France — Mistral Large 4, Medium 3.5, Small 4, Codestral)
+      • Mistral    (France — Mistral Large 4, Medium 3.5, Small 4, Codestral ; recherche web)
       • DeepSeek   (DeepSeek V4 Pro, DeepSeek Flash — images, recherche web et lecture des liens avec Flash)
-      • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3)
+      • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3 ; recherche web et lecture des liens)
       • MiniMax    (M3.1 Flash, M3 — chat ; H3-Image jusqu'à 4K, Image-01 ; vidéo Hailuo ; voix)
       • Alibaba    (Qwen4 Max, Qwen + Z.ai GLM — chat, image, vidéo et voix ; clé International, Chine continentale, États-Unis ou Hong Kong)
       • Upstage    (Corée du Sud — Solar Pro 4, Solar Mini 4.5, Solar Mini 4 ; très économique, anglais)
@@ -306,8 +319,20 @@ FONCTIONNALITÉS
   - Recherche web + Sources (toggle 🌐 optionnel, désactivé par défaut) : le
     modèle cherche le web en temps réel et la réponse est suivie d'une liste
     « Sources » repliable (ligne entièrement cliquable). Disponible pour Gemini,
-    Grok, Claude et OpenAI. Une mention prévient que ça consomme plus de tokens
-    (+ frais de recherche).
+    Grok, Claude, OpenAI, Meta, MiniMax, Alibaba, DeepSeek Flash, Kimi et
+    Mistral ; toujours active chez Perplexity (case cochée et verrouillée). Une
+    mention prévient que ça consomme plus de tokens (+ frais de recherche).
+    Kimi ne transmet pas ses résultats de recherche (chiffrés) : les liens qu'il
+    écrit dans sa réponse sont repris sous « Sources (citées par Kimi) ».
+
+  - 🔎 Query fan-out : les recherches que l'IA a lancées en coulisse pour une
+    réponse, avec les pages trouvées et ouvertes, telles que le fournisseur les
+    déclare, affichées au-dessus de la réponse (bouton Copier, gardées avec la
+    conversation, exportées et imprimées). Disponible pour OpenAI, Claude, Grok
+    (recherches 𝕏 comprises), Perplexity, Meta, DeepSeek, MiniMax, Alibaba (Qwen
+    Deep Research compris), Kimi, Mistral et Augure. Gemini montre ses requêtes
+    dans la puce « Suggestions de recherche » de Google, imposée par Google, sous
+    la réponse.
 
   - 🔬 Deep Research de Gemini (fournisseur Google, « Deep Research » ou
     « Deep Research Max » dans la liste des modèles) : l'agent de Google propose
@@ -339,7 +364,9 @@ FONCTIONNALITÉS
     vous collez, au lieu de deviner d'après l'adresse ; la page est affichée comme
     source cliquable. La lecture se fait sur le serveur du fournisseur (aucun CORS).
     Disponible pour Gemini (url_context), Claude (web_fetch), OpenAI et Grok
-    (web_search). Indisponible pour DeepSeek/Qwen.
+    (web_search), Alibaba, DeepSeek Flash et Kimi. Toujours active chez Augure
+    (case cochée et verrouillée), sauf Ossington 5, qui ne lit pas les liens (un
+    avertissement le signale).
 
   - Compteur de tokens : chaque réponse affiche sa consommation exacte
     (↑ entrée / ↓ sortie) et un total par conversation dans la barre du bas —
@@ -377,7 +404,7 @@ INSTALLATION
 ------------
   Aucune installation requise.
 
-  1. Téléchargez le fichier ChatJPT_1_39_1.html
+  1. Téléchargez le fichier ChatJPT_1_40_0.html
   2. Ouvrez-le dans votre navigateur (Chrome, Firefox, Edge, Safari)
   3. Entrez vos clés API dans le panneau de configuration (côté gauche)
   4. Choisissez votre fournisseur et votre modèle
@@ -411,7 +438,7 @@ SUPPORT & CONTACT
 
 ================================================================
   ChatJPT — Agente de IA Multimodelo
-  Versión 1.39.1
+  Versión 1.40.0
   Por Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -435,9 +462,9 @@ CARACTERÍSTICAS
       • Meta       (Muse Spark 1.3, Muse Wonder, Muse Ember — resumen del razonamiento, búsqueda web; Muse Image)
       • Augure     (Canadá — Ossington 5, Rosedale One, Tofino 3, Ossington 4.1)
       • Cohere     (Canadá — Command A+, A Reasoning, A Vision, North Mini Code, North Small Translate, etc.)
-      • Mistral    (Francia — Mistral Large 4, Medium 3.5, Small 4, Codestral)
+      • Mistral    (Francia — Mistral Large 4, Medium 3.5, Small 4, Codestral; búsqueda web)
       • DeepSeek   (DeepSeek V4 Pro, DeepSeek Flash — imágenes, búsqueda web y lectura de enlaces con Flash)
-      • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3)
+      • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3; búsqueda web y lectura de enlaces)
       • MiniMax    (M3.1 Flash, M3 — chat; H3-Image hasta 4K, Image-01; video Hailuo; voz)
       • Alibaba    (Qwen4 Max, Qwen + Z.ai GLM — chat, imagen, video y voz; clave Internacional, China continental, Estados Unidos o Hong Kong)
       • Upstage    (Corea del Sur — Solar Pro 4, Solar Mini 4.5, Solar Mini 4; muy económico, inglés)
@@ -480,8 +507,21 @@ CARACTERÍSTICAS
   - Búsqueda web + Fuentes (interruptor 🌐 opcional, desactivado por defecto):
     el modelo busca en la web en tiempo real y la respuesta va seguida de una
     lista "Fuentes" plegable (cada línea es completamente clicable). Disponible
-    para Gemini, Grok, Claude y OpenAI. Un aviso advierte que consume más
-    tokens (+ costos de búsqueda).
+    para Gemini, Grok, Claude, OpenAI, Meta, MiniMax, Alibaba, DeepSeek Flash,
+    Kimi y Mistral; siempre activa con Perplexity (casilla marcada y
+    bloqueada). Un aviso advierte que consume más tokens (+ costos de
+    búsqueda). Kimi no comparte sus resultados de búsqueda (cifrados): los
+    enlaces que escribe en su respuesta se listan en "Fuentes (citadas por
+    Kimi)".
+
+  - 🔎 Query fan-out: las búsquedas que la IA lanzó tras bambalinas para una
+    respuesta, con las páginas encontradas y abiertas, tal como las declara el
+    proveedor, mostradas arriba de la respuesta (botón Copiar, guardadas con la
+    conversación, exportadas e impresas). Disponible para OpenAI, Claude, Grok
+    (búsquedas 𝕏 incluidas), Perplexity, Meta, DeepSeek, MiniMax, Alibaba (Qwen
+    Deep Research incluido), Kimi, Mistral y Augure. Gemini muestra sus
+    consultas en la etiqueta "Sugerencias de búsqueda" de Google, exigida por
+    Google, debajo de la respuesta.
 
   - 🔬 Deep Research de Gemini (proveedor Google, "Deep Research" o "Deep
     Research Max" en la lista de modelos): el agente de Google propone un plan
@@ -514,7 +554,9 @@ CARACTERÍSTICAS
     URL que pegas, en lugar de adivinar a partir de la dirección; la página se
     muestra como fuente clicable. La obtención se realiza en el servidor del
     proveedor (sin CORS). Disponible para Gemini (url_context), Claude (web_fetch),
-    OpenAI y Grok (web_search). No disponible para DeepSeek/Qwen.
+    OpenAI y Grok (web_search), Alibaba, DeepSeek Flash y Kimi. Siempre activa
+    con Augure (casilla marcada y bloqueada), salvo Ossington 5, que no lee
+    enlaces (un aviso lo indica).
 
   - Contador de tokens: cada respuesta muestra su consumo exacto
     (↑ entrada / ↓ salida) y un total por conversación en la barra inferior —
@@ -585,7 +627,7 @@ INSTALACIÓN
 -----------
   No requiere instalación.
 
-  1. Descarga el archivo ChatJPT_1_39_1.html
+  1. Descarga el archivo ChatJPT_1_40_0.html
   2. Ábrelo en tu navegador (Chrome, Firefox, Edge, Safari)
   3. Ingresa tus claves API en el panel de configuración (lado izquierdo)
   4. Elige tu proveedor y modelo
