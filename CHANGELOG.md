@@ -8,6 +8,24 @@
   ENGLISH
 ----------------------------------------------------------------
 
+[1.41.0] — 2026-12-04
+  Added
+    - MiniMax M4 (released Dec 3, 2026), MiniMax's new flagship: natively
+      multimodal (reads images), 1M-token context. Its reasoning is always
+      on, with an adjustable effort (low to max). Works with 🌐 web search.
+      It becomes MiniMax's default model.
+    - Alibaba Qwen4 35B-A3B (released Dec 4, 2026), the open-source
+      version of Qwen4: very low cost, reads images, 1M-token context,
+      optional reasoning with a budget, 🌐 web search. Pasted-link
+      reading (🔗) is not documented for it, so the box is hidden.
+  Changed
+    - MiniMax M3 is marked as the older generation, and M3.1 Flash as the
+      fast, low-cost model.
+    - Mistral Codestral: its name shows that it retires on Dec 31, 2026
+      (deprecated by Mistral, no replacement announced).
+    - Alibaba Qwen Max, Qwen Plus, Qwen Flash and Qwen3 Coder Flash: their
+      names show that they retire on March 1, 2027.
+
 [1.40.1] — 2026-12-04
   Changed
     - Upstage Solar Mini 4.5 is out of preview (released Dec 3, 2026),
@@ -1098,6 +1116,26 @@
 ----------------------------------------------------------------
   FRANÇAIS
 ----------------------------------------------------------------
+
+[1.41.0] — 2026-12-04
+  Ajouté
+    - MiniMax M4 (lancé le 3 déc. 2026), le nouveau modèle phare de
+      MiniMax : multimodal d'origine (lit les images), contexte de 1 M de
+      tokens. Sa réflexion est toujours active, avec un effort réglable
+      (léger à maximum). Fonctionne avec la recherche web 🌐. Il devient le
+      modèle par défaut de MiniMax.
+    - Qwen4 35B-A3B d'Alibaba (lancé le 4 déc. 2026), la version open
+      source de Qwen4 : très économique, lit les images, contexte de 1 M
+      de tokens, réflexion activable avec budget, recherche web 🌐. La
+      lecture des liens collés (🔗) n'est pas documentée pour lui : la case
+      est masquée.
+  Modifié
+    - MiniMax M3 est indiqué comme ancienne génération, et M3.1 Flash comme
+      le modèle rapide et économique.
+    - Codestral de Mistral : son nom indique son arrêt le 31 déc. 2026
+      (déprécié par Mistral, aucun remplaçant annoncé).
+    - Qwen Max, Qwen Plus, Qwen Flash et Qwen3 Coder Flash d'Alibaba : leur
+      nom indique leur arrêt le 1er mars 2027.
 
 [1.40.1] — 2026-12-04
   Modifié
@@ -2281,6 +2319,26 @@
 ----------------------------------------------------------------
   ESPAÑOL
 ----------------------------------------------------------------
+
+[1.41.0] — 2026-12-04
+  Añadido
+    - MiniMax M4 (lanzado el 3 de dic. de 2026), el nuevo modelo insignia
+      de MiniMax: multimodal de origen (lee imágenes), contexto de 1 M de
+      tokens. Su razonamiento siempre está activo, con un esfuerzo ajustable
+      (bajo a máximo). Funciona con la búsqueda web 🌐. Pasa a ser el modelo
+      predeterminado de MiniMax.
+    - Qwen4 35B-A3B de Alibaba (lanzado el 4 de dic. de 2026), la versión
+      de código abierto de Qwen4: muy económico, lee imágenes, contexto de
+      1 M de tokens, razonamiento opcional con presupuesto, búsqueda web 🌐.
+      La lectura de enlaces pegados (🔗) no está documentada para él: la
+      casilla se oculta.
+  Cambiado
+    - MiniMax M3 se indica como generación anterior, y M3.1 Flash como el
+      modelo rápido y económico.
+    - Codestral de Mistral: su nombre indica su retiro el 31 de dic. de 2026
+      (obsoleto según Mistral, sin reemplazo anunciado).
+    - Qwen Max, Qwen Plus, Qwen Flash y Qwen3 Coder Flash de Alibaba: su
+      nombre indica su retiro el 1 de mar. de 2027.
 
 [1.40.1] — 2026-12-04
   Cambiado

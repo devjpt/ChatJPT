@@ -1,6 +1,6 @@
 ================================================================
   ChatJPT — Multi-Model AI Agent
-  Version 1.40.1
+  Version 1.41.0
   By Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -26,8 +26,8 @@ FEATURES
       • Mistral    (France — Mistral Large 4, Medium 3.5, Small 4, Codestral; web search)
       • DeepSeek   (DeepSeek V4 Pro, DeepSeek Flash — images, web search and link reading on Flash)
       • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3; web search and link reading)
-      • MiniMax    (M3.1 Flash, M3 — chat; H3-Image up to 4K, Image-01; Hailuo video; voice)
-      • Alibaba    (Qwen4 Max, Qwen + Z.ai GLM — chat, image, video, and voice; International, Mainland China, US or Hong Kong key)
+      • MiniMax    (M4, M3.1 Flash, M3 — chat; H3-Image up to 4K, Image-01; Hailuo video; voice)
+      • Alibaba    (Qwen4 Max, Qwen4 35B-A3B, Qwen + Z.ai GLM — chat, image, video, and voice; International, Mainland China, US or Hong Kong key)
       • Upstage    (South Korea — Solar Pro 4, Solar Mini 4.5; very low cost, English)
       • Recraft    (United Kingdom — images only: vector SVG, styles, cutout, upscaling)
       • Bria       (Israel — images only: licensed, photo retouching, product photos, ads)
@@ -181,7 +181,7 @@ INSTALLATION
 ------------
   No installation required.
 
-  1. Download the file ChatJPT_1_40_1.html
+  1. Download the file ChatJPT_1_41_0.html
   2. Open it in your browser (Chrome, Firefox, Edge, Safari)
   3. Enter your API keys in the configuration panel (left side)
   4. Choose your provider and model
@@ -213,7 +213,7 @@ SUPPORT & CONTACT
 
 ================================================================
   ChatJPT — Agent IA Multi-Modèles
-  Version 1.40.1
+  Version 1.41.0
   Par Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -240,8 +240,8 @@ FONCTIONNALITÉS
       • Mistral    (France — Mistral Large 4, Medium 3.5, Small 4, Codestral ; recherche web)
       • DeepSeek   (DeepSeek V4 Pro, DeepSeek Flash — images, recherche web et lecture des liens avec Flash)
       • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3 ; recherche web et lecture des liens)
-      • MiniMax    (M3.1 Flash, M3 — chat ; H3-Image jusqu'à 4K, Image-01 ; vidéo Hailuo ; voix)
-      • Alibaba    (Qwen4 Max, Qwen + Z.ai GLM — chat, image, vidéo et voix ; clé International, Chine continentale, États-Unis ou Hong Kong)
+      • MiniMax    (M4, M3.1 Flash, M3 — chat ; H3-Image jusqu'à 4K, Image-01 ; vidéo Hailuo ; voix)
+      • Alibaba    (Qwen4 Max, Qwen4 35B-A3B, Qwen + Z.ai GLM — chat, image, vidéo et voix ; clé International, Chine continentale, États-Unis ou Hong Kong)
       • Upstage    (Corée du Sud — Solar Pro 4, Solar Mini 4.5 ; très économique, anglais)
       • Recraft    (Royaume-Uni — images seulement : SVG vectoriel, styles, détourage, agrandissement)
       • Bria       (Israël — images seulement : sous licence, retouche photo, photos de produits, pubs)
@@ -404,7 +404,7 @@ INSTALLATION
 ------------
   Aucune installation requise.
 
-  1. Téléchargez le fichier ChatJPT_1_40_1.html
+  1. Téléchargez le fichier ChatJPT_1_41_0.html
   2. Ouvrez-le dans votre navigateur (Chrome, Firefox, Edge, Safari)
   3. Entrez vos clés API dans le panneau de configuration (côté gauche)
   4. Choisissez votre fournisseur et votre modèle
@@ -438,7 +438,7 @@ SUPPORT & CONTACT
 
 ================================================================
   ChatJPT — Agente de IA Multimodelo
-  Versión 1.40.1
+  Versión 1.41.0
   Por Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -465,8 +465,8 @@ CARACTERÍSTICAS
       • Mistral    (Francia — Mistral Large 4, Medium 3.5, Small 4, Codestral; búsqueda web)
       • DeepSeek   (DeepSeek V4 Pro, DeepSeek Flash — imágenes, búsqueda web y lectura de enlaces con Flash)
       • Kimi       (Moonshot AI — Kimi K3.1 Pro, K3.1 Pro Highspeed, K3; búsqueda web y lectura de enlaces)
-      • MiniMax    (M3.1 Flash, M3 — chat; H3-Image hasta 4K, Image-01; video Hailuo; voz)
-      • Alibaba    (Qwen4 Max, Qwen + Z.ai GLM — chat, imagen, video y voz; clave Internacional, China continental, Estados Unidos o Hong Kong)
+      • MiniMax    (M4, M3.1 Flash, M3 — chat; H3-Image hasta 4K, Image-01; video Hailuo; voz)
+      • Alibaba    (Qwen4 Max, Qwen4 35B-A3B, Qwen + Z.ai GLM — chat, imagen, video y voz; clave Internacional, China continental, Estados Unidos o Hong Kong)
       • Upstage    (Corea del Sur — Solar Pro 4, Solar Mini 4.5; muy económico, inglés)
       • Recraft    (Reino Unido — solo imágenes: SVG vectorial, estilos, recorte, ampliación)
       • Bria       (Israel — solo imágenes: con licencia, retoque fotográfico, fotos de productos, anuncios)
@@ -627,7 +627,7 @@ INSTALACIÓN
 -----------
   No requiere instalación.
 
-  1. Descarga el archivo ChatJPT_1_40_1.html
+  1. Descarga el archivo ChatJPT_1_41_0.html
   2. Ábrelo en tu navegador (Chrome, Firefox, Edge, Safari)
   3. Ingresa tus claves API en el panel de configuración (lado izquierdo)
   4. Elige tu proveedor y modelo

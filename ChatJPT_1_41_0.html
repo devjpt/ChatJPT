@@ -2,7 +2,7 @@
   Développé par Jean-Philippe Theriault
   Site : https://www.devjpt.com/
   Licence : Gratuit / Freeware (utilisation libre)
-  Version 1.40.1
+  Version 1.41.0
 -->
 
 
@@ -4007,7 +4007,7 @@
             errContentPolicy: "Contenu refusé par le filtre de sécurité du fournisseur.",
             errCors: "Requête bloquée par le navigateur (CORS).",
             creditDev: "🤖 Développé par Jean-Philippe Theriault",
-            creditVersion: "Version 1.40.1 - Dernière version : ",
+            creditVersion: "Version 1.41.0 - Dernière version : ",
             appUpdated: "📅 Mis à jour : 4 décembre 2026",
             creditLicense: "Licence : Gratuit / Freeware (utilisation libre)",
             creditBug: "🐛 Signaler un bug",
@@ -4929,7 +4929,7 @@
             errContentPolicy: "Content rejected by provider's safety filter.",
             errCors: "Request blocked by the browser (CORS).",
             creditDev: "🤖 Developed by Jean-Philippe Theriault",
-            creditVersion: "Version 1.40.1 - Latest version: ",
+            creditVersion: "Version 1.41.0 - Latest version: ",
             appUpdated: "📅 Updated: December 4, 2026",
             creditLicense: "License: Free / Freeware (open use)",
             creditBug: "🐛 Report a bug",
@@ -5851,7 +5851,7 @@
             errContentPolicy: "Contenido rechazado por el filtro de seguridad del proveedor.",
             errCors: "Solicitud bloqueada por el navegador (CORS).",
             creditDev: "🤖 Desarrollado por Jean-Philippe Theriault",
-            creditVersion: "Versión 1.40.1 - Última versión: ",
+            creditVersion: "Versión 1.41.0 - Última versión: ",
             appUpdated: "📅 Actualizado: 4 de diciembre de 2026",
             creditLicense: "Licencia: Gratis / Freeware (uso libre)",
             creditBug: "🐛 Reportar un error",
@@ -6793,7 +6793,7 @@
             { id: 'mistral-large-4', name: { fr: 'Mistral Large 4 (Le plus puissant)', en: 'Mistral Large 4 (Most capable)', es: 'Mistral Large 4 (El más potente)' } },
             { id: 'mistral-medium-3-5', name: { fr: 'Mistral Medium 3.5 (Agents, code, arrêt le 30 avr. 2027)', en: 'Mistral Medium 3.5 (Agents, code, retiring Apr 30, 2027)', es: 'Mistral Medium 3.5 (Agentes, código, retiro el 30 de abr. de 2027)' } },
             { id: 'mistral-small-latest', name: { fr: 'Mistral Small 4 (Rapide, économique)', en: 'Mistral Small 4 (Fast, low cost)', es: 'Mistral Small 4 (Rápido, económico)' } },
-            { id: 'codestral-latest', name: { fr: 'Codestral (Code)', en: 'Codestral (Code)', es: 'Codestral (Código)' } }
+            { id: 'codestral-latest', name: { fr: 'Codestral (Code, arrêt le 31 déc. 2026)', en: 'Codestral (Code, retiring Dec 31, 2026)', es: 'Codestral (Código, retiro el 31 de dic. de 2026)' } }
         ],
         deepseek: [
             // V4 (1M de contexte). deepseek-chat / deepseek-reasoner retirés le 24/07/2026.
@@ -6812,14 +6812,19 @@
             // MiniMax (Shanghai) — plateforme internationale api.minimax.io (CORS « * », testé
             // 2026-11-03 ; la plateforme chinoise api.minimaxi.com, comptes séparés, n'est pas branchée).
             // Compatible OpenAI ; texte + images ; contexte 1M.
-            { id: 'MiniMax-M3.1-Flash', name: { fr: 'MiniMax M3.1 Flash (Dernier, effort réglable, 1M)', en: 'MiniMax M3.1 Flash (Latest, adjustable effort, 1M)', es: 'MiniMax M3.1 Flash (Último, esfuerzo ajustable, 1M)' } },
-            { id: 'MiniMax-M3', name: { fr: 'MiniMax M3 (Réflexion activable, 1M)', en: 'MiniMax M3 (Optional reasoning, 1M)', es: 'MiniMax M3 (Razonamiento opcional, 1M)' } }
+            { id: 'MiniMax-M4', name: { fr: 'MiniMax M4 (Dernier, multimodal, effort réglable, 1M)', en: 'MiniMax M4 (Latest, multimodal, adjustable effort, 1M)', es: 'MiniMax M4 (Último, multimodal, esfuerzo ajustable, 1M)' } },
+            { id: 'MiniMax-M3.1-Flash', name: { fr: 'MiniMax M3.1 Flash (Rapide, économique, effort réglable, 1M)', en: 'MiniMax M3.1 Flash (Fast, low-cost, adjustable effort, 1M)', es: 'MiniMax M3.1 Flash (Rápido, económico, esfuerzo ajustable, 1M)' } },
+            { id: 'MiniMax-M3', name: { fr: 'MiniMax M3 (Ancienne génération, réflexion activable, 1M)', en: 'MiniMax M3 (Older generation, optional reasoning, 1M)', es: 'MiniMax M3 (Generación anterior, razonamiento opcional, 1M)' } }
         ],
         qwen: [
             // Gamme Qwen3.8 / 3.7 (thinking hybride, actif par défaut → piloté par le toggle 🧠)
             // Qwen4 Max : texte, image et vidéo en entrée, réflexion active par défaut (enable_thinking),
             // recherche web par l'API Responses ; 6 régions dont Singapour, Pékin, Virginie et Hong Kong.
             { id: 'qwen4-max', name: { fr: 'Qwen4 Max (Dernier, le plus puissant)', en: 'Qwen4 Max (Latest, most capable)', es: 'Qwen4 Max (Último, el más potente)' } },
+            // Qwen4 35B-A3B (04/12/2026) : version open source de Qwen4 (MoE 35B, ~3B actifs), réflexion hybride
+            // (enable_thinking + thinking_budget), texte / image / vidéo, 1M ; recherche web par Responses
+            // (famille Qwen4 : web_search pris en charge), web_extractor non documenté → 🔗 masqué ; cache explicite.
+            { id: 'qwen4-35b-a3b', name: { fr: 'Qwen4 35B-A3B (Open source, très économique, 1M)', en: 'Qwen4 35B-A3B (Open source, very low cost, 1M)', es: 'Qwen4 35B-A3B (Código abierto, muy económico, 1M)' } },
             { id: 'qwen3.8-max', name: { fr: 'Qwen3.8 Max', en: 'Qwen3.8 Max', es: 'Qwen3.8 Max' } },
             { id: 'qwen3.7-max', name: { fr: 'Qwen3.7 Max', en: 'Qwen3.7 Max', es: 'Qwen3.7 Max' } },
             { id: 'qwen3.7-plus', name: { fr: 'Qwen3.7 Plus (Équilibré)', en: 'Qwen3.7 Plus (Balanced)', es: 'Qwen3.7 Plus (Equilibrado)' } },
@@ -6827,10 +6832,10 @@
             { id: 'qwen3.7-flash', name: { fr: 'Qwen3.7 Flash (Très économique)', en: 'Qwen3.7 Flash (Very low cost)', es: 'Qwen3.7 Flash (Muy económico)' } },
             // Alias qwen-max / plus / flash et Qwen3 Coder : classés « Legacy » par Qwen Cloud (nov. 2026),
             // toujours servis mais déconseillés → signalés dans le libellé.
-            { id: 'qwen-max', name: { fr: 'Qwen Max (ancienne génération)', en: 'Qwen Max (older generation)', es: 'Qwen Max (generación anterior)' } },
-            { id: 'qwen-plus', name: { fr: 'Qwen Plus (ancienne génération)', en: 'Qwen Plus (older generation)', es: 'Qwen Plus (generación anterior)' } },
-            { id: 'qwen-flash', name: { fr: 'Qwen Flash (ancienne génération)', en: 'Qwen Flash (older generation)', es: 'Qwen Flash (generación anterior)' } },
-            { id: 'qwen3-coder-flash', name: { fr: 'Qwen3 Coder Flash (Code, ancienne génération)', en: 'Qwen3 Coder Flash (Code, older generation)', es: 'Qwen3 Coder Flash (Código, generación anterior)' } },
+            { id: 'qwen-max', name: { fr: 'Qwen Max (ancienne génération, arrêt le 1er mars 2027)', en: 'Qwen Max (older generation, retiring Mar 1, 2027)', es: 'Qwen Max (generación anterior, retiro el 1 de mar. de 2027)' } },
+            { id: 'qwen-plus', name: { fr: 'Qwen Plus (ancienne génération, arrêt le 1er mars 2027)', en: 'Qwen Plus (older generation, retiring Mar 1, 2027)', es: 'Qwen Plus (generación anterior, retiro el 1 de mar. de 2027)' } },
+            { id: 'qwen-flash', name: { fr: 'Qwen Flash (ancienne génération, arrêt le 1er mars 2027)', en: 'Qwen Flash (older generation, retiring Mar 1, 2027)', es: 'Qwen Flash (generación anterior, retiro el 1 de mar. de 2027)' } },
+            { id: 'qwen3-coder-flash', name: { fr: 'Qwen3 Coder Flash (Code, ancienne génération, arrêt le 1er mars 2027)', en: 'Qwen3 Coder Flash (Code, older generation, retiring Mar 1, 2027)', es: 'Qwen3 Coder Flash (Código, generación anterior, retiro el 1 de mar. de 2027)' } },
             // GLM (Z.ai) servis par Alibaba Model Studio : l'API directe api.z.ai bloque le CORS
             // navigateur (testé 2026-10-17), le compatible-mode DashScope l'autorise.
             // Recherche approfondie : questions de cadrage, puis recherche web et rapport sourcé (flux long).
@@ -7161,7 +7166,7 @@ RULES:
         minimax: {
             // M3.1-Flash : réflexion obligatoire (disabled / none → 400), effort low → max (défaut API :
             // max). M3 : thinking adaptive | disabled. Réflexion en reasoning_content (reasoning_split).
-            native: ['MiniMax-M3.1-Flash'],
+            native: ['MiniMax-M4', 'MiniMax-M3.1-Flash'],   // M4 (03/12/2026) : réflexion obligatoire, effort low → max
             configurable: ['MiniMax-M3']
         },
         qwen: {
@@ -7170,7 +7175,7 @@ RULES:
             // qwen-max / qwen3-coder-flash : pas de mode hybride documenté → hors table.
             // GLM-5.3 : réflexion obligatoire (non désactivable) → natif, aucun enable_thinking envoyé.
             native: ['glm-5.3', 'qwen-deep-research'],   // Deep Research : avancement affiché dans le bloc 🧠
-            configurable: ['qwen4-max', 'qwen3.8-max', 'qwen3.7-max', 'qwen3.7-plus', 'qwen3.8-flash', 'qwen3.7-flash', 'qwen-plus', 'qwen-flash', 'glm-5.2', 'glm-5.2-fast-preview', 'glm-5.1', 'kimi-k3.1-pro-prime']
+            configurable: ['qwen4-max', 'qwen4-35b-a3b', 'qwen3.8-max', 'qwen3.7-max', 'qwen3.7-plus', 'qwen3.8-flash', 'qwen3.7-flash', 'qwen-plus', 'qwen-flash', 'glm-5.2', 'glm-5.2-fast-preview', 'glm-5.1', 'kimi-k3.1-pro-prime']
         },
         upstage: {
             // Réflexion COUPÉE par défaut (paramètre omis) ; reasoning_effort low → max l'active,
@@ -7294,7 +7299,7 @@ RULES:
         { id: 'max', label: { fr: 'Effort maximum', en: 'Max effort', es: 'Esfuerzo máximo' } }
     ];
     // Niveaux acceptés par modèle : Claude = low → max ; Grok = low → xhigh (pas de xhigh sur 4.5) ;
-    // Kimi K3 = low | high | max ; Meta = minimal → max (pas de max sur Spark 1.3 Contributor).
+    // Kimi K3 = low | high | max ; MiniMax M4 / M3.1 Flash = low → max ; Meta = minimal → max (pas de max sur Spark 1.3 Contributor).
     function effortLevelsFor(provider, model) {
         const only = ids => EFFORT_LEVELS.filter(l => ids.includes(l.id));
         if (provider === 'meta') return model === 'muse-spark-1.3-contributor' ? EFFORT_LEVELS.filter(l => l.id !== 'max') : EFFORT_LEVELS;
@@ -7349,14 +7354,14 @@ RULES:
     // Qwen : outils web_search / web_extractor de l'API Responses (sources dans web_search_call) ;
     // le Chat Completions ne renvoie pas les sources → seuls ces modèles, routés vers Responses.
     // Modèles Qwen sans web_extractor (🔗 masqué). Qwen4 Max retiré le 27/11/2026 : la doc le recommande désormais.
-    const QWEN_NO_EXTRACTOR = [];
+    const QWEN_NO_EXTRACTOR = ['qwen4-35b-a3b'];   // 35B-A3B : web_extractor non documenté (04/12/2026)
     // Modèles Qwen dont max_tokens couvre la réflexion ET la réponse (doc Qwen4 Max, 25/11/2026)
     const QWEN_THINK_IN_OUTPUT = ['qwen4-max'];
     // Modèles servis par Alibaba sans thinking_budget (réflexion = enable_thinking seul, effort par défaut du modèle)
     const QWEN_NO_BUDGET = ['kimi-k3.1-pro-prime'];
     // DeepSeek : outils serveur deepseek_web_search / deepseek_read_url (13/11/2026), deepseek-flash seulement
     const DEEPSEEK_WEB_MODELS = ['deepseek-flash'];
-    const QWEN_WEB_MODELS = ['qwen4-max', 'qwen3.8-max', 'qwen3.8-flash', 'qwen3.7-max', 'qwen3.7-plus', 'qwen3.7-flash', 'glm-5.2'];
+    const QWEN_WEB_MODELS = ['qwen4-max', 'qwen4-35b-a3b', 'qwen3.8-max', 'qwen3.8-flash', 'qwen3.7-max', 'qwen3.7-plus', 'qwen3.7-flash', 'glm-5.2'];
 
     // ===== LECTURE DES LIENS COLLÉS (URL → contenu de la page) =====
     // Toggle séparé de la recherche web : « lis cette page précise » ≠ « explore le web ».
@@ -11691,7 +11696,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
         }
 
         // MiniMax : la réflexion compte dans la limite (max_completion_tokens, recommandé par la doc)
-        // → plafond large. M3.1-Flash : effort explicite. M3 : thinking adaptive | disabled selon le
+        // → plafond large. M4 / M3.1-Flash : effort explicite (réflexion obligatoire, disabled / none → 400). M3 : thinking adaptive | disabled selon le
         // toggle, reasoning_split pour recevoir la réflexion à part (sinon balises <think> dans le texte).
         if (MODELS.minimax.some(m => m.id === model)) {
             delete body.max_tokens;
@@ -12448,7 +12453,7 @@ A small follow-up tweak the user asks for can be done right away without a new p
     // Qwen 3.8 (Max, Flash) : PDF en élément « file » (Chat Completions), 256 pages au plus
     const QWEN_PDF_MODELS = ['qwen3.8-max', 'qwen3.8-flash'];
     // Qwen : modèles à cache explicite (liste Singapour de la doc Qwen Cloud)
-    const QWEN_CACHE_MODELS = ['qwen4-max', 'qwen3.8-max', 'qwen3.7-max', 'qwen3.7-plus', 'qwen-plus', 'qwen3.8-flash', 'qwen3.7-flash', 'qwen-flash', 'qwen3-coder-flash'];
+    const QWEN_CACHE_MODELS = ['qwen4-max', 'qwen4-35b-a3b', 'qwen3.8-max', 'qwen3.7-max', 'qwen3.7-plus', 'qwen-plus', 'qwen3.8-flash', 'qwen3.7-flash', 'qwen-flash', 'qwen3-coder-flash'];
     // Commun : PDF des messages utilisateur (les plus récents d'abord, plafond de pages), texte extrait
     // remplacé par un repère ; offset = messages placés avant l'historique (ex. message système).
     function attachPdfDocs(messages, history, pageLimit, offset, makeDoc) {
