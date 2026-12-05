@@ -2,7 +2,7 @@
   Développé par Jean-Philippe Theriault
   Site : https://www.devjpt.com/
   Licence : Gratuit / Freeware (utilisation libre)
-  Version 1.41.0
+  Version 1.41.1
 -->
 
 
@@ -2904,7 +2904,7 @@
 <div class="config-header">
     <div class="app-title-block">
         <h1 class="app-title">🤖 ChatJPT</h1>
-        <span class="app-updated" data-i18n="appUpdated">📅 Mis à jour : 4 décembre 2026</span>
+        <span class="app-updated" data-i18n="appUpdated">📅 Mis à jour : 5 décembre 2026</span>
     </div>
     <div class="keys-panel" id="keys-panel">
         <button type="button" class="keys-toggle" id="keys-toggle" aria-expanded="true" aria-controls="keys-body">
@@ -4007,8 +4007,8 @@
             errContentPolicy: "Contenu refusé par le filtre de sécurité du fournisseur.",
             errCors: "Requête bloquée par le navigateur (CORS).",
             creditDev: "🤖 Développé par Jean-Philippe Theriault",
-            creditVersion: "Version 1.41.0 - Dernière version : ",
-            appUpdated: "📅 Mis à jour : 4 décembre 2026",
+            creditVersion: "Version 1.41.1 - Dernière version : ",
+            appUpdated: "📅 Mis à jour : 5 décembre 2026",
             creditLicense: "Licence : Gratuit / Freeware (utilisation libre)",
             creditBug: "🐛 Signaler un bug",
             creditCoffee: "☕ Offrez-moi un café",
@@ -4929,8 +4929,8 @@
             errContentPolicy: "Content rejected by provider's safety filter.",
             errCors: "Request blocked by the browser (CORS).",
             creditDev: "🤖 Developed by Jean-Philippe Theriault",
-            creditVersion: "Version 1.41.0 - Latest version: ",
-            appUpdated: "📅 Updated: December 4, 2026",
+            creditVersion: "Version 1.41.1 - Latest version: ",
+            appUpdated: "📅 Updated: December 5, 2026",
             creditLicense: "License: Free / Freeware (open use)",
             creditBug: "🐛 Report a bug",
             creditCoffee: "☕ Buy me a coffee",
@@ -5851,8 +5851,8 @@
             errContentPolicy: "Contenido rechazado por el filtro de seguridad del proveedor.",
             errCors: "Solicitud bloqueada por el navegador (CORS).",
             creditDev: "🤖 Desarrollado por Jean-Philippe Theriault",
-            creditVersion: "Versión 1.41.0 - Última versión: ",
-            appUpdated: "📅 Actualizado: 4 de diciembre de 2026",
+            creditVersion: "Versión 1.41.1 - Última versión: ",
+            appUpdated: "📅 Actualizado: 5 de diciembre de 2026",
             creditLicense: "Licencia: Gratis / Freeware (uso libre)",
             creditBug: "🐛 Reportar un error",
             creditCoffee: "☕ Invítame un café",
@@ -7141,8 +7141,10 @@ RULES:
         cohere: {
             // Modèles hybrides : réflexion ACTIVE par défaut → toujours explicite (reasoning_effort
             // 'high' | 'none', seules valeurs acceptées par l'API de compatibilité ; pas de budget).
-            native: [],
-            configurable: ['command-a-plus-05-2026', 'command-a-reasoning-08-2025']
+            // Command A+ : 'none' refusé depuis le 05/12/2026 (422 « reasoning_effort 'none' is not supported
+            // for this model », erreur réelle ; la doc dit encore none | high) → réflexion toujours active.
+            native: ['command-a-plus-05-2026'],
+            configurable: ['command-a-reasoning-08-2025']
         },
         mistral: {
             // Raisonnement par reasoning_effort : 'high' (bloc de réflexion) ou 'none'
@@ -11686,9 +11688,12 @@ A small follow-up tweak the user asks for can be done right away without a new p
         // un contexte de 8k entrée comprise, North Small Translate de 16k → max_tokens omis. stream_options non documenté.
         if (MODELS.cohere.some(m => m.id === model)) {
             delete body.stream_options;
-            if (THINKING_SUPPORT.cohere.configurable.includes(model)) {
-                body.reasoning_effort = onThinkingChunk ? 'high' : 'none';
-                if (onThinkingChunk) body.max_tokens = isBigOutputMode() ? TOKEN_LIMITS.responsesBig : TOKEN_LIMITS.responsesNormal;
+            // Natif (Command A+) : 'high' toujours explicite ; la réflexion compte dans max_tokens → plafond relevé
+            const coNative = THINKING_SUPPORT.cohere.native.includes(model);
+            if (coNative || THINKING_SUPPORT.cohere.configurable.includes(model)) {
+                const think = coNative || !!onThinkingChunk;
+                body.reasoning_effort = think ? 'high' : 'none';
+                if (think) body.max_tokens = isBigOutputMode() ? TOKEN_LIMITS.responsesBig : TOKEN_LIMITS.responsesNormal;
             }
             const cap = { 'command-a-03-2025': 8000, 'command-r7b-12-2024': 4000 }[model];
             if (cap) body.max_tokens = Math.min(body.max_tokens, cap);

@@ -8,6 +8,14 @@
   ENGLISH
 ----------------------------------------------------------------
 
+[1.41.1] — 2026-12-05
+  Fixed
+    - Cohere Command A+: "reasoning_effort 'none' is not supported for this
+      model" error when 🧠 reasoning was unchecked. Cohere no longer lets
+      this model turn its reasoning off: it is now always on ("Built-in
+      Thinking" badge instead of the box). Command A Reasoning can still
+      turn it off.
+
 [1.41.0] — 2026-12-04
   Added
     - MiniMax M4 (released Dec 3, 2026), MiniMax's new flagship: natively
@@ -1116,6 +1124,14 @@
 ----------------------------------------------------------------
   FRANÇAIS
 ----------------------------------------------------------------
+
+[1.41.1] — 2026-12-05
+  Corrigé
+    - Command A+ de Cohere : erreur « reasoning_effort 'none' is not
+      supported for this model » quand la réflexion 🧠 était décochée.
+      Cohere ne permet plus de couper la réflexion de ce modèle : elle est
+      maintenant toujours active (badge « Réflexion intégrée » au lieu de la
+      case). Command A Reasoning peut toujours la couper.
 
 [1.41.0] — 2026-12-04
   Ajouté
@@ -2319,6 +2335,14 @@
 ----------------------------------------------------------------
   ESPAÑOL
 ----------------------------------------------------------------
+
+[1.41.1] — 2026-12-05
+  Corregido
+    - Command A+ de Cohere: error "reasoning_effort 'none' is not supported
+      for this model" cuando el razonamiento 🧠 estaba desmarcado. Cohere ya
+      no permite desactivar el razonamiento de este modelo: ahora siempre
+      está activo (insignia "Razonamiento integrado" en lugar de la
+      casilla). Command A Reasoning todavía puede desactivarlo.
 
 [1.41.0] — 2026-12-04
   Añadido
