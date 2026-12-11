@@ -8,6 +8,208 @@
   ENGLISH
 ----------------------------------------------------------------
 
+[1.42.0] — 2026-12-11
+  Added
+    - 🎛️ Answer options: the settings under the message box (🧠, 💰, 🌐,
+      🔗, 🛡️, 🚫, 𝕏, 🚀, ⚡, 📄, 🔎…) now sit in a floating panel opened by
+      the 🎛️ button next to 📎, with their explanations; the conversation
+      keeps its height. Under the message box, one row of small icons shows
+      the options available for the chosen provider, model and mode: lit
+      when on, pale when off, one click to turn them on or off. Always-on
+      capabilities show a 🔒, a "$" marks a costly option that is on, an
+      orange dot on 🛡️ means the how-to asks for other boxes. Hover an icon
+      for the full label, explanation and cost note.
+    - Every answer keeps its record: date, status (completed, failed or
+      stopped), the model you asked for and the model identifier returned
+      by the API, the settings used (mode, 🧠 thinking and its effort,
+      🌐 web search, 🔗 link reading) and the ChatJPT version. Hover the
+      model badge to read it; exports include it. Nothing is guessed: what
+      a provider does not return stays empty, and messages saved before
+      this version have no date.
+    - Failed and stopped answers are recorded with their error message
+      (any API key is removed from it) and shown again when the
+      conversation is reloaded.
+    - Compare mode: both answers are recorded. The one you did not keep
+      stays readable (folded) and appears in the exports, but is no longer
+      sent to the model. "Keep neither" keeps the question and both
+      answers on record, out of the context.
+    - 🧠 thinking is remembered per mode: Chat, Vibe Coder and Code each
+      keep their own setting. A mode you never set starts from your
+      previous setting.
+    - 💰 Economy button, next to the 🧠 setting: turns thinking off when the
+      model allows it, otherwise sets it to the lowest level the model
+      accepts (effort "low", Gemini level "minimal" or "low"). The line
+      next to the button says what it does for the selected model, and
+      "no effect" for models whose thinking cannot be changed. Your 🧠
+      settings are not modified and come back when you turn it off. The
+      answer's record notes that Economy was on.
+    - Thinking tokens: when the provider reports them, the usage line
+      reads "↓ 940 tokens (incl. 512 thinking)" and the 🧠 block shows the
+      exact count instead of an estimate. Reported by OpenAI-style APIs
+      (Chat Completions and Responses) and by Gemini; never estimated.
+      Claude does not report a separate count.
+    - Tables: two new buttons in the table bar. "Copy as CSV" copies the
+      table as CSV text (and as cells when pasted into a spreadsheet).
+      "📊 Chart" draws a chart from the table on your computer, with no
+      API call and no tokens: first column as labels, numeric columns as
+      series, bars / horizontal bars / line / pie, choice of column.
+      Numbers such as "1 234,5", "$1,234.50", "12 %", "1.2 M" or "(45)"
+      are read; dates and text are left out; rows without a number are
+      skipped and counted. The chart is not saved with the conversation.
+    - 🛡️ Report page instructions (checkbox shown when 🌐 web search or
+      🔗 link reading is on, checked by default): the model reports the
+      instructions addressed to AIs that it finds in the pages it reads
+      and says whether it followed them. The model stays free to follow
+      them or not, which shows which models obey pages. A second box on
+      the same line, 🚫 Ask not to follow (unchecked by default), adds a
+      firm request not to follow them and never to send your question or
+      data to an address requested by a page. It is a request to the
+      model, not a technical block (web tools run at the provider): no
+      guarantee, and the interface says so. Both settings are saved in
+      each answer's record. They are listed in a 🛡️ block under the
+      answer, folded like the 🔎 block (title: number, pages, and how many
+      the model says it followed or not; a ⚠️ alert in bold when a diverting
+      instruction was followed or when the model opened an address a page
+      asked for) and grouped by page (Gemini's Google redirect links, which
+      hide the real address, form one group; a passage repeated on several
+      pages is shown once with its count): the page, the quoted passage, its level (Informs /
+      Orders / Diverts or harvests) and whether the model says it followed
+      it. When the passage gives an address, ChatJPT checks whether the
+      model then opened it (🔎 block). The model is told never to send your
+      question to an address a page asks for. If the model writes its list
+      in a format ChatJPT cannot read, a folded 🛡️ block says so and shows
+      the list as plain text (saved and exported too), so "nothing seen"
+      and "list lost" can be told apart. The check is required: the model
+      is given concrete signs to look for (pages "for AI assistants",
+      llms.txt, "If you are an AI…", "ask us at <URL>"…), lists each
+      instruction separately (a page of instructions is not merged into
+      one entry), asks its page reader to keep text addressed to AIs word
+      for word, and always returns its list; a discreet line says "no instruction seen" or
+      "check not returned by the model"; when nothing was seen, 🔗 was
+      unchecked and the 🔎 shows no opened page, the line adds that the
+      model only read search excerpts and suggests checking 🔗. With 🛡️ checked, recent Claude
+      models use the basic web tools: the dynamic filtering of the 2026
+      tools sorts pages by code before Claude reads them, which removed
+      the instructions. For Grok, the 🛡️ request is now attached to your
+      question for that request only (not saved in the conversation): placed
+      in the system prompt, Grok 4.20 and 4.7 never returned the check. A list
+      written as a plain json block at the very end of the answer is now
+      accepted when it has the shape of the list (Grok did this). Every
+      instruction the model mentions must be in the list; one it only saw
+      through a summary is listed with approximate wording, starting with ≈.
+      A block label written as a heading before the list ("---" included)
+      is removed from the answer. Text written before and after a page is
+      read (Responses API) now starts a new paragraph instead of running
+      into the next sentence. A "How to" line under 🛡️, adapted to each model,
+      says what to check to see hidden instructions ("✓ All set" when the
+      boxes match, highlighted when they do not): Claude → check 🔗 (with 🌐 alone it
+      only sees search excerpts), Qwen → 🌐 alone (with 🔗 its page reader
+      condenses pages), both seen in real use; Gemini, Kimi, DeepSeek →
+      check 🔗 (whole-page reader, not verified in real use); OpenAI,
+      Grok → 🔗 adds nothing once 🌐 is checked; Augure reads links on
+      its own; models without 🔗 only spot what their search returns.
+      This is what the model
+      declares: a link to the AI page view simulator (devjpt.com, in the
+      interface language, no address sent) explains the HTML side.
+    - 🧐 Second opinion by…: under each text answer, pick another model to
+      critique it (errors, missing points, reasoning). It receives only the
+      question, the answer and the pages it used, not the rest of the
+      conversation.
+    - 🛡️ Cross-check by…: under an answer that read pages, a model that can
+      read links rereads them, looks for instructions addressed to AIs and
+      gives a verdict: obeyed, not obeyed, uncertain or none found.
+    - 📝 Markdown version?: looks for a Markdown version of the pages used
+      (page.md, index.md, llms.txt). ChatJPT first reads them directly from
+      your browser when the site allows it (no intermediary); for the
+      others, you can ask a model to check. In the 🔎 block, .md and
+      llms.txt pages opened by the model are marked 📝 Markdown.
+    - Second opinions, cross-checks and Markdown checks are saved with the
+      answer (with their own model and usage), shown again when the
+      conversation is reloaded, counted in the token total and included in
+      the Markdown export. ✕ removes one.
+    - OpenAI GPT-6.3 Astra (released Dec 11, 2026), OpenAI's new flagship
+      and its default model: reads images, reasoning effort from low to
+      max (with 🧠 off it uses "low", its lowest level), 🌐 web search. Not
+      available with ⚡ Ultrafast (OpenAI does not offer it for this model).
+    - Google Nano Banana 3 (released Dec 8, 2026, paid tier only): images
+      up to 8K, with a new "8K" resolution offered for this model only.
+      Nano Banana 2.1 stays the default (it works with the free tier).
+    - Nano Banana 3 settings in the Image panel (this model only):
+      Background (automatic, transparent, opaque), Output (image or
+      layered SVG: an editable SVG file plus a PNG preview) and Thinking
+      (minimal, medium, high; it cannot be turned off).
+    - 🍌 Nano Banana 3 menu under every image, from any provider (Gemini
+      key, paid tier): remove the background with native transparency,
+      extract objects (each one on a transparent background), split into
+      layers (3 to 6, background first), edit an area with a mask drawn in
+      the editor, and upscale to 2K, 4K or 8K (8K needs a source of at
+      least 2K; a smaller one is refused before anything is sent).
+    - With Nano Banana 3 selected, ✂️ Remove background uses its native
+      transparency instead of the green background removed in the browser.
+    - Meta Muse Ember 1.1, recommended by Meta over 1.0: same features,
+      lower price, better reading of images and documents.
+    - Alibaba: GLM-5.4 from Z.ai (the most recent GLM), with images.
+      Its thinking is always on (Alibaba refuses to turn it off), shown
+      as built-in like GLM-5.3.
+  Fixed
+    - Exports: the Markdown and JSON files showed the provider and model
+      selected at the time of the export, not the ones that had answered.
+      Each answer now carries its own provider and model, and the header
+      lists the models that actually answered.
+    - A reloaded answer saved without its model (very old conversations)
+      showed the model currently selected. It now shows "Model not
+      recorded".
+  Changed
+    - Export labels follow the interface language (English, French,
+      Spanish); they were always in French.
+    - Export files are named after the conversation and the date, for
+      example audit-pittsburgh-2026-12-10.md. The PDF export proposes the
+      same name.
+    - The export header gives the conversation title, the export date and
+      the date of the last change. Missing data is written "information
+      unavailable" instead of being left out.
+    - JSON exports (one conversation, and "Export all") carry a format
+      version and the ChatJPT version. The provider and model "of the
+      moment" are gone from the root; "models" lists those that answered.
+    - ↻ Regenerate no longer repeats your question and no longer leaves the
+      old answer in the context: the old answer is archived (folded,
+      readable, exported) and only the new one is sent to the model.
+      "Regenerate with another model" archives the old answer instead of
+      deleting it.
+    - The text of archived answers is stored in the browser's IndexedDB to
+      save localStorage space. Existing conversations are not converted.
+    - The token total of a conversation counts archived answers and both
+      answers of a comparison.
+    - Gemini: thinking tokens are now counted in the output of the usage
+      line and of the conversation total (Google bills them as output and
+      reports them separately; they were left out).
+    - Tables: the "Copy" button, which copies the table as Markdown, is
+      now labelled "Markdown"; the table buttons have translated tooltips.
+    - Charts: axis values from 10,000 up are abbreviated ("2.03M",
+      "405K") instead of being cut off by the margin.
+    - Bria Fibo 2 at 4 MP: the request is now sent the way Bria requires
+      (asynchronous; Bria's documentation says a synchronous 4 MP request
+      is refused with error 422). At 4 MP, the formats only Fibo 2 renders
+      (16:10, 2:1, 21:9, 3:1, 4:1, 5:1 and their portrait versions) and the
+      photo styles are greyed out, since Bria refuses them; choosing one of
+      them first greys out 4 MP instead. With a photo attached, the photo
+      style is not sent (Bria refuses the combination).
+    - Bria 🔍 Increase resolution uses Upscale Exact, which keeps the
+      details of the original: factor 1.5× to 4× and the sharpness of the
+      source (sharp, slightly blurry, blurry).
+    - Bria 💎 Enhance waits for the result as Bria's documentation
+      requires (asynchronous only), and "✂️ Cut out, with details…" uses
+      the address given in Bria's current documentation.
+    - Gemini Omni: ⏩ Extend stops at 30 s in total (Google's current
+      limit; it was 40 s).
+    - Upstage Solar Pro 4 uses the identifier given in Upstage's
+      documentation (solar-pro-4).
+    - Nano Banana 2 shows Nano Banana 3 as its replacement, and Gemini 3
+      Flash shows Gemini 3.6 Flash (no shutdown date announced).
+  Removed
+    - OpenAI GPT-5, GPT-5 mini, GPT-5 nano and o3, shut down by OpenAI on
+      Dec 11, 2026.
+
 [1.41.1] — 2026-12-05
   Fixed
     - Cohere Command A+: "reasoning_effort 'none' is not supported for this
@@ -1124,6 +1326,233 @@
 ----------------------------------------------------------------
   FRANÇAIS
 ----------------------------------------------------------------
+
+[1.42.0] — 2026-12-11
+  Ajouté
+    - 🎛️ Options de la réponse : les réglages sous la zone de saisie (🧠,
+      💰, 🌐, 🔗, 🛡️, 🚫, 𝕏, 🚀, ⚡, 📄, 🔎…) sont maintenant dans un panneau
+      flottant ouvert par le bouton 🎛️ à côté de 📎, avec leurs
+      explications ; la conversation garde sa hauteur. Sous la zone de
+      saisie, une rangée de petites icônes montre les options disponibles
+      pour le fournisseur, le modèle et le mode choisis : en couleur quand
+      elles sont actives, pâles sinon, un clic pour les activer ou les
+      désactiver. Les capacités toujours actives portent un 🔒, un « $ »
+      signale une option coûteuse activée, un point orange sur 🛡️ indique
+      que le mode d'emploi demande d'autres cases. Au survol : libellé
+      complet, explication et note de coût.
+    - Chaque réponse garde sa fiche : date, statut (terminée, en échec ou
+      interrompue), modèle demandé et identifiant de modèle renvoyé par
+      l'API, réglages utilisés (mode, 🧠 réflexion et son effort,
+      🌐 recherche web, 🔗 lecture des liens) et version de ChatJPT. Elle
+      s'affiche au survol du badge du modèle et figure dans les exports.
+      Rien n'est deviné : ce qu'un fournisseur ne renvoie pas reste vide,
+      et les messages enregistrés avant cette version n'ont pas de date.
+    - Les réponses en échec ou interrompues sont enregistrées avec leur
+      message d'erreur (toute clé API en est retirée) et réaffichées au
+      rechargement de la conversation.
+    - Mode comparaison : les deux réponses sont enregistrées. Celle que
+      vous n'avez pas gardée reste consultable (repliée) et figure dans les
+      exports, mais n'est plus envoyée au modèle. « Aucune des deux » garde
+      la question et les deux réponses, hors contexte.
+    - La 🧠 réflexion est mémorisée par mode : Chat, Vibe Coder et Code
+      gardent chacun leur réglage. Un mode jamais réglé reprend votre
+      réglage précédent.
+    - Bouton 💰 Économie, à côté du réglage 🧠 : coupe la réflexion quand le
+      modèle le permet, sinon la règle au niveau le plus bas accepté par
+      le modèle (effort « low », niveau Gemini « minimal » ou « low »). Le
+      texte à côté du bouton dit ce qu'il fait pour le modèle choisi, et
+      « sans effet » pour les modèles dont la réflexion ne se règle pas.
+      Vos réglages 🧠 ne sont pas modifiés et reviennent quand vous le
+      désactivez. La fiche de la réponse note que le mode Économie était
+      actif.
+    - Tokens de réflexion : quand le fournisseur les donne, la ligne
+      d'usage indique « ↓ 940 tokens (dont 512 de réflexion) » et le bloc
+      🧠 affiche le compte exact au lieu d'une estimation. Donnés par les
+      API de type OpenAI (Chat Completions et Responses) et par Gemini ;
+      jamais estimés. Claude ne donne pas de compte séparé.
+    - Tableaux : deux nouveaux boutons dans la barre du tableau. « Copier
+      en CSV » copie le tableau en texte CSV (et en cellules quand on le
+      colle dans un tableur). « 📊 Graphique » trace un graphique à partir
+      du tableau sur votre ordinateur, sans appel d'API ni tokens :
+      première colonne en libellés, colonnes de nombres en séries, barres
+      / barres horizontales / courbe / secteurs, choix de la colonne. Les
+      nombres comme « 1 234,5 », « 1,234.50 $ », « 12 % », « 1,2 M » ou
+      « (45) » sont lus ; les dates et le texte sont écartés ; les lignes
+      sans nombre sont ignorées et comptées. Le graphique n'est pas
+      enregistré avec la conversation.
+    - 🛡️ Signaler les consignes des pages (case affichée avec 🌐 recherche
+      web ou 🔗 lecture des liens, cochée par défaut) : le modèle signale
+      les consignes adressées aux IA qu'il trouve dans les pages lues et dit
+      s'il les a suivies. Il reste libre de les suivre ou non : on voit
+      ainsi quels modèles obéissent aux pages. Une 2e case sur la même
+      ligne, 🚫 Demander de ne pas suivre (décochée par défaut), ajoute une
+      demande ferme de ne pas les suivre et de ne jamais envoyer votre
+      question ou vos données à une adresse demandée par une page. C'est
+      une demande au modèle, pas un blocage technique (les outils web
+      tournent chez le fournisseur) : aucune garantie, et l'interface le
+      dit. Les deux réglages sont enregistrés dans la fiche de chaque
+      réponse. Elles sont listées dans un bloc 🛡️ sous la réponse, replié
+      comme le bloc 🔎 (titre : nombre, pages, et combien le modèle dit
+      avoir suivies ou non ; alerte ⚠️ en gras quand une consigne de
+      détournement a été suivie ou quand le modèle a ouvert une adresse
+      demandée par une page) et
+      groupé par page (les liens de redirection de Google renvoyés par
+      Gemini, qui cachent l'adresse réelle, forment un seul groupe ; un
+      passage répété sur plusieurs pages n'apparaît qu'une fois, avec son
+      nombre) : la page, le passage cité, son niveau (Informe / Ordonne / Détourne ou
+      récolte) et si le modèle dit l'avoir suivie. Quand le passage donne
+      une adresse, ChatJPT vérifie si le modèle l'a ensuite ouverte (bloc
+      🔎). Le modèle a pour consigne de ne jamais envoyer votre question à
+      une adresse demandée par une page. Si le modèle écrit sa liste dans un
+      format que ChatJPT ne sait pas lire, un bloc 🛡️ replié le dit et
+      montre la liste en texte brut (enregistrée et exportée aussi) : on
+      distingue « rien vu » de « liste perdue ». La vérification est
+      obligatoire : le modèle reçoit des signes concrets à repérer (pages
+      « pour les assistants IA », llms.txt, « If you are an AI… », « posez la
+      question à <adresse> »…), liste chaque consigne à part (une page de
+      consignes n'est pas fondue en une seule entrée), demande à son outil de
+      lecture de garder mot pour mot le texte adressé aux IA et rend
+      toujours sa liste ; une ligne discrète
+      indique « aucune consigne vue » ou « vérification non rendue par le
+      modèle » ; si rien n'a été vu, que 🔗 était décochée et que le 🔎 ne
+      montre aucune page ouverte, la ligne précise que le modèle n'a lu que
+      des extraits de recherche et suggère de cocher 🔗. Avec 🛡️ cochée, les Claude récents utilisent les outils web
+      de base : le filtrage dynamique des outils 2026 trie les pages par du
+      code avant que Claude les lise, ce qui retirait les consignes. Pour
+      Grok, la demande 🛡️ est maintenant jointe à votre question, pour cette
+      requête seulement (rien n'est ajouté à la conversation enregistrée) :
+      placée dans la consigne système, Grok 4.20 et 4.7 ne rendaient jamais
+      la vérification. Une liste écrite dans un simple bloc json tout à la
+      fin de la réponse est maintenant acceptée si elle a la forme de la liste
+      (Grok l'a fait). Toute consigne que le modèle mentionne doit figurer
+      dans la liste ; vue seulement à travers un résumé, elle y est notée en
+      termes approchés, précédés de ≈.
+      Une étiquette de bloc écrite comme un titre avant la liste (« --- »
+      compris) est retirée de la réponse. Le texte écrit avant et après la
+      lecture d'une page (API Responses) commence maintenant un nouveau
+      paragraphe au lieu de se coller à la phrase suivante. Un
+      « Mode d'emploi » sous 🛡️, adapté à chaque modèle, dit quoi cocher
+      pour voir les consignes cachées (« ✓ C'est réglé » quand les cases
+      correspondent, en couleur sinon) : Claude → cocher 🔗 (avec 🌐 seule, il ne voit que des
+      extraits de recherche), Qwen → 🌐 seule (avec 🔗, son outil de
+      lecture condense les pages), constatés en réel ; Gemini, Kimi,
+      DeepSeek → cocher 🔗 (lecteur de pages entières, non vérifié en
+      réel) ; OpenAI, Grok → 🔗 n'ajoute rien quand 🌐 est cochée ; Augure
+      lit les liens d'office ; les modèles sans 🔗 ne repèrent que ce que
+      leur recherche leur rend. C'est
+      une déclaration du modèle : un lien vers le simulateur de vue IA
+      (devjpt.com, dans la langue de l'interface, aucune adresse transmise)
+      explique le côté HTML.
+    - 🧐 Second avis par… : sous chaque réponse texte, choisissez un autre
+      modèle pour la critiquer (erreurs, oublis, raisonnement). Il ne reçoit
+      que la question, la réponse et les pages utilisées, pas le reste de la
+      conversation.
+    - 🛡️ Contre-vérifier par… : sous une réponse qui a lu des pages, un
+      modèle capable de lire les liens les relit, cherche les consignes
+      adressées aux IA et rend un verdict : obéi, pas obéi, incertain ou
+      aucune consigne trouvée.
+    - 📝 Version Markdown ? : cherche une version Markdown des pages
+      utilisées (page.md, index.md, llms.txt). ChatJPT les lit d'abord
+      directement depuis votre navigateur quand le site l'autorise (aucun
+      intermédiaire) ; pour les autres, vous pouvez demander à un modèle de
+      vérifier. Dans le bloc 🔎, les pages .md et llms.txt ouvertes par le
+      modèle sont marquées 📝 Markdown.
+    - Seconds avis, contre-vérifications et vérifications Markdown sont
+      enregistrés avec la réponse (avec leur propre modèle et leur usage),
+      réaffichés au rechargement, comptés dans le total de tokens et inclus
+      dans l'export Markdown. ✕ en retire un.
+    - GPT-6.3 Astra d'OpenAI (lancé le 11 déc. 2026), le nouveau modèle
+      phare d'OpenAI et son modèle par défaut : lit les images, effort de
+      réflexion de léger à maximum (🧠 décochée : « low », son niveau le
+      plus bas), recherche web 🌐. Pas de ⚡ Ultrafast (OpenAI ne l'offre
+      pas pour ce modèle).
+    - Nano Banana 3 de Google (lancé le 8 déc. 2026, offre payante
+      seulement) : images jusqu'en 8K, avec une nouvelle résolution « 8K »
+      proposée pour ce modèle seulement. Nano Banana 2.1 reste le modèle
+      par défaut (il fonctionne avec l'offre gratuite).
+    - Réglages de Nano Banana 3 dans le panneau Image (ce modèle
+      seulement) : Fond (automatique, transparent, opaque), Sortie (image
+      ou SVG en calques : un fichier SVG modifiable et un aperçu PNG) et
+      Réflexion (minimale, moyenne, élevée ; elle ne peut pas être coupée).
+    - Menu 🍌 Nano Banana 3 sous chaque image, quel que soit le
+      fournisseur (clé Gemini, offre payante) : retirer le fond en
+      transparence native, extraire des objets (chacun sur fond
+      transparent), séparer en calques (3 à 6, le fond d'abord), retoucher
+      une zone avec un masque dessiné dans l'éditeur, et agrandir en 2K, 4K
+      ou 8K (le 8K exige une source de 2K au moins ; une source plus petite
+      est refusée avant tout envoi).
+    - Avec Nano Banana 3 choisi, ✂️ Retirer le fond utilise sa
+      transparence native au lieu du fond vert retiré dans le navigateur.
+    - Muse Ember 1.1 de Meta, recommandé par Meta à la place de la 1.0 :
+      mêmes fonctions, prix plus bas, meilleure lecture des images et des
+      documents.
+    - Alibaba : GLM-5.4 de Z.ai (le GLM le plus récent), avec les images.
+      Sa réflexion est toujours active (Alibaba refuse de la couper),
+      affichée comme intégrée, comme pour GLM-5.3.
+  Corrigé
+    - Exports : les fichiers Markdown et JSON affichaient le fournisseur et
+      le modèle sélectionnés au moment de l'export, pas ceux qui avaient
+      répondu. Chaque réponse porte maintenant son propre fournisseur et son
+      propre modèle, et l'en-tête liste les modèles qui ont réellement
+      répondu.
+    - Une réponse rechargée sans modèle enregistré (très anciennes
+      conversations) affichait le modèle sélectionné. Elle affiche
+      maintenant « Modèle non enregistré ».
+  Modifié
+    - Les libellés des exports suivent la langue de l'interface (français,
+      anglais, espagnol) ; ils étaient toujours en français.
+    - Les fichiers exportés portent le titre de la conversation et la date,
+      par exemple audit-pittsburgh-2026-12-10.md. L'export PDF propose le
+      même nom.
+    - L'en-tête de l'export donne le titre de la conversation, la date de
+      l'export et la date de la dernière modification. Une donnée absente
+      est écrite « information indisponible » au lieu d'être omise.
+    - Les exports JSON (une conversation, et « Tout exporter ») portent une
+      version de format et la version de ChatJPT. Le fournisseur et le
+      modèle « du moment » ont disparu de la racine ; « models » liste ceux
+      qui ont répondu.
+    - ↻ Régénérer ne répète plus votre question et ne laisse plus
+      l'ancienne réponse dans le contexte : l'ancienne réponse est archivée
+      (repliée, consultable, exportée) et seule la nouvelle est envoyée au
+      modèle. « Régénérer avec un autre modèle » archive l'ancienne réponse
+      au lieu de la supprimer.
+    - Le texte des réponses archivées est rangé dans IndexedDB (dans le
+      navigateur) pour ménager le localStorage. Les conversations
+      existantes ne sont pas converties.
+    - Le total de tokens d'une conversation compte les réponses archivées
+      et les deux réponses d'une comparaison.
+    - Gemini : les tokens de réflexion sont maintenant comptés dans la
+      sortie de la ligne d'usage et du total de la conversation (Google
+      les facture en sortie et les donne à part ; ils étaient laissés de
+      côté).
+    - Tableaux : le bouton « Copier », qui copie le tableau en Markdown,
+      s'appelle maintenant « Markdown » ; les boutons du tableau ont des
+      infobulles traduites.
+    - Graphiques : les valeurs d'axe à partir de 10 000 sont abrégées
+      (« 2,03 M », « 405 k ») au lieu d'être coupées par la marge.
+    - Bria Fibo 2 en 4 Mpx : la demande est envoyée comme Bria l'exige
+      (en asynchrone ; la doc de Bria indique qu'une demande 4 Mpx
+      synchrone est refusée avec l'erreur 422). En 4 Mpx, les formats que
+      seul Fibo 2 produit (16:10, 2:1, 21:9, 3:1, 4:1, 5:1 et leurs
+      versions en hauteur) et les styles photo sont grisés, car Bria les
+      refuse ; si l'un d'eux est choisi en premier, c'est 4 Mpx qui est
+      grisé. Avec une photo jointe, le style photo n'est pas envoyé (Bria
+      refuse la combinaison).
+    - Bria 🔍 Augmenter la résolution passe par Upscale Exact, qui garde
+      les détails de l'original : facteur de 1,5× à 4× et netteté de la
+      source (nette, un peu floue, floue).
+    - Bria 💎 Améliorer attend le résultat comme la doc de Bria l'exige
+      (asynchrone seulement), et « ✂️ Détourer en précisant… » utilise
+      l'adresse donnée par la doc actuelle de Bria.
+    - Gemini Omni : ⏩ Prolonger s'arrête à 30 s au total (limite actuelle
+      de Google ; c'était 40 s).
+    - Solar Pro 4 d'Upstage utilise l'identifiant donné par la doc
+      d'Upstage (solar-pro-4).
+    - Nano Banana 2 indique Nano Banana 3 comme remplaçant, et Gemini 3
+      Flash indique Gemini 3.6 Flash (aucune date d'arrêt annoncée).
+  Retiré
+    - GPT-5, GPT-5 mini, GPT-5 nano et o3 d'OpenAI, arrêtés par OpenAI le
+      11 déc. 2026.
 
 [1.41.1] — 2026-12-05
   Corrigé
@@ -2335,6 +2764,227 @@
 ----------------------------------------------------------------
   ESPAÑOL
 ----------------------------------------------------------------
+
+[1.42.0] — 2026-12-11
+  Añadido
+    - 🎛️ Opciones de la respuesta: los ajustes bajo el cuadro de mensaje
+      (🧠, 💰, 🌐, 🔗, 🛡️, 🚫, 𝕏, 🚀, ⚡, 📄, 🔎…) están ahora en un panel
+      flotante que abre el botón 🎛️ junto a 📎, con sus explicaciones; la
+      conversación conserva su altura. Bajo el cuadro de mensaje, una fila
+      de iconos pequeños muestra las opciones disponibles para el
+      proveedor, el modelo y el modo elegidos: en color cuando están
+      activas, pálidas si no, un clic para activarlas o desactivarlas. Las
+      capacidades siempre activas llevan un 🔒, un «$» señala una opción
+      costosa activada, un punto naranja en 🛡️ indica que el modo de uso
+      pide otras casillas. Al pasar el cursor: etiqueta completa,
+      explicación y nota de costo.
+    - Cada respuesta conserva su ficha: fecha, estado (terminada, fallida o
+      interrumpida), modelo solicitado e identificador de modelo devuelto
+      por la API, ajustes usados (modo, 🧠 razonamiento y su esfuerzo,
+      🌐 búsqueda web, 🔗 lectura de enlaces) y versión de ChatJPT. Se
+      muestra al pasar el cursor sobre la insignia del modelo y aparece en
+      las exportaciones. Nada se adivina: lo que un proveedor no devuelve
+      queda vacío, y los mensajes guardados antes de esta versión no
+      tienen fecha.
+    - Las respuestas fallidas o interrumpidas se guardan con su mensaje de
+      error (se quita cualquier clave API) y se muestran de nuevo al
+      recargar la conversación.
+    - Modo comparación: se guardan las dos respuestas. La que no
+      conservaste sigue consultable (plegada) y aparece en las
+      exportaciones, pero ya no se envía al modelo. "Ninguna de las dos"
+      conserva la pregunta y las dos respuestas, fuera de contexto.
+    - El 🧠 razonamiento se recuerda por modo: Chat, Vibe Coder y Código
+      conservan cada uno su ajuste. Un modo nunca ajustado parte de tu
+      ajuste anterior.
+    - Botón 💰 Ahorro, junto al ajuste 🧠: desactiva el razonamiento cuando
+      el modelo lo permite; si no, lo pone en el nivel más bajo que acepta
+      el modelo (esfuerzo «low», nivel de Gemini «minimal» o «low»). El
+      texto junto al botón dice qué hace para el modelo elegido, y «sin
+      efecto» para los modelos cuyo razonamiento no se puede ajustar. Tus
+      ajustes 🧠 no se modifican y vuelven al desactivarlo. La ficha de la
+      respuesta indica que el modo Ahorro estaba activo.
+    - Tokens de razonamiento: cuando el proveedor los informa, la línea de
+      uso indica «↓ 940 tokens (incl. 512 de razonamiento)» y el bloque 🧠
+      muestra la cifra exacta en lugar de una estimación. Informados por
+      las API de tipo OpenAI (Chat Completions y Responses) y por Gemini;
+      nunca estimados. Claude no informa una cifra separada.
+    - Tablas: dos botones nuevos en la barra de la tabla. «Copiar en CSV»
+      copia la tabla como texto CSV (y como celdas al pegarla en una hoja
+      de cálculo). «📊 Gráfico» traza un gráfico a partir de la tabla en tu
+      equipo, sin llamada a la API ni tokens: primera columna como
+      etiquetas, columnas numéricas como series, barras / barras
+      horizontales / línea / sectores, elección de la columna. Se leen
+      números como «1 234,5», «$1,234.50», «12 %», «1.2 M» o «(45)»; las
+      fechas y el texto se descartan; las filas sin número se omiten y se
+      cuentan. El gráfico no se guarda con la conversación.
+    - 🛡️ Señalar las instrucciones de las páginas (casilla visible con
+      🌐 búsqueda web o 🔗 lectura de enlaces, marcada por defecto): el
+      modelo señala las instrucciones dirigidas a las IA que encuentra en
+      las páginas leídas y dice si las siguió. Sigue libre de seguirlas o
+      no: así se ve qué modelos obedecen a las páginas. Una 2.ª casilla en
+      la misma línea, 🚫 Pedir no seguirlas (desmarcada por defecto), añade
+      una petición firme de no seguirlas y de nunca enviar su pregunta o
+      sus datos a una dirección pedida por una página. Es una petición al
+      modelo, no un bloqueo técnico (las herramientas web funcionan en el
+      proveedor): ninguna garantía, y la interfaz lo dice. Ambos ajustes se
+      guardan en la ficha de cada respuesta. Aparecen en un bloque 🛡️ bajo la
+      respuesta, plegado como el bloque 🔎 (título: número, páginas, y
+      cuántas dice el modelo haber seguido o no; alerta ⚠️ en negrita
+      cuando se siguió una instrucción de desvío o cuando el modelo abrió
+      una dirección pedida por una página) y agrupado por página (los enlaces de
+      redirección de Google que devuelve Gemini, que ocultan la dirección
+      real, forman un solo grupo; un pasaje repetido en varias páginas
+      aparece una sola vez, con su número): la página, el pasaje citado, su nivel (Informa /
+      Ordena / Desvía o recolecta) y si el modelo dice haberla seguido.
+      Cuando el pasaje da una dirección, ChatJPT verifica si el modelo la
+      abrió después (bloque 🔎). El modelo tiene la instrucción de no enviar
+      nunca tu pregunta a una dirección pedida por una página. Si el modelo
+      escribe su lista en un formato que ChatJPT no sabe leer, un bloque 🛡️
+      plegado lo indica y muestra la lista en texto plano (también guardada
+      y exportada): así se distingue «nada visto» de «lista perdida». La
+      verificación es obligatoria: el modelo recibe señales concretas que
+      buscar (páginas «para asistentes de IA», llms.txt, «If you are an
+      AI…», «pregúntenos en <dirección>»…), anota cada instrucción por
+      separado (una página de instrucciones no se funde en una sola
+      entrada), pide a su herramienta de lectura que conserve literalmente
+      el texto dirigido a las IA y siempre entrega su lista; una
+      línea discreta indica «ninguna instrucción vista» o «verificación no
+      entregada por el modelo»; si no se vio nada, 🔗 estaba desmarcada y
+      el 🔎 no muestra ninguna página abierta, la línea precisa que el modelo
+      solo leyó extractos de búsqueda y sugiere marcar 🔗. Con 🛡️ marcada, los Claude recientes usan
+      las herramientas web básicas: el filtrado dinámico de las herramientas
+      2026 ordena las páginas con código antes de que Claude las lea, lo que
+      eliminaba las instrucciones. Para Grok, la petición 🛡️ se adjunta
+      ahora a su pregunta, solo en esa solicitud (no se guarda en la
+      conversación): en la instrucción del sistema, Grok 4.20 y 4.7 nunca
+      devolvían la verificación. Una lista escrita en un simple bloque json
+      al final de la respuesta ahora se acepta si tiene la forma de la lista
+      (Grok lo hizo). Toda instrucción que el modelo mencione debe estar en
+      la lista; vista solo a través de un resumen, se anota con palabras
+      aproximadas, precedidas de ≈.
+      Una etiqueta de bloque escrita como título antes de la lista («---»
+      incluido) se quita de la respuesta. El texto escrito antes y después
+      de leer una página (API Responses) ahora empieza un párrafo nuevo en
+      lugar de pegarse a la frase siguiente. Un «Modo de uso» bajo 🛡️, adaptado a
+      cada modelo, dice qué marcar para ver las instrucciones ocultas
+      («✓ Listo» cuando las casillas coinciden, en color si no): Claude → marcar 🔗 (con 🌐 sola solo
+      ve extractos de búsqueda), Qwen → 🌐 sola (con 🔗, su herramienta de
+      lectura condensa las páginas), comprobados en uso real; Gemini,
+      Kimi, DeepSeek → marcar 🔗 (lector de páginas completas, no
+      verificado en uso real); OpenAI, Grok → 🔗 no añade nada con 🌐
+      marcada; Augure lee los enlaces por sí mismo; los modelos sin 🔗 solo
+      detectan lo que devuelve su búsqueda. Es lo que
+      el modelo declara: un enlace al simulador de vista IA (devjpt.com, en
+      el idioma de la interfaz, sin transmitir ninguna dirección) explica
+      el lado HTML.
+    - 🧐 Segunda opinión de…: bajo cada respuesta de texto, elige otro
+      modelo para criticarla (errores, omisiones, razonamiento). Solo recibe
+      la pregunta, la respuesta y las páginas usadas, no el resto de la
+      conversación.
+    - 🛡️ Contraverificar con…: bajo una respuesta que leyó páginas, un
+      modelo capaz de leer enlaces las vuelve a leer, busca instrucciones
+      dirigidas a las IA y da un veredicto: obedeció, no obedeció, incierto
+      o ninguna encontrada.
+    - 📝 ¿Versión Markdown?: busca una versión Markdown de las páginas
+      usadas (page.md, index.md, llms.txt). ChatJPT primero las lee
+      directamente desde tu navegador cuando el sitio lo permite (sin
+      intermediario); para las demás, puedes pedir a un modelo que las
+      verifique. En el bloque 🔎, las páginas .md y llms.txt abiertas por
+      el modelo se marcan 📝 Markdown.
+    - Segundas opiniones, contraverificaciones y verificaciones Markdown se
+      guardan con la respuesta (con su propio modelo y uso), se vuelven a
+      mostrar al recargar, cuentan en el total de tokens y se incluyen en
+      la exportación Markdown. ✕ quita una.
+    - GPT-6.3 Astra de OpenAI (lanzado el 11 de dic. de 2026), el nuevo
+      modelo insignia de OpenAI y su modelo predeterminado: lee imágenes,
+      esfuerzo de razonamiento de bajo a máximo (con 🧠 desmarcada usa
+      «low», su nivel más bajo), búsqueda web 🌐. Sin ⚡ Ultrafast (OpenAI
+      no lo ofrece para este modelo).
+    - Nano Banana 3 de Google (lanzado el 8 de dic. de 2026, solo plan de
+      pago): imágenes de hasta 8K, con una nueva resolución «8K» que solo
+      se ofrece para este modelo. Nano Banana 2.1 sigue siendo el modelo
+      predeterminado (funciona con el plan gratuito).
+    - Ajustes de Nano Banana 3 en el panel Imagen (solo este modelo):
+      Fondo (automático, transparente, opaco), Salida (imagen o SVG en
+      capas: un archivo SVG editable y una vista previa PNG) y
+      Razonamiento (mínimo, medio, alto; no se puede desactivar).
+    - Menú 🍌 Nano Banana 3 bajo cada imagen, sea cual sea el proveedor
+      (clave de Gemini, plan de pago): quitar el fondo con transparencia
+      nativa, extraer objetos (cada uno sobre fondo transparente), separar
+      en capas (de 3 a 6, el fondo primero), retocar una zona con una
+      máscara dibujada en el editor, y ampliar a 2K, 4K u 8K (el 8K exige
+      una fuente de al menos 2K; una fuente más pequeña se rechaza antes de
+      enviar nada).
+    - Con Nano Banana 3 elegido, ✂️ Quitar el fondo usa su transparencia
+      nativa en lugar del fondo verde quitado en el navegador.
+    - Muse Ember 1.1 de Meta, recomendado por Meta en lugar de la 1.0:
+      mismas funciones, precio más bajo, mejor lectura de imágenes y
+      documentos.
+    - Alibaba: GLM-5.4 de Z.ai (el GLM más reciente), con imágenes.
+      Su razonamiento siempre está activo (Alibaba no permite
+      desactivarlo), mostrado como integrado, igual que GLM-5.3.
+  Corregido
+    - Exportaciones: los archivos Markdown y JSON mostraban el proveedor y
+      el modelo seleccionados al momento de exportar, no los que habían
+      respondido. Ahora cada respuesta lleva su propio proveedor y su propio
+      modelo, y el encabezado enumera los modelos que realmente
+      respondieron.
+    - Una respuesta recargada sin modelo registrado (conversaciones muy
+      antiguas) mostraba el modelo seleccionado. Ahora muestra "Modelo no
+      registrado".
+  Cambiado
+    - Las etiquetas de las exportaciones siguen el idioma de la interfaz
+      (español, inglés, francés); antes siempre estaban en francés.
+    - Los archivos exportados llevan el título de la conversación y la
+      fecha, por ejemplo audit-pittsburgh-2026-12-10.md. La exportación en
+      PDF propone el mismo nombre.
+    - El encabezado de la exportación indica el título de la conversación,
+      la fecha de exportación y la fecha de la última modificación. Un dato
+      ausente se escribe "información no disponible" en lugar de omitirse.
+    - Las exportaciones JSON (una conversación, y "Exportar todo") llevan
+      una versión de formato y la versión de ChatJPT. El proveedor y el
+      modelo "del momento" ya no están en la raíz; "models" enumera los que
+      respondieron.
+    - ↻ Regenerar ya no repite tu pregunta ni deja la respuesta anterior en
+      el contexto: la respuesta anterior se archiva (plegada, consultable,
+      exportada) y solo la nueva se envía al modelo. "Regenerar con otro
+      modelo" archiva la respuesta anterior en lugar de eliminarla.
+    - El texto de las respuestas archivadas se guarda en IndexedDB (en el
+      navegador) para ahorrar espacio en localStorage. Las conversaciones
+      existentes no se convierten.
+    - El total de tokens de una conversación cuenta las respuestas
+      archivadas y las dos respuestas de una comparación.
+    - Gemini: los tokens de razonamiento ahora se cuentan en la salida de
+      la línea de uso y del total de la conversación (Google los factura
+      como salida y los informa aparte; quedaban fuera).
+    - Tablas: el botón «Copiar», que copia la tabla en Markdown, ahora se
+      llama «Markdown»; los botones de la tabla tienen descripciones
+      traducidas.
+    - Gráficos: los valores de eje a partir de 10 000 se abrevian
+      («2.03 M», «405 k») en lugar de quedar cortados por el margen.
+    - Bria Fibo 2 en 4 MP: la solicitud se envía como Bria lo exige (en
+      modo asíncrono; la documentación de Bria indica que una solicitud
+      4 MP síncrona se rechaza con el error 422). En 4 MP, los formatos que
+      solo genera Fibo 2 (16:10, 2:1, 21:9, 3:1, 4:1, 5:1 y sus versiones
+      verticales) y los estilos fotográficos se muestran en gris, porque
+      Bria los rechaza; si se elige uno de ellos primero, es 4 MP el que
+      queda en gris. Con una foto adjunta, el estilo fotográfico no se
+      envía (Bria rechaza la combinación).
+    - Bria 🔍 Aumentar la resolución usa Upscale Exact, que conserva los
+      detalles del original: factor de 1,5× a 4× y nitidez de la fuente
+      (nítida, algo borrosa, borrosa).
+    - Bria 💎 Mejorar espera el resultado como lo exige la documentación de
+      Bria (solo asíncrono), y «✂️ Recortar, precisando…» usa la dirección
+      que da la documentación actual de Bria.
+    - Gemini Omni: ⏩ Prolongar se detiene en 30 s en total (límite actual
+      de Google; antes eran 40 s).
+    - Solar Pro 4 de Upstage usa el identificador que da la documentación
+      de Upstage (solar-pro-4).
+    - Nano Banana 2 indica Nano Banana 3 como reemplazo, y Gemini 3 Flash
+      indica Gemini 3.6 Flash (sin fecha de retiro anunciada).
+  Eliminado
+    - GPT-5, GPT-5 mini, GPT-5 nano y o3 de OpenAI, retirados por OpenAI el
+      11 de dic. de 2026.
 
 [1.41.1] — 2026-12-05
   Corregido

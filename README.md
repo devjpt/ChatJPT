@@ -1,6 +1,6 @@
 ================================================================
   ChatJPT — Multi-Model AI Agent
-  Version 1.41.1
+  Version 1.42.0
   By Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -15,7 +15,7 @@ from your browser — no installation required.
 FEATURES
 --------
   - Multi-provider support:
-      • OpenAI     (GPT-6.2 Astra / Sol, GPT-6 Astra / Sol / Terra / Luna, GPT-5.6, GPT-5.x, etc.)
+      • OpenAI     (GPT-6.3 Astra, GPT-6.2 Astra / Sol, GPT-6 Astra / Sol / Terra / Luna, GPT-5.6, GPT-5.x, etc.)
       • Anthropic  (Claude Fable 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5, etc.)
       • Google     (Gemini 4 Hydrogen / Neon / Carbon / Argon, Gemini 3.x, Gemini 2.5, Gemma 4, 🔬 Deep Research, etc.)
       • Grok       (xAI — chat, image, video, and voice; Grok Imagine)
@@ -96,7 +96,34 @@ FEATURES
   - Rate AI responses (👍 / 👎): the rating is now also sent to the model as a
     signal (keep this approach / this missed). A 👎 reveals an "↻ Improve" box
     (with an optional reason) to get a better answer, plus a "report a bug"
-    link. Export the full conversation, or only your 👍 responses.
+    link. Export the full conversation, or only your 👍 responses: each
+    exported answer names the provider and model that wrote it.
+
+  - Every answer keeps its record (date, status, model asked for and model
+    returned by the API, settings, ChatJPT version): hover the model badge.
+    Errors are recorded too. ↻ Regenerate and Compare mode archive the answer
+    you did not keep (folded, readable, exported, no longer sent to the model)
+    instead of losing it.
+
+  - 🎛️ The answer options sit in a floating panel next to 📎; a row of small
+    icons under the message box shows the options available for the chosen
+    model (lit when on) and turns them on or off in one click.
+
+  - 🧠 thinking is remembered per mode (Chat, Vibe Coder, Code). The
+    💰 Economy button turns thinking off when the model allows it, or sets it
+    to the model's minimum, without changing your settings. Thinking tokens
+    are shown when the provider reports them.
+
+  - Tables you can use: download or copy as CSV, copy as Markdown, and
+    "📊 Chart" draws a chart from the table on your computer (no API call, no
+    tokens).
+
+  - Second opinion and page instructions: under each answer, "🧐 Second
+    opinion by…" asks another model to critique it. With 🌐 / 🔗, the model
+    reports the instructions addressed to AIs found in the pages it read
+    (🛡️, checked by default), "🛡️ Cross-check by…" has another model reread
+    the pages and give a verdict, and "📝 Markdown version?" looks for the
+    Markdown version of the pages (page.md, llms.txt).
 
   - Web search + Sources (optional 🌐 toggle, off by default): the model
     searches the web in real time and the answer is followed by a collapsible
@@ -181,7 +208,7 @@ INSTALLATION
 ------------
   No installation required.
 
-  1. Download the file ChatJPT_1_41_1.html
+  1. Download the file ChatJPT_1_42_0.html
   2. Open it in your browser (Chrome, Firefox, Edge, Safari)
   3. Enter your API keys in the configuration panel (left side)
   4. Choose your provider and model
@@ -213,7 +240,7 @@ SUPPORT & CONTACT
 
 ================================================================
   ChatJPT — Agent IA Multi-Modèles
-  Version 1.41.1
+  Version 1.42.0
   Par Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -229,7 +256,7 @@ votre navigateur, sans installation requise.
 FONCTIONNALITÉS
 ---------------
   - Support multi-fournisseurs :
-      • OpenAI     (GPT-6.2 Astra / Sol, GPT-6 Astra / Sol / Terra / Luna, GPT-5.6, GPT-5.x, etc.)
+      • OpenAI     (GPT-6.3 Astra, GPT-6.2 Astra / Sol, GPT-6 Astra / Sol / Terra / Luna, GPT-5.6, GPT-5.x, etc.)
       • Anthropic  (Claude Fable 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5, etc.)
       • Google     (Gemini 4 Hydrogen / Neon / Carbon / Argon, Gemini 3.x, Gemini 2.5, Gemma 4, 🔬 Deep Research, etc.)
       • Grok       (xAI — chat, image, vidéo et voix ; Grok Imagine)
@@ -314,7 +341,35 @@ FONCTIONNALITÉS
     au modèle comme signal (garder cette approche / éviter cela). Un 👎 révèle
     une boîte « ↻ Améliorer » (raison facultative) pour obtenir une meilleure
     réponse, plus un lien « signaler un bug ». Exportez la conversation
-    complète, ou seulement vos réponses 👍.
+    complète, ou seulement vos réponses 👍 : chaque réponse exportée indique
+    le fournisseur et le modèle qui l'ont écrite.
+
+  - Chaque réponse garde sa fiche (date, statut, modèle demandé et modèle
+    renvoyé par l'API, réglages, version de ChatJPT) : survolez le badge du
+    modèle. Les erreurs sont enregistrées aussi. ↻ Régénérer et le mode
+    comparaison archivent la réponse que vous n'avez pas gardée (repliée,
+    consultable, exportée, plus envoyée au modèle) au lieu de la perdre.
+
+  - 🎛️ Les options de la réponse sont dans un panneau flottant à côté de 📎 ;
+    une rangée de petites icônes sous la zone de saisie montre les options
+    disponibles pour le modèle choisi (en couleur quand elles sont actives)
+    et les active ou désactive d'un clic.
+
+  - La 🧠 réflexion est mémorisée par mode (Chat, Vibe Coder, Code). Le
+    bouton 💰 Économie coupe la réflexion quand le modèle le permet, ou la
+    règle au minimum du modèle, sans changer vos réglages. Les tokens de
+    réflexion sont affichés quand le fournisseur les donne.
+
+  - Tableaux exploitables : téléchargement ou copie en CSV, copie en
+    Markdown, et « 📊 Graphique » trace un graphique à partir du tableau sur
+    votre ordinateur (aucun appel d'API, aucun token).
+
+  - Second avis et consignes des pages : sous chaque réponse, « 🧐 Second
+    avis par… » demande à un autre modèle de la critiquer. Avec 🌐 / 🔗, le
+    modèle signale les consignes adressées aux IA trouvées dans les pages
+    lues (🛡️, cochée par défaut), « 🛡️ Contre-vérifier par… » fait relire
+    les pages par un autre modèle qui rend un verdict, et « 📝 Version
+    Markdown ? » cherche la version Markdown des pages (page.md, llms.txt).
 
   - Recherche web + Sources (toggle 🌐 optionnel, désactivé par défaut) : le
     modèle cherche le web en temps réel et la réponse est suivie d'une liste
@@ -404,7 +459,7 @@ INSTALLATION
 ------------
   Aucune installation requise.
 
-  1. Téléchargez le fichier ChatJPT_1_41_1.html
+  1. Téléchargez le fichier ChatJPT_1_42_0.html
   2. Ouvrez-le dans votre navigateur (Chrome, Firefox, Edge, Safari)
   3. Entrez vos clés API dans le panneau de configuration (côté gauche)
   4. Choisissez votre fournisseur et votre modèle
@@ -438,7 +493,7 @@ SUPPORT & CONTACT
 
 ================================================================
   ChatJPT — Agente de IA Multimodelo
-  Versión 1.41.1
+  Versión 1.42.0
   Por Jean-Philippe Theriault — https://www.devjpt.com/
 ================================================================
 
@@ -454,7 +509,7 @@ navegador, sin necesidad de instalación.
 CARACTERÍSTICAS
 ---------------
   - Soporte multiproveedor:
-      • OpenAI     (GPT-6.2 Astra / Sol, GPT-6 Astra / Sol / Terra / Luna, GPT-5.6, GPT-5.x, etc.)
+      • OpenAI     (GPT-6.3 Astra, GPT-6.2 Astra / Sol, GPT-6 Astra / Sol / Terra / Luna, GPT-5.6, GPT-5.x, etc.)
       • Anthropic  (Claude Fable 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5, etc.)
       • Google     (Gemini 4 Hydrogen / Neon / Carbon / Argon, Gemini 3.x, Gemini 2.5, Gemma 4, 🔬 Deep Research, etc.)
       • Grok       (xAI — chat, imagen, video y voz; Grok Imagine)
@@ -617,7 +672,35 @@ CARACTERÍSTICAS
   - Califica las respuestas de la IA (👍 / 👎): la calificación también se envía
     al modelo como señal. Un 👎 revela una caja "↻ Mejorar" (con un motivo
     opcional) para obtener una mejor respuesta, más un enlace para reportar un
-    error. Exporta la conversación completa, o solo tus respuestas 👍.
+    error. Exporta la conversación completa, o solo tus respuestas 👍: cada
+    respuesta exportada indica el proveedor y el modelo que la escribieron.
+
+  - Cada respuesta conserva su ficha (fecha, estado, modelo solicitado y
+    modelo devuelto por la API, ajustes, versión de ChatJPT): pasa el cursor
+    sobre la insignia del modelo. Los errores también se guardan. ↻ Regenerar
+    y el modo comparación archivan la respuesta que no conservaste (plegada,
+    consultable, exportada, ya no enviada al modelo) en lugar de perderla.
+
+  - 🎛️ Las opciones de la respuesta están en un panel flotante junto a 📎;
+    una fila de iconos pequeños bajo el cuadro de mensaje muestra las
+    opciones disponibles para el modelo elegido (en color cuando están
+    activas) y las activa o desactiva con un clic.
+
+  - El 🧠 razonamiento se recuerda por modo (Chat, Vibe Coder, Código). El
+    botón 💰 Ahorro desactiva el razonamiento cuando el modelo lo permite, o
+    lo pone en el mínimo del modelo, sin cambiar tus ajustes. Los tokens de
+    razonamiento se muestran cuando el proveedor los informa.
+
+  - Tablas aprovechables: descarga o copia en CSV, copia en Markdown, y
+    «📊 Gráfico» traza un gráfico a partir de la tabla en tu equipo (sin
+    llamada a la API, sin tokens).
+
+  - Segunda opinión e instrucciones de las páginas: bajo cada respuesta,
+    «🧐 Segunda opinión de…» pide a otro modelo que la critique. Con 🌐 / 🔗,
+    el modelo señala las instrucciones dirigidas a las IA encontradas en las
+    páginas leídas (🛡️, marcada por defecto), «🛡️ Contraverificar con…»
+    hace que otro modelo relea las páginas y dé un veredicto, y «📝 ¿Versión
+    Markdown?» busca la versión Markdown de las páginas (page.md, llms.txt).
 
   - Tus claves API y preferencias se guardan localmente en tu navegador
     (sin servidor, sin datos transmitidos al autor)
@@ -627,7 +710,7 @@ INSTALACIÓN
 -----------
   No requiere instalación.
 
-  1. Descarga el archivo ChatJPT_1_41_1.html
+  1. Descarga el archivo ChatJPT_1_42_0.html
   2. Ábrelo en tu navegador (Chrome, Firefox, Edge, Safari)
   3. Ingresa tus claves API en el panel de configuración (lado izquierdo)
   4. Elige tu proveedor y modelo
